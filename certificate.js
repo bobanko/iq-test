@@ -16,6 +16,8 @@ import { stringToHash } from "./helpers/hash-string.js";
 import { getArchetype } from "./helpers/archetypes.js";
 import { getSeededRandom } from "./helpers/seeded-random.js";
 import { initChart } from "./chart.js";
+import "./certificate.fbq.js";
+import "./certificate.ga.js";
 
 const PAGE_WIDTH_PX = 1122;
 const PAGE_HEIGHT_PX = 793;

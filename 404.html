@@ -81,8 +81,9 @@
       }
     </style>
 
+    <script src="./404.js" type="module" async></script>
+
     <!-- Meta Pixel Code -->
-    <script src="./meta-pixel-code.js" type="module" async></script>
     <noscript
       ><img
         height="1"
@@ -102,7 +103,15 @@
       </p>
 
       <p>
-        <a href="./index.html">return back to home page</a>
+        <a
+          href="./index.html"
+          data-fbq="trackCustom"
+          data-fbq-event="ReturnHome"
+          data-fbq-params='{"source": "404"}'
+          data-ga="return_home"
+          data-ga-params='{"source": "404"}'
+          >return back to home page</a
+        >
       </p>
     </div>
   </body>
