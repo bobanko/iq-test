@@ -760,24 +760,35 @@ footer {
     padding: 6px;
   }
 
+  /* minmax(0, ...) - plain 1fr won't shrink below its content and pushes the page wider than the phone */
   .hero-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .result-hero {
     grid-column: span 1;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     padding: 20px;
     gap: 15px;
   }
 
+  .hero-brain img {
+    max-width: 100%;
+  }
+
+  /* full-size sparkles stick out of a 360px screen */
+  .iq-score-text::before,
+  .iq-score-text::after {
+    font-size: 1.4em;
+  }
+
   .hero-sidebar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stats-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #\$chartMain {
@@ -785,18 +796,38 @@ footer {
   }
 
   .chart-type-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .type-illustration {
+    flex-shrink: 1;
+    min-width: 0;
+
+    img {
+      max-width: 100%;
+    }
   }
 
   .smarter-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .actions-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 
     .action-btn {
       flex-direction: row;
     }
+  }
+}
+
+/* iPhone SE and other 320-375px phones: 60px icons leave no room for the label and value */
+@media (max-width: 380px) {
+  .result-stat img.stat-icon {
+    width: 40px;
+  }
+
+  .result-stat .stat-value {
+    font-size: 24px;
   }
 }
