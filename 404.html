@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/styles/reset.css" />
     <link rel="stylesheet" href="/styles/fonts.css" />
     <link rel="stylesheet" href="/styles/palette.css" />
+    <link rel="stylesheet" href="/styles/animations.css" />
 
     <style media="screen">
       :root {
@@ -79,11 +80,15 @@
         line-height: 1;
         color: var(--accent-color);
 
+        /* same float as the brain on the result page */
         img {
-          width: 0.8em;
-          height: 0.8em;
+          width: 0.9em;
+          height: 0.9em;
           object-fit: contain;
-          animation: wobble 3s ease-in-out infinite;
+          animation:
+            updown 2s ease-in-out infinite alternate,
+            rotleftright 3s ease-in-out infinite alternate;
+          filter: drop-shadow(0px 20px 9px #00000033);
         }
       }
 
@@ -143,16 +148,6 @@
         }
       }
 
-      @keyframes wobble {
-        0%,
-        100% {
-          transform: rotate(-8deg);
-        }
-        50% {
-          transform: rotate(8deg);
-        }
-      }
-
       @media (prefers-reduced-motion: reduce) {
         .code img {
           animation: none;
@@ -201,7 +196,8 @@
     <main class="not-found">
       <div class="code" role="img" aria-label="404">
         <span>4</span>
-        <img src="/images/brain-ios.png" alt="" />
+        <!-- src: a random brain, set by 404.js -->
+        <img id="$brainImg" alt="" />
         <span>4</span>
       </div>
 

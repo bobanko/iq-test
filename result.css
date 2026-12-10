@@ -74,24 +74,6 @@ hr {
 
 /* ===== Animations ===== */
 
-@keyframes updown {
-  from {
-    transform: translateY(-5%);
-  }
-  to {
-    transform: translateY(5%);
-  }
-}
-
-@keyframes rotleftright {
-  from {
-    rotate: -5deg;
-  }
-  to {
-    rotate: 5deg;
-  }
-}
-
 @keyframes fadeInUp {
   to {
     opacity: 1;

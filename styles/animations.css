@@ -66,3 +66,22 @@
     scale: 0.8;
   }
 }
+
+/* floating brain: on result and 404 pages */
+@keyframes updown {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
+
+@keyframes rotleftright {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
