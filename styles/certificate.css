@@ -312,6 +312,7 @@ body {
 }
 
 .cert-ruler-labels span {
+  grid-column: var(--i);
   justify-self: center;
   font-size: 11.5px;
   font-weight: 600;
@@ -467,15 +468,26 @@ body {
 
   dd {
     min-width: 0;
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
+}
+
+/* name underlined with the same red felt marker as the grade */
+.cert-name {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 8px 8px 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c81e1e' stroke-linecap='round'%3E%3Cpath d='M1 5.5 Q 38 2.5 99 4.5' stroke-width='3.4' opacity='.82' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6 10 Q 52 7.5 94 8.8' stroke-width='2' opacity='.6' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E")
+    left bottom / 100% 12px no-repeat;
 }
 
 .cert-score {
@@ -913,4 +925,204 @@ body {
   color: var(--form);
   text-align: right;
   opacity: 0.85;
+}
+
+/* ===================================================================== */
+/* ===== Portrait card (mobile): same blocks, vertical perforation ===== */
+/* ===================================================================== */
+
+.cert-page.is-portrait {
+  --pad-x: 24px;
+
+  width: 620px;
+  padding: 14px var(--pad-x) 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "ruler ruler"
+    "mast mast"
+    "punch results"
+    "footer footer";
+  column-gap: 16px;
+
+  > .cert-ruler {
+    grid-area: ruler;
+  }
+
+  > .cert-masthead {
+    grid-area: mast;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cert-title {
+    font-size: 37px;
+  }
+
+  .cert-subtitle {
+    font-size: 13px;
+  }
+
+  /* --- results: stacked blocks --- */
+
+  > .cert-results {
+    grid-area: results;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+  }
+
+  /* the masthead rule already closes the block above */
+  .cert-subject {
+    border-top: 0;
+  }
+
+  .cert-results > section + section {
+    border-left: 0;
+    border-top: 1px solid var(--form-rule);
+  }
+
+  .cert-identity {
+    padding: 2px 0 12px;
+  }
+
+  .cert-score {
+    width: fit-content;
+  }
+
+  .cert-analysis,
+  .cert-telemetry {
+    padding: 10px 0 12px;
+  }
+
+  .cert-plot {
+    height: 150px;
+  }
+
+  .cert-chart-legend {
+    padding-top: 8px;
+  }
+
+  .cert-verification {
+    padding: 14px 0 4px;
+  }
+
+  /* --- perforation: vertical strip, one row per question --- */
+
+  > .cert-perforations {
+    grid-area: punch;
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px 12px 0;
+    border-block: 0;
+    border-right: 1px solid var(--form-rule);
+  }
+
+  .cert-ruler--punch {
+    display: flex;
+    gap: 3px;
+    /* skip the OK/ERR/SKP/FST header row */
+    margin: 0;
+    padding-top: var(--punch-head);
+
+    .cert-ruler-labels,
+    .cert-ruler-marks {
+      grid-template-columns: none;
+      grid-template-rows: repeat(var(--cols, 40), minmax(0, 1fr));
+      height: 100%;
+    }
+
+    .cert-ruler-labels span {
+      grid-column: auto;
+      grid-row: var(--i);
+      align-self: center;
+      justify-self: end;
+    }
+
+    .cert-ruler-marks {
+      width: 10px;
+      margin: 0;
+
+      i {
+        align-self: center;
+        justify-self: end;
+        width: 55%;
+        height: 1.5px;
+
+        &.major {
+          width: 100%;
+          height: 2px;
+        }
+      }
+    }
+  }
+
+  .cert-perforations {
+    --punch-head: 22px;
+  }
+
+  .cert-punch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 26px);
+  }
+
+  .cert-punch-row {
+    grid-template-columns: none;
+    grid-template-rows: var(--punch-head) repeat(var(--cols, 40), minmax(0, 1fr));
+    height: auto;
+    justify-items: center;
+  }
+
+  .cert-punch-label {
+    font-size: 10px;
+    align-self: start;
+  }
+
+  .cert-punch-cell {
+    width: 11px;
+    height: 2px;
+
+    &.punched {
+      width: 20px;
+      height: 11px;
+      border-radius: 5px / 2px;
+    }
+  }
+
+  /* --- footer --- */
+
+  > .cert-footer {
+    grid-area: footer;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--form-rule);
+  }
+
+  .cert-traits,
+  .cert-flags {
+    white-space: normal;
+  }
+
+  .cert-footer-side {
+    align-items: flex-start;
+    max-width: none;
+  }
+
+  .cert-fine-print {
+    text-align: left;
+  }
+
+  /* thumb holds the top of the punch strip */
+  .cert-fingerprint {
+    top: 330px;
+    bottom: auto;
+    left: 30px;
+  }
+}
+
+/* portrait: free space sits to the right of the score, put the mark there */
+.cert-page.is-portrait .cert-grade {
+  right: -128px;
+  bottom: 24px;
 }

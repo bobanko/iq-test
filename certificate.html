@@ -75,7 +75,9 @@
             <section class="cert-identity" aria-label="Test score">
               <dl class="cert-subject">
                 <dt>SUBJECT:</dt>
-                <dd class="imprint" data-cert="playerName"></dd>
+                <dd>
+                  <span class="cert-name imprint" data-cert="playerName"></span>
+                </dd>
               </dl>
               <div class="cert-score">
                 <p class="cert-iq">IQ:<span data-cert="iqScore"></span></p>
@@ -230,6 +232,7 @@
           <span id="$demoTimeValue">8:00</span>
         </label>
         <button id="$btnDemoShuffle" class="cert-action-btn">🎲 Shuffle</button>
+        <button id="$btnDemoLayout" class="cert-action-btn">⇄ Layout: auto</button>
       </div>
 
       <div id="$certLoading" class="cert-loading">

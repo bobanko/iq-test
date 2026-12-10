@@ -19,7 +19,10 @@ import { getModifiers } from "./helpers/modifiers.js";
 import "./certificate.fbq.js";
 import "./certificate.ga.js";
 
-const PAGE_WIDTH_PX = 1140;
+// design widths of the two card layouts (see .cert-page / .is-portrait)
+const PAGE_WIDTH_PX = { landscape: 1140, portrait: 620 };
+// narrower screens get the vertical card
+const PORTRAIT_MAX_VIEWPORT_PX = 700;
 
 // IQ range produced by calcStaticIqByStats
 const IQ_MIN = 60;
@@ -44,15 +47,29 @@ try {
   /* keep default */
 }
 
-// ===== Mobile scaling =====
+// ===== Layout (landscape / portrait) + mobile scaling =====
+
+// null = pick by viewport; the demo panel can force one
+let layoutOverride = null;
+
+function getLayout() {
+  if (layoutOverride) return layoutOverride;
+  // layout viewport: window.innerWidth grows when mobile browsers zoom out
+  // to fit a not yet scaled card
+  return document.documentElement.clientWidth <= PORTRAIT_MAX_VIEWPORT_PX
+    ? "portrait"
+    : "landscape";
+}
 
 function updateCertScale() {
+  const layout = getLayout();
+  $certPage.classList.toggle("is-portrait", layout === "portrait");
+
   const padding = 16;
-  // layout viewport: window.innerWidth grows when mobile browsers zoom out
-  // to fit the (not yet scaled) 1140px card
+  const pageWidth = PAGE_WIDTH_PX[layout];
   const available = document.documentElement.clientWidth - padding;
-  if (available < PAGE_WIDTH_PX) {
-    $certPage.style.setProperty("--cert-zoom", available / PAGE_WIDTH_PX);
+  if (available < pageWidth) {
+    $certPage.style.setProperty("--cert-zoom", available / pageWidth);
   } else {
     $certPage.style.removeProperty("--cert-zoom");
   }
@@ -76,7 +93,8 @@ function createRuler($ruler, { columns, labelEvery }) {
     if (isMajor) {
       const $label = document.createElement("span");
       $label.textContent = column;
-      $label.style.gridColumn = column;
+      // placed by CSS: as a column (landscape) or a row (portrait)
+      $label.style.setProperty("--i", column);
       $labels.append($label);
     }
     const $mark = document.createElement("i");
@@ -519,11 +537,13 @@ function renderDistribution(iqs, userIq) {
 // ===== Grade (felt marker) =====
 
 function getGrade(iq) {
-  if (iq >= 132) return { grade: "S+", color: "#0f6b3a" };
-  if (iq >= 120) return { grade: "A+", color: "#0f6b3a" };
-  if (iq >= 98) return { grade: "B-", color: "#1b499c" };
-  if (iq >= 75) return { grade: "C", color: "#1b499c" };
-  return { grade: "D-", color: "#c81e1e" };
+  // one red felt marker for every grade: green/blue read poorly on the cream card
+  const color = "#c81e1e";
+  if (iq >= 132) return { grade: "S+", color };
+  if (iq >= 120) return { grade: "A+", color };
+  if (iq >= 98) return { grade: "B-", color };
+  if (iq >= 75) return { grade: "C", color };
+  return { grade: "D-", color };
 }
 
 // hand-drawn glyph strokes, one felt-tip pass each
@@ -762,7 +782,7 @@ $btnDownloadPdf.addEventListener("click", async () => {
   const pdf = new jsPDF({
     unit: "mm",
     format: "a4",
-    orientation: "landscape",
+    orientation: flat.height > flat.width ? "portrait" : "landscape",
   });
 
   const pageW = pdf.internal.pageSize.getWidth();
@@ -971,6 +991,13 @@ if (!resultId) {
       Number($demoTimeSlider.value) * 1000,
     );
     renderDemo();
+  });
+
+  const LAYOUTS = [null, "landscape", "portrait"];
+  $btnDemoLayout.addEventListener("click", () => {
+    layoutOverride = LAYOUTS[(LAYOUTS.indexOf(layoutOverride) + 1) % LAYOUTS.length];
+    $btnDemoLayout.textContent = `⇄ Layout: ${layoutOverride ?? "auto"}`;
+    updateCertScale();
   });
 
   $certLoading.hidden = true;
