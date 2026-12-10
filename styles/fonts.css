@@ -6,8 +6,10 @@
 /* unused */
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Gloria+Hallelujah&family=Gochi+Hand&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap");
 
+/* "Twemoji Country Flags" is loaded only on Windows (see helpers/flag-emoji-polyfill.js)
+   and covers only flag code points, everything else falls through to Inter */
 .inter-regular {
-  font-family: "Inter", sans-serif;
+  font-family: "Twemoji Country Flags", "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -15,7 +17,7 @@
 }
 
 .inter-semibold {
-  font-family: "Inter", sans-serif;
+  font-family: "Twemoji Country Flags", "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: 600;
   font-style: normal;

@@ -1,3 +1,8 @@
+import { polyfillCountryFlagEmojis } from "./helpers/flag-emoji-polyfill.js";
+
+// every page that shows emojiFlags imports this file, so the polyfill runs there too
+polyfillCountryFlagEmojis();
+
 export const countries = {
   __: "",
   AF: "Afghanistan",
