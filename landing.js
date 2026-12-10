@@ -5,7 +5,6 @@ import {
   applyTranslations,
   translationLangKeys,
 } from "./helpers/translation.helper.js";
-import { getCached } from "./helpers/local-cache.helper.js";
 
 import { showResults } from "./stats-results.js";
 import { countries, emojiFlags } from "./countries.mapping.js";
@@ -20,7 +19,6 @@ import {
 import { getCurrentUser, signAnonUser } from "./endpoints/auth.js";
 import { getUserData } from "./endpoints/user-data.js";
 import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
-import { fetchClientIpInfo } from "./endpoints/ip-info.js";
 import { calcStaticIqByStats } from "./calc-iq.js";
 import { getDisplayName } from "./helpers/common.js";
 
@@ -208,16 +206,8 @@ loadStatsFb();
 
 // page init
 {
-  const ipInfo = await getCached({
-    fn: fetchClientIpInfo,
-    cacheKey: "client-ip-info",
-  });
-
-  console.log(ipInfo);
-  // const countryCode = "UA";
-  const countryCode = ipInfo.location.country.code;
-
-  // switchLang(countryCode);
+  // no await: the rest of the page must not wait for (or die with) ipregistry
+  // getClientIpInfo().then((ipInfo) => switchLang(getIpCountryCode(ipInfo) ?? "US"));
 }
 
 // lang menu

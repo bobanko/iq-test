@@ -1,25 +1,14 @@
-import { getCached } from "./local-cache.helper.js";
-import { fetchClientIpInfo } from "../endpoints/ip-info.js";
+import { getClientIpInfo, getIpCountryCode } from "../endpoints/ip-info.js";
 import { saveFeedback } from "../endpoints/save-feedback.endpoint.js";
 
 // Feedback forms (landing contact form, results verdict) share sending and the popup after it.
 
-// ip info is only nice to have: an ad blocker or an ipregistry error must not lose the message
-async function getIpInfo() {
-  try {
-    return await getCached({ fn: fetchClientIpInfo, cacheKey: "client-ip-info" });
-  } catch (error) {
-    console.warn("feedback: no ip info", error);
-    return null;
-  }
-}
-
 export async function sendFeedback(data) {
-  const ipInfo = await getIpInfo();
+  const ipInfo = await getClientIpInfo();
 
   return saveFeedback({
     ...data,
-    countryCode: ipInfo?.location?.country?.code ?? null,
+    countryCode: getIpCountryCode(ipInfo),
     ipInfo,
   });
 }

@@ -13,8 +13,7 @@ import {
 import { getCurrentUser, signAnonUser } from "./endpoints/auth.js";
 import { saveQuizResults } from "./endpoints/save-quiz-results.endpoint.js";
 import { countries, emojiFlags } from "./countries.mapping.js";
-import { getCached } from "./helpers/local-cache.helper.js";
-import { fetchClientIpInfo } from "./endpoints/ip-info.js";
+import { getClientIpInfo, getIpCountryCode } from "./endpoints/ip-info.js";
 import { getUserData, updateUserData } from "./endpoints/user-data.js";
 import { getSafeIndex } from "./helpers/safe-index.js";
 import { getNormalizedSeed } from "./helpers/seeded-random.js";
@@ -679,14 +678,8 @@ async function loadFormSelects() {
 async function prefillQuizForm() {
   await signAnonUser();
 
-  const ipCountryCode =
-    // load user data from fb or ipinfo?
-    await getCached({
-      fn: fetchClientIpInfo,
-      cacheKey: "client-ip-info",
-    }).then((ipInfo) => {
-      return ipInfo.location.country.code ?? "__";
-    });
+  // load user data from fb or ipinfo?
+  const ipCountryCode = getIpCountryCode(await getClientIpInfo()) ?? "__";
 
   $fieldset.disabled = true;
 
@@ -753,10 +746,7 @@ $formPostQuiz.addEventListener("submit", async (e) => {
 
   const formEntries = [...formData.entries()];
 
-  const ipInfo = await getCached({
-    fn: fetchClientIpInfo,
-    cacheKey: "client-ip-info",
-  });
+  const ipInfo = await getClientIpInfo();
 
   const userData = {
     ...Object.fromEntries(formEntries),
