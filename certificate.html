@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="flex-col align-center justify-space-around">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,178 +19,160 @@
     <!-- End Meta Pixel Code -->
   </head>
   <body>
-    <!-- chart templates -->
-    <template id="$tmplChartBar">
-      <div class="bar-container align-center">
-        <div class="bar"></div>
-        <div class="value">123</div>
-      </div>
-    </template>
-    <template id="$tmplChartLine">
-      <div class="line-container">
-        <div class="value">30</div>
-        <div class="line"></div>
-      </div>
-    </template>
-
     <div class="cert-wrapper">
-      <section id="$certPage" class="cert-page">
-        <!-- Ruler -->
-        <div class="cert-ruler" aria-hidden="true">
-          <span>0</span><span>10</span><span>20</span><span>30</span>
-          <span>40</span><span>50</span><span>60</span><span>70</span
-          ><span>80</span>
-        </div>
-
-        <!-- Header -->
-        <div class="cert-header">
-          <h1 class="cert-main-title">420IQ // CERTIFIED RESULT</h1>
-          <div class="cert-header-sub">
-            UNAUTHORIZED INTELLIGENCE ASSESSMENT
+      <article id="$certPage" class="cert-page" aria-labelledby="cert-title">
+          <!-- Paper wear -->
+          <svg
+            id="$certEdge"
+            class="cert-edge"
+            preserveAspectRatio="none"
+            role="presentation"
+          ></svg>
+          <div class="cert-wear" aria-hidden="true">
+            <svg id="$certFingerprint" class="cert-fingerprint" viewBox="-70 -90 140 180"></svg>
+            <svg id="$certCoffee" class="cert-coffee" viewBox="-130 -130 260 260"></svg>
+            <i class="cert-crease"></i>
           </div>
-          <div class="cert-header-note">
-            THIS DOCUMENT IS NOT RECOGNIZED BY ANY INSTITUTION AND THAT'S
-            EXACTLY WHY IT MATTERS
-          </div>
-        </div>
 
-        <!-- Subject -->
-        <div class="cert-subject">
-          <span class="cert-subject-label">SUBJECT:</span>
-          <span class="cert-player-name" data-cert="playerName"></span>
-        </div>
+          <!-- Column ruler 1..80 -->
+          <div id="$certRuler" class="cert-ruler" aria-hidden="true"></div>
 
-        <!-- IQ Score Row -->
-        <div class="cert-iq-row">
-          <div class="cert-iq-box">
-            <div class="cert-iq-value">
-              IQ: <span data-cert="iqScore"></span>
+          <!-- Masthead -->
+          <header class="cert-masthead">
+            <div class="cert-titles">
+              <h1 id="cert-title" class="cert-title">
+                420IQ // CERTIFIED RESULT
+              </h1>
+              <p class="cert-subtitle">UNAUTHORIZED INTELLIGENCE ASSESSMENT</p>
+              <p class="cert-note">
+                THIS DOCUMENT IS NOT RECOGNIZED BY ANY INSTITUTION AND THAT'S
+                EXACTLY WHY IT MATTERS
+              </p>
             </div>
-            <div class="cert-iq-details">
-              <div>STATUS: <span data-cert="status"></span></div>
+            <dl class="cert-meta">
               <div>
-                PERCENTILE: <span data-cert="percentile"></span>
-                <span class="cert-perf-dots" aria-hidden="true"
-                  >●●●●●● ●●●</span
-                >
+                <dt>TEST ID:</dt>
+                <dd class="imprint" data-cert="testId"></dd>
               </div>
-            </div>
-          </div>
-          <div class="cert-thinking-type" data-cert="thinkingType"></div>
-        </div>
+              <div>
+                <dt>DATE:</dt>
+                <dd class="imprint" data-cert="timestamp"></dd>
+              </div>
+              <div>
+                <dt>VERIFIED BY:</dt>
+                <dd class="imprint" data-cert="verifiedBy"></dd>
+              </div>
+              <div>
+                <dt>TRUSTED BY:</dt>
+                <dd class="imprint" data-cert="trustedBy"></dd>
+              </div>
+            </dl>
+          </header>
 
-        <!-- Archetype -->
-        <div class="cert-archetype">
-          <div class="cert-archetype-title">
-            ARCHETYPE DETECTED:
-            <span class="cert-archetype-name" data-cert="archetype"></span>
-          </div>
-          <div class="cert-archetype-traits" data-cert="archetypeTraits"></div>
-        </div>
+          <!-- Main grid -->
+          <div class="cert-results">
+            <!-- 01: identity + score -->
+            <section class="cert-identity" aria-label="Test score">
+              <dl class="cert-subject">
+                <dt>SUBJECT:</dt>
+                <dd class="imprint" data-cert="playerName"></dd>
+              </dl>
+              <div class="cert-score">
+                <p class="cert-iq">IQ:<span data-cert="iqScore"></span></p>
+                <p class="cert-percentile imprint" data-cert="percentile"></p>
+                <svg
+                  id="$certGrade"
+                  class="cert-grade"
+                  viewBox="-30 -6 124 88"
+                  role="img"
+                ></svg>
+              </div>
+              <dl class="cert-status">
+                <div>
+                  <dt>STATUS:</dt>
+                  <dd class="imprint" data-cert="status"></dd>
+                </div>
+                <div>
+                  <dt>THINKING:</dt>
+                  <dd class="imprint" data-cert="thinkingType"></dd>
+                </div>
+              </dl>
+            </section>
 
-        <!-- Middle: Chart + Stats -->
-        <div class="cert-middle">
-          <div class="cert-chart-col">
-            <div id="$certChart" class="cert-chart chart">
-              <div class="lines"></div>
-              <svg
-                class="curve"
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-              >
-                <path class="curve-area" d=""></path>
-              </svg>
-              <div class="bars"></div>
-              <div class="x-labels" aria-hidden="true"></div>
-            </div>
-            <div class="cert-chart-legend" data-cert="chartLegend"></div>
-          </div>
-          <div class="cert-stats-col">
-            <div class="cert-stats-header">STATS:</div>
-            <div class="cert-stat-item">
-              <span class="cert-stat-label">pattern recognition</span>
-              <div class="cert-stat-bar">
-                <div class="cert-stat-fill" data-stat="pattern"></div>
-              </div>
-              <span class="cert-stat-value" data-cert="statPattern"></span>
-            </div>
-            <div class="cert-stat-item">
-              <span class="cert-stat-label">logic stability</span>
-              <div class="cert-stat-bar">
-                <div class="cert-stat-fill" data-stat="logic"></div>
-              </div>
-              <span class="cert-stat-value" data-cert="statLogic"></span>
-            </div>
-            <div class="cert-stat-item">
-              <span class="cert-stat-label">reaction speed</span>
-              <div class="cert-stat-bar">
-                <div class="cert-stat-fill" data-stat="speed"></div>
-              </div>
-              <span class="cert-stat-value" data-cert="statSpeed"></span>
-            </div>
-            <div class="cert-stat-item">
-              <span class="cert-stat-label">sanity</span>
-              <div class="cert-stat-bar">
-                <div class="cert-stat-fill" data-stat="sanity"></div>
-              </div>
-              <span class="cert-stat-value" data-cert="statSanity"></span>
-            </div>
-          </div>
-        </div>
+            <!-- 02: distribution -->
+            <section class="cert-analysis" aria-labelledby="cert-dist-title">
+              <h2 id="cert-dist-title" class="cert-section-title">
+                SCORE DISTRIBUTION
+              </h2>
+              <figure class="cert-chart">
+                <div id="$certPlot" class="cert-plot" aria-hidden="true">
+                  <svg
+                    class="cert-plot-svg"
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                  >
+                    <path class="cert-plot-area" d=""></path>
+                    <path class="cert-plot-line" d=""></path>
+                  </svg>
+                  <i class="cert-plot-pin"></i>
+                  <i class="cert-plot-dot"></i>
+                  <span class="cert-plot-tag" data-cert="youTag"></span>
+                </div>
+                <figcaption class="cert-axis" aria-hidden="true">
+                  <span>60</span><span>80</span><span>100</span><span>120</span
+                  ><span>140</span>
+                </figcaption>
+              </figure>
+              <p class="cert-chart-legend" data-cert="chartLegend"></p>
+            </section>
 
-        <!-- Perforation Zone -->
-        <div class="cert-perforations" aria-hidden="true">
-          <svg class="cert-perf-grid" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern
-                id="perf-dots"
-                width="9"
-                height="11"
-                patternUnits="userSpaceOnUse"
-              >
-                <rect width="6" height="8" rx="0.5" fill="#3a3a3a" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#perf-dots)" />
-          </svg>
-          <div class="cert-perf-label">
-            <div class="cert-perf-title">SPECIAL ENCODING DATA ZONE</div>
-            <div class="cert-perf-subtitle">
-              ENCODED PERFORATION DATA (NOT FOR PHYSICAL REMOVAL)
-            </div>
-          </div>
-        </div>
+            <!-- 03: telemetry -->
+            <section class="cert-telemetry" aria-labelledby="cert-tel-title">
+              <h2 id="cert-tel-title" class="cert-section-title">TELEMETRY</h2>
+              <dl id="$certStats" class="cert-stats"></dl>
+            </section>
 
-        <!-- Footer -->
-        <div class="cert-footer">
-          <div class="cert-qr-placeholder">
-            <div class="cert-qr-box">
-              <img
-                src="https://api.qrserver.com/v1/create-qr-code/?data=HelloWorld&amp;size=100x100&format=svg"
-                alt="qr code"
-                title="qr code"
-              />
-            </div>
-            <span class="cert-qr-link">verify_result.htm</span>
+            <!-- 04: qr -->
+            <section class="cert-verification" aria-label="QR code">
+              <div class="cert-qr">
+                <img
+                  id="$certQrImg"
+                  src="https://api.qrserver.com/v1/create-qr-code/?data=https%3A%2F%2F420iq.lol%2Fcertificate.html&amp;size=200x200&amp;format=svg"
+                  alt="QR code linking to this certificate"
+                />
+              </div>
+              <span class="cert-qr-caption">SCAN // 420IQ.LOL</span>
+            </section>
           </div>
-          <div class="cert-footer-middle">
-            <div class="cert-footer-meta">
-              <span>TEST ID: <span data-cert="testId"></span></span>
-              <span class="cert-meta-sep">|</span>
-              <span>TIMESTAMP: <span data-cert="timestamp"></span></span>
-              <span class="cert-meta-sep">|</span>
-              <span>VERIFIED BY: <span data-cert="verifiedBy"></span></span>
-              <span class="cert-meta-sep">|</span>
-              <span>TRUSTED BY: <span data-cert="trustedBy"></span></span>
+
+          <!-- Perforations: one column per question -->
+          <section class="cert-perforations" aria-label="Encoded answer record">
+            <div id="$certPunchRuler" class="cert-ruler cert-ruler--punch" aria-hidden="true"></div>
+            <div id="$certPunchGrid" class="cert-punch-grid" aria-hidden="true"></div>
+          </section>
+
+          <!-- Footer -->
+          <footer class="cert-footer">
+            <div class="cert-footer-main">
+              <p class="cert-archetype">
+                ARCHETYPE / <span class="imprint" data-cert="archetype"></span>
+              </p>
+              <p class="cert-traits imprint" data-cert="archetypeTraits"></p>
+              <p class="cert-flags">
+                FLAGS: <span id="$certModifiers" class="imprint"></span>
+              </p>
             </div>
-            <div class="cert-fine-print">
-              * IQ score is calculated based on correct answers and compared to
-              other test takers.
+            <div class="cert-footer-side">
+              <p class="cert-evaluator">
+                EVALUATOR: <span class="imprint" data-cert="evaluator"></span>
+              </p>
+              <p class="cert-fine-print">
+                * IQ SCORE IS CALCULATED FROM CORRECT ANSWERS AND COMPARED TO
+                OTHER TEST TAKERS.
+              </p>
             </div>
-          </div>
-          <div class="cert-evaluator">/S/ ARTIFICIAL EVALUATOR V4.2</div>
-        </div>
-      </section>
+          </footer>
+        </article>
 
       <div id="$certActions" class="cert-actions" hidden>
         <button
@@ -250,7 +232,15 @@
         <button id="$btnDemoShuffle" class="cert-action-btn">🎲 Shuffle</button>
       </div>
 
-      <div id="$certLoading" class="cert-loading">Loading certificate...</div>
+      <div id="$certLoading" class="cert-loading">
+        <div class="cert-loader-card">
+          <div class="cert-loader-title">420IQ // CERTIFIED RESULT</div>
+          <div class="cert-loader-bar">
+            <div class="cert-loader-fill"></div>
+          </div>
+          <div class="cert-loader-text">PROCESSING INTELLIGENCE DATA...</div>
+        </div>
+      </div>
       <div id="$certError" class="cert-error" hidden>
         Certificate not found.
       </div>

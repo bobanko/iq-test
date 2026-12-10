@@ -36,3 +36,7 @@ if fails, re-login first:
 130iq - https://420iq.lol/result.html#id=XRlH4A268FKnvb7yK96o
 
 72iq - https://420iq.lol/result.html#id=KEK09csFY1fWvZgK8iVO
+
+## qr-code generator
+
+https://goqr.me/api/doc/create-qr-code/#param
