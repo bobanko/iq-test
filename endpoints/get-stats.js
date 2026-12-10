@@ -13,6 +13,7 @@ import {
 
 import { db } from "./firebase.init.js";
 import { calcStaticIqByStats } from "../calc-iq.js";
+import { getPublicProfiles } from "./public-profile.js";
 
 const quizResultsCol = collection(db, "quiz-results");
 
@@ -46,14 +47,7 @@ export async function getResultsLast10() {
     ...doc.data(),
   }));
 
-  const userIds = [...new Set(testResults.map((result) => result._userId))]; // Unique IDs
-
-  const usersRef = collection(db, "user-data");
-  const usersQuery = query(usersRef, where("__name__", "in", userIds));
-  const usersSnapshot = await getDocs(usersQuery);
-  const users = Object.fromEntries(
-    usersSnapshot.docs.map((doc) => [doc.id, doc.data()]),
-  );
+  const users = await getPublicProfiles(testResults.map((result) => result._userId));
 
   const resultsWithUsers = testResults.map((result) => ({
     ...result,
@@ -76,20 +70,7 @@ export async function getTop10AllTime() {
     ...doc.data(),
   }));
 
-  const userIds = [...new Set(results.map((r) => r._userId))];
-
-  // Firestore "in" supports max 30 items per query
-  const usersRef = collection(db, "user-data");
-  const users = {};
-  for (let i = 0; i < userIds.length; i += 30) {
-    const batch = userIds.slice(i, i + 30);
-    const usersSnapshot = await getDocs(
-      query(usersRef, where("__name__", "in", batch)),
-    );
-    usersSnapshot.docs.forEach((doc) => {
-      users[doc.id] = doc.data();
-    });
-  }
+  const users = await getPublicProfiles(results.map((r) => r._userId));
 
   const resultsWithUsers = results.map((result) => ({
     ...result,
@@ -143,19 +124,7 @@ export async function getStatsByCountry() {
     ...doc.data(),
   }));
 
-  const userIds = [...new Set(results.map((r) => r._userId))];
-
-  const usersRef = collection(db, "user-data");
-  const users = {};
-  for (let i = 0; i < userIds.length; i += 30) {
-    const batch = userIds.slice(i, i + 30);
-    const usersSnapshot = await getDocs(
-      query(usersRef, where("__name__", "in", batch)),
-    );
-    usersSnapshot.docs.forEach((doc) => {
-      users[doc.id] = doc.data();
-    });
-  }
+  const users = await getPublicProfiles(results.map((r) => r._userId));
 
   // collect best IQ per user per country
   const bestIqPerUser = {};

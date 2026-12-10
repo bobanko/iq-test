@@ -7,10 +7,14 @@
       "**/node_modules/**",
       "docs/**",
       "scripts/**",
-      "**/*.md"
+      "**/*.md",
+      "firestore.rules"
     ],
     "predeploy": [
       "sh scripts/generate-version.sh"
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }

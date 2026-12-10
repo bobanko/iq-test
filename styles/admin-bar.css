@@ -1,0 +1,33 @@
+/* sign in / out corner of the admin pages, see helpers/admin-bar.js */
+
+.admin-bar {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 20px);
+  padding: 6px 8px;
+
+  font-size: 13px;
+  background: #ffffffe6;
+  border: 1px solid #0000001a;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #00000014;
+
+  button {
+    padding-block: 4px;
+    font-size: 13px;
+  }
+
+  .admin-bar-uid {
+    user-select: all;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+}

@@ -1,11 +1,9 @@
 import { getAllFeedback } from "./endpoints/get-feedback.js";
 import { getUserData } from "./endpoints/user-data.js";
 import { deleteFeedback } from "./endpoints/delete-feedback.js";
-import { stringToHash } from "./helpers/hash-string.js";
-import { getHashParameter } from "./helpers/hash-param.js";
+import { initAdminBar } from "./helpers/admin-bar.js";
 
-// Admin code hash — not stored in plaintext
-const ADMIN_CODE_HASH = 863976026;
+// Admin only: feedback has emails, firestore.rules let only admins read it.
 
 const $feedbackList = document.getElementById("$feedbackList");
 
@@ -15,20 +13,17 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-function renderFeedbackItem(
-  {
-    message,
-    subject,
-    email,
-    displayName,
-    reaction,
-    createdAt,
-    _userId,
-    userName,
-    id,
-  },
-  isAdmin,
-) {
+function renderFeedbackItem({
+  message,
+  subject,
+  email,
+  displayName,
+  reaction,
+  createdAt,
+  _userId,
+  userName,
+  id,
+}) {
   const $item = document.createElement("div");
   $item.className = "feedback-item flex-col gap-1";
 
@@ -61,7 +56,7 @@ function renderFeedbackItem(
 
   $item.appendChild($meta);
 
-  if (isAdmin) {
+  {
     const $btnDelete = document.createElement("button");
     $btnDelete.className = "delete-feedback-btn";
     $btnDelete.textContent = "🗑️";
@@ -78,31 +73,6 @@ function renderFeedbackItem(
   }
 
   return $item;
-}
-
-// Admin mode via hash param ?admin or prompt
-let isAdmin = false;
-
-function checkAdminAccess() {
-  const adminParam = getHashParameter("admin");
-  if (adminParam !== null && adminParam !== undefined) {
-    // URL has #admin=<code>
-    if (stringToHash(adminParam) === ADMIN_CODE_HASH) {
-      return true;
-    }
-  }
-  return false;
-}
-
-function askForDeleteAccess() {
-  const code = prompt("Enter admin code:");
-  if (code === null) return;
-  if (stringToHash(code) === ADMIN_CODE_HASH) {
-    isAdmin = true;
-    loadFeedback();
-  } else {
-    alert("Wrong code");
-  }
 }
 
 async function loadFeedback() {
@@ -127,27 +97,21 @@ async function loadFeedback() {
     $feedbackList.innerHTML = "";
     feedbacks.forEach((fb) => {
       $feedbackList.appendChild(
-        renderFeedbackItem(
-          { ...fb, userName: userIdToName[fb._userId] },
-          isAdmin,
-        ),
+        renderFeedbackItem({ ...fb, userName: userIdToName[fb._userId] }),
       );
     });
   } catch (e) {
-    $feedbackList.innerHTML = `<span style='color:red'>Failed to load feedback: ${e.message}</span>`;
+    const $error = document.createElement("span");
+    $error.style.color = "red";
+    $error.textContent = `Failed to load feedback: ${e.message}`;
+    $feedbackList.replaceChildren($error);
   }
 }
 
-// Check admin access from URL hash
-isAdmin = checkAdminAccess();
-
-// Admin button (only visible when not already admin)
-if (!isAdmin) {
-  const $btnAdmin = document.createElement("button");
-  $btnAdmin.textContent = "🔒";
-  $btnAdmin.className = "admin-toggle-btn";
-  $btnAdmin.addEventListener("click", askForDeleteAccess);
-  document.body.appendChild($btnAdmin);
-}
-
-loadFeedback();
+initAdminBar(({ isAdmin }) => {
+  if (isAdmin) {
+    loadFeedback();
+  } else {
+    $feedbackList.innerHTML = "<i>Admins only: sign in below.</i>";
+  }
+});

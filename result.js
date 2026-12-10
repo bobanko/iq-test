@@ -20,6 +20,7 @@ import "./result.ga.js";
 import { analytics, logEvent } from "./endpoints/firebase.init.js";
 import { signAnonUser, getCurrentUser } from "./endpoints/auth.js";
 import { getUserData } from "./endpoints/user-data.js";
+import { getPublicProfile } from "./endpoints/public-profile.js";
 import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { initChart } from "./chart.js";
 import { getBestIqPerUser, calcRankingStats } from "./helpers/ranking.js";
@@ -151,7 +152,7 @@ function onHashChanged() {
 async function displayResult({ userResult, allResults }) {
   $testShareLink.value = `${location.origin}#ref=${userResult._userId}`;
 
-  const userData = (await getUserData(userResult._userId)) ?? {};
+  const userData = (await getPublicProfile(userResult._userId)) ?? {};
   const playerName = getDisplayName(userData);
 
   const { stats: resultsStats, datePassed } = userResult;

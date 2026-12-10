@@ -3,19 +3,14 @@ import {
   getDocs,
   query,
   orderBy,
-  where,
 } from "./endpoints/firebase.js";
 import { db } from "./endpoints/firebase.init.js";
 import { deleteResult } from "./endpoints/delete-result.js";
+import { getPublicProfiles } from "./endpoints/public-profile.js";
 import { calcStaticIqByStats } from "./calc-iq.js";
 import { emojiFlags, countries } from "./countries.mapping.js";
 import { formatTimeSpan, getDisplayName } from "./helpers/common.js";
-import { stringToHash } from "./helpers/hash-string.js";
-import { getHashParameter } from "./helpers/hash-param.js";
-
-// ===== Constants =====
-
-const ADMIN_CODE_HASH = 863976026;
+import { initAdminBar } from "./helpers/admin-bar.js";
 
 // ===== State =====
 
@@ -23,28 +18,6 @@ let isAdmin = false;
 let allResults = [];
 let sortColumn = "date";
 let sortDirection = "desc";
-
-// ===== Admin Access =====
-
-function checkAdminAccess() {
-  const adminParam = getHashParameter("admin");
-  if (adminParam !== null && adminParam !== undefined) {
-    if (stringToHash(adminParam) === ADMIN_CODE_HASH) return true;
-  }
-  return false;
-}
-
-function askForDeleteAccess() {
-  const code = prompt("Enter admin code:");
-  if (code === null) return;
-  if (stringToHash(code) === ADMIN_CODE_HASH) {
-    isAdmin = true;
-    $colActions.hidden = false;
-    renderResults();
-  } else {
-    alert("Wrong code");
-  }
-}
 
 // ===== Data Loading =====
 
@@ -59,20 +32,7 @@ async function loadAllResults() {
     ...doc.data(),
   }));
 
-  // fetch user data in batches of 30 (Firestore "in" limit)
-  const userIds = [...new Set(results.map((r) => r._userId).filter(Boolean))];
-  const usersRef = collection(db, "user-data");
-  const users = {};
-
-  for (let i = 0; i < userIds.length; i += 30) {
-    const batch = userIds.slice(i, i + 30);
-    const usersSnapshot = await getDocs(
-      query(usersRef, where("__name__", "in", batch)),
-    );
-    usersSnapshot.docs.forEach((doc) => {
-      users[doc.id] = doc.data();
-    });
-  }
+  const users = await getPublicProfiles(results.map((r) => r._userId));
 
   return results.map((result) => {
     const user = users[result._userId] || {};
@@ -277,16 +237,12 @@ async function init() {
     }
   });
 
-  isAdmin = checkAdminAccess();
-  if (isAdmin) {
-    $colActions.hidden = false;
-  } else {
-    const $btnAdmin = document.createElement("button");
-    $btnAdmin.textContent = "🔒";
-    $btnAdmin.className = "admin-toggle-btn";
-    $btnAdmin.addEventListener("click", askForDeleteAccess);
-    document.body.appendChild($btnAdmin);
-  }
+  // delete buttons for admins (Google sign in), firestore.rules check it too
+  initAdminBar((state) => {
+    isAdmin = state.isAdmin;
+    $colActions.hidden = !isAdmin;
+    renderResults();
+  });
 
   try {
     allResults = await loadAllResults();

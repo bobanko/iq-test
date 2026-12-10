@@ -19,6 +19,7 @@ export {
   Timestamp,
   serverTimestamp,
   getCountFromServer,
+  writeBatch,
 } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 
 export {
@@ -27,6 +28,8 @@ export {
   updateProfile,
   updateEmail,
   signInWithPopup,
+  signOut,
+  onAuthStateChanged,
   GoogleAuthProvider,
   //   EmailAuthProvider,
   linkWithCredential,

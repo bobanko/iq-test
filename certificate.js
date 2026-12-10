@@ -10,7 +10,7 @@ import {
 import { formatTimeSpan, getDisplayName } from "./helpers/common.js";
 import { getHashParameter } from "./helpers/hash-param.js";
 import { getBestIqPerUser, calcRankingStats } from "./helpers/ranking.js";
-import { getUserData } from "./endpoints/user-data.js";
+import { getPublicProfile } from "./endpoints/public-profile.js";
 import { generateCertificateText } from "./helpers/tier-generator.js";
 import { stringToHash } from "./helpers/hash-string.js";
 import { getArchetype } from "./helpers/archetypes.js";
@@ -1043,7 +1043,7 @@ if (!resultId) {
       getAllResults(),
     ]);
 
-    const userData = (await getUserData(userResult._userId)) ?? {};
+    const userData = (await getPublicProfile(userResult._userId)) ?? {};
     const playerName = getDisplayName(userData);
 
     const { stats, datePassed } = userResult;

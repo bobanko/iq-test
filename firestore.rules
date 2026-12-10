@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Deployed with `firebase deploy --only firestore:rules`.
+// Private data (email, ip info, birth...) lives in user-data and is read only by its owner and admins.
+// Everything a public page shows about a player is in public-profiles.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // an admin signs in with Google and has a doc admins/{uid}, added by hand in the console
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isShortString(data, key, maxSize) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxSize);
+    }
+
+    match /admins/{userId} {
+      // lets the page ask "am I an admin?"
+      allow read: if isOwner(userId);
+      allow write: if false;
+    }
+
+    match /user-data/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create, update: if isOwner(userId);
+      allow delete: if isAdmin();
+    }
+
+    match /public-profiles/{userId} {
+      allow read: if true;
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['displayName', 'countryCode'])
+        && isShortString(request.resource.data, 'displayName', 100)
+        && isShortString(request.resource.data, 'countryCode', 3);
+      allow delete: if isAdmin();
+    }
+
+    match /quiz-results/{resultId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data._userId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /feedback/{feedbackId} {
+      // anyone may send feedback, only admins may read it: it has emails
+      allow create: if request.resource.data.get('_userId', null)
+        == (signedIn() ? request.auth.uid : null);
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
