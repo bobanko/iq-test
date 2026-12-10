@@ -10,7 +10,10 @@
 
 export const FLAG_FONT_NAME = "Twemoji Country Flags";
 
-const FLAG_FONT_URL = new URL("../fonts/TwemojiCountryFlags.woff2", import.meta.url).href;
+// tune by eye: 👾 next to a Twemoji flag should look the same height
+const SPACE_FLAG_SIZE_ADJUST = "80%";
+
+const FLAG_FONT_URL =new URL("../fonts/TwemojiCountryFlags.woff2", import.meta.url).href;
 
 const EMOJI_FONT_STACK =
   '"Twemoji Mozilla","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji","EmojiOne Color","Android Emoji",sans-serif';
@@ -55,6 +58,14 @@ export function polyfillCountryFlagEmojis() {
       U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
     src: url("${FLAG_FONT_URL}") format("woff2");
     font-display: swap;
+  }
+  /* 👾 is the "no country" flag (countries.mapping.js, "__"); it isn't in the flags font,
+     so pull it from the system emoji font, scaled to match the Twemoji flags */
+  @font-face {
+    font-family: "${FLAG_FONT_NAME}";
+    unicode-range: U+1F47E;
+    src: local("Segoe UI Emoji"), local("SegoeUIEmoji");
+    size-adjust: ${SPACE_FLAG_SIZE_ADJUST};
   }`;
   document.head.appendChild($style);
 

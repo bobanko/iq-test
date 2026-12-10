@@ -82,7 +82,7 @@ async function loadAllResults() {
     return {
       id: result.id,
       iq,
-      countryCode: user.countryCode || "—",
+      countryCode: user.countryCode || "__",
       displayName: user.displayName || "anon",
       datePassed,
       timeSpent: result.stats?.timeSpent || 0,

@@ -599,6 +599,9 @@ function fillSelect({ $select, dataEntries }) {
 async function loadFormSelects() {
   const countryEntries = Object.entries(countries).map(
     ([countryCode, countryName]) => {
+      // "__" is "Outer space" in stats; on the form make it clear it's the opt-out
+      if (countryCode === "__") countryName = "Outer space (rather not say)";
+
       return [countryCode, `${emojiFlags[countryCode]} ${countryName}`];
     },
   );

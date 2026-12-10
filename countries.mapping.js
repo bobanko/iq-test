@@ -4,7 +4,7 @@ import { polyfillCountryFlagEmojis } from "./helpers/flag-emoji-polyfill.js";
 polyfillCountryFlagEmojis();
 
 export const countries = {
-  __: "",
+  __: "Outer space",
   AF: "Afghanistan",
   AX: "Åland Islands",
   AL: "Albania",
@@ -253,7 +253,7 @@ export const countries = {
 };
 
 export const emojiFlags = {
-  __: "🏳️",
+  __: "👾",
   AF: "🇦🇫",
   AX: "🇦🇽",
   AL: "🇦🇱",
