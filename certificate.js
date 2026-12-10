@@ -597,6 +597,38 @@ function renderGrade(iq) {
     </g>`;
 }
 
+// ===== Name underline (same felt marker as the grade) =====
+
+function renderNameMark() {
+  const w = Math.round($certName.offsetWidth) + 10;
+  if (w < 20) return;
+  const h = 16;
+  const color = getGrade(0).color;
+  const rng = getSeededRandom(w * 7919);
+  const j = (n) => ((rng() - 0.5) * n).toFixed(1);
+
+  const main = `M 2 ${5 + +j(1.5)} Q ${(w * 0.42).toFixed(1)} ${1.5 + +j(2)} ${w - 2} ${4 + +j(1.5)}`;
+  const second = `M 9 ${11 + +j(1)} Q ${(w * 0.55).toFixed(1)} ${8 + +j(2)} ${w - 12} ${10 + +j(1)}`;
+
+  $certNameMark.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  $certNameMark.setAttribute("width", w);
+  $certNameMark.innerHTML = `
+    <defs>
+      <filter id="name-felt" x="-4%" y="-60%" width="108%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+    <g filter="url(#name-felt)" fill="none" stroke="${color}" stroke-linecap="round">
+      <path d="${main}" stroke-width="3.8" opacity="0.84" />
+      <path d="${main}" transform="translate(0.4 0.3)" stroke-width="1.9" opacity="0.5" />
+      <path d="${second}" stroke-width="2.3" opacity="0.65" />
+    </g>`;
+}
+
+// name width changes with web fonts loading and with the layout
+new ResizeObserver(renderNameMark).observe($certName);
+
 // ===== Perforations =====
 
 const PUNCH_ROWS = [

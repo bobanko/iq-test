@@ -472,11 +472,16 @@ body {
 }
 
 /* name underlined with the same red felt marker as the grade */
-.cert-name {
-  display: inline-block;
+.cert-name-wrap {
+  position: relative;
+  align-self: flex-start;
   max-width: 100%;
-  box-sizing: border-box;
-  padding: 0 8px 8px 0;
+}
+
+.cert-name {
+  display: block;
+  max-width: 100%;
+  padding-bottom: 9px;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.2;
@@ -485,9 +490,16 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  vertical-align: top;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c81e1e' stroke-linecap='round'%3E%3Cpath d='M1 5.5 Q 38 2.5 99 4.5' stroke-width='3.4' opacity='.82' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6 10 Q 52 7.5 94 8.8' stroke-width='2' opacity='.6' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E")
-    left bottom / 100% 12px no-repeat;
+}
+
+.cert-name-mark {
+  position: absolute;
+  left: -4px;
+  bottom: -2px;
+  height: 16px;
+  overflow: visible;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .cert-score {

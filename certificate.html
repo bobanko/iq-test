@@ -75,8 +75,13 @@
             <section class="cert-identity" aria-label="Test score">
               <dl class="cert-subject">
                 <dt>SUBJECT:</dt>
-                <dd>
-                  <span class="cert-name imprint" data-cert="playerName"></span>
+                <dd class="cert-name-wrap">
+                  <span
+                    id="$certName"
+                    class="cert-name imprint"
+                    data-cert="playerName"
+                  ></span>
+                  <svg id="$certNameMark" class="cert-name-mark" role="presentation"></svg>
                 </dd>
               </dl>
               <div class="cert-score">
