@@ -655,26 +655,45 @@ button.action-btn {
     translate 200ms,
     background-color 200ms;
 
-  background-color: var(--color);
-  color: white;
-  text-shadow: 1px 1px 2px hsl(from var(--color) h s calc(l - 35));
-  border: 2px solid hsl(from var(--color) h s calc(l + 15));
-  box-shadow:
-    0 0 2px 2px #00000030,
-    inset 0 0 0 2px white;
+  /* --color is the button's hue; like the stat cards above: pastel card, dark tinted text */
+  --bg: hsl(from var(--color) h s 94%);
+  --fg: hsl(from var(--color) h s 25%);
+  --edge: hsl(from var(--color) h s 70%);
+
+  background-color: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--edge);
+  box-shadow: 0 2px 3px hsl(from var(--color) h s 20% / 0.1);
 
   box-sizing: border-box;
 
   &:hover {
     translate: 0 -2px;
-    box-shadow:
-      0 4px 12px hsl(from var(--color) h s l / 0.4),
-      0 0 2px 2px #00000020,
-      inset 0 0 0 2px white;
+    background-color: hsl(from var(--color) h s 90%);
+    box-shadow: 0 4px 12px hsl(from var(--color) h s l / 0.3);
   }
   &:active {
     translate: 0 0;
-    background-color: hsl(from var(--color) h calc(s - 10) calc(l - 15));
+    background-color: hsl(from var(--color) h s 85%);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--edge);
+    outline-offset: 2px;
+  }
+
+  /* the main call to action: solid, like .btn-primary */
+  &.primary {
+    /* darker than --color itself, so white text stays readable */
+    --bg: hsl(from var(--color) h s 36%);
+    --fg: white;
+    --edge: hsl(from var(--color) h s 28%);
+
+    &:hover {
+      background-color: hsl(from var(--color) h s 32%);
+    }
+    &:active {
+      background-color: var(--edge);
+    }
   }
 
   strong {
@@ -685,7 +704,7 @@ button.action-btn {
 
   span {
     font-size: 12px;
-    opacity: 0.6;
+    opacity: 0.75;
   }
 
   .btn-arrow {
@@ -696,10 +715,9 @@ button.action-btn {
     width: 28px;
     height: 28px;
 
-    background: #00000018;
+    color: var(--bg);
+    background: var(--fg);
     border-radius: 50%;
-    border: 2px solid hsl(from var(--color) h calc(s * 0.6) calc(l - 15));
-    box-shadow: inset 0 0 0 1px white;
 
     font-size: 18px;
     font-weight: 700;
