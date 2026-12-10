@@ -30,6 +30,21 @@ const patternsInRowDefault = 3;
 const patternsInColDefault = 3;
 const timer = new Timer();
 
+// square pattern side that fits cols x rows into the .pattern-area box (340x340, see quiz.css)
+// e.g. 3x3: (340 - 2*10 border - 2*10 gaps) / 3 = 100px
+function fitPatternSizePx({
+  cols,
+  rows,
+  areaPx = 340,
+  paddingPx = 10,
+  gapPx = 10,
+  maxPx = 320,
+}) {
+  const fit = (count) => (areaPx - paddingPx * 2 - gapPx * (count - 1)) / count;
+
+  return Math.min(fit(cols), fit(rows), maxPx);
+}
+
 const clockEmojis = [
   "🕛",
   "🕐",
@@ -272,21 +287,16 @@ function generateQuiz({ seed }) {
               patternsInCol = patternsInColDefault,
             } = questionData;
             // todo(vmyshko): extract this to common, cause other question-types should reset this
-            // 100 + 10 + 100 + 10 + 100 + 10
 
-            const rowColMaxPatterns = patternsInRow;
-            // todo(vmyshko): fix and re-check for cutouts and in-row-2/in-col-3 configs
-            // Math.max(patternsInRow, patternsInCol);
-            const targetWidthPx = 340; //px - total width that we want to get
-            const maxPatternSizePx = 320;
-            const outerBorderPx = 10 * 2; //px
-            const gapsPx = 10 * (rowColMaxPatterns - 1);
-            const patternSizePx =
-              (targetWidthPx - outerBorderPx - gapsPx) / rowColMaxPatterns;
+            // rows actually drawn: a 3x3 with a hidden last row has 2, a 2-wide grid of 6 has 3
+            const rows = Math.max(
+              1,
+              Math.ceil(questionPatterns.length / patternsInRow) || patternsInCol,
+            );
 
             $patternArea.style.setProperty(
               "--pattern-size",
-              `${Math.min(patternSizePx, maxPatternSizePx)}px`,
+              `${fitPatternSizePx({ cols: patternsInRow, rows })}px`,
             );
           }
 
