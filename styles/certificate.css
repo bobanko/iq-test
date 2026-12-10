@@ -943,172 +943,209 @@ body {
 /* ===== Portrait card (mobile): same blocks, vertical perforation ===== */
 /* ===================================================================== */
 
+/*
+  ruler ............................
+  title ............................
+  [ score      | meta      ] | punch
+  [ chart      | telemetry ] | strip
+  [ qr         | footer    ] |
+*/
 .cert-page.is-portrait {
-  --pad-x: 24px;
+  --pad-x: 22px;
+  --punch-head: 20px;
 
-  width: 620px;
+  width: 640px;
   padding: 14px var(--pad-x) 16px;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas:
-    "ruler ruler"
-    "mast mast"
-    "punch results"
-    "footer footer";
-  column-gap: 16px;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) auto;
+  align-items: start;
 
-  > .cert-ruler {
-    grid-area: ruler;
+  /* masthead and results dissolve into the card grid */
+  .cert-masthead,
+  .cert-results {
+    display: contents;
   }
 
-  > .cert-masthead {
-    grid-area: mast;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+  .cert-results > section + section {
+    border-left: 0;
+  }
+
+  > .cert-ruler {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  /* --- title --- */
+
+  .cert-titles {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--form);
   }
 
   .cert-title {
-    font-size: 37px;
+    font-size: 38px;
   }
 
   .cert-subtitle {
     font-size: 13px;
   }
 
-  /* --- results: stacked blocks --- */
-
-  > .cert-results {
-    grid-area: results;
-    grid-template-columns: minmax(0, 1fr);
-    margin: 0;
-  }
-
-  /* the masthead rule already closes the block above */
-  .cert-subject {
-    border-top: 0;
-  }
-
-  .cert-results > section + section {
-    border-left: 0;
-    border-top: 1px solid var(--form-rule);
-  }
+  /* --- row 1: score | meta --- */
 
   .cert-identity {
-    padding: 2px 0 12px;
+    grid-column: 1 / 8;
+    grid-row: 3;
+    align-self: stretch;
+    gap: 6px;
+    padding: 8px 14px 10px 0;
+  }
+
+  .cert-subject {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .cert-name {
+    font-size: 15px;
+  }
+
+  .cert-iq {
+    font-size: 62px;
+  }
+
+  .cert-percentile {
+    font-size: 17px;
   }
 
   .cert-score {
     width: fit-content;
   }
 
+  .cert-grade {
+    right: -68px;
+    bottom: 8px;
+    width: 82px;
+  }
+
+  .cert-status {
+    font-size: 11px;
+  }
+
+  .cert-meta {
+    grid-column: 8 / 13;
+    grid-row: 3;
+    align-self: stretch;
+    padding: 8px 0 10px 12px;
+    border-top: 0;
+    border-left: 1px solid var(--form-rule);
+
+    > div {
+      font-size: 11px;
+      flex-direction: column;
+      gap: 0;
+      padding: 4px 0;
+    }
+
+    dd {
+      text-align: left;
+    }
+  }
+
+  /* --- row 2: chart | telemetry --- */
+
   .cert-analysis,
   .cert-telemetry {
+    grid-row: 4;
+    align-self: stretch;
     padding: 10px 0 12px;
+    border-top: 1px solid var(--form-rule);
+  }
+
+  .cert-analysis {
+    grid-column: 1 / 7;
+    padding-right: 12px;
+  }
+
+  .cert-telemetry {
+    grid-column: 7 / 13;
+    padding-left: 12px;
+    border-left: 1px solid var(--form-rule);
+  }
+
+  .cert-section-title {
+    font-size: 12px;
   }
 
   .cert-plot {
-    height: 150px;
+    height: 124px;
+  }
+
+  .cert-plot-tag {
+    font-size: 11px;
+  }
+
+  .cert-axis {
+    font-size: 10.5px;
+    margin-inline: -4px;
   }
 
   .cert-chart-legend {
-    padding-top: 8px;
+    font-size: 10.5px;
   }
 
-  .cert-verification {
-    padding: 14px 0 4px;
-  }
-
-  /* --- perforation: vertical strip, one row per question --- */
-
-  > .cert-perforations {
-    grid-area: punch;
-    display: flex;
-    gap: 6px;
-    padding: 10px 12px 12px 0;
-    border-block: 0;
-    border-right: 1px solid var(--form-rule);
-  }
-
-  .cert-ruler--punch {
-    display: flex;
+  .cert-stats {
     gap: 3px;
-    /* skip the OK/ERR/SKP/FST header row */
-    margin: 0;
-    padding-top: var(--punch-head);
 
-    .cert-ruler-labels,
-    .cert-ruler-marks {
-      grid-template-columns: none;
-      grid-template-rows: repeat(var(--cols, 40), minmax(0, 1fr));
-      height: 100%;
+    dt {
+      font-size: 10px;
     }
 
-    .cert-ruler-labels span {
-      grid-column: auto;
-      grid-row: var(--i);
-      align-self: center;
-      justify-self: end;
+    dd {
+      font-size: 11.5px;
     }
 
-    .cert-ruler-marks {
-      width: 10px;
-      margin: 0;
+    .cert-stat-bar {
+      gap: 2px;
 
       i {
-        align-self: center;
-        justify-self: end;
-        width: 55%;
-        height: 1.5px;
-
-        &.major {
-          width: 100%;
-          height: 2px;
-        }
+        width: 7px;
+        height: 10px;
       }
     }
   }
 
-  .cert-perforations {
-    --punch-head: 22px;
+  /* --- row 3: qr | footer --- */
+
+  .cert-verification {
+    grid-column: 1 / 5;
+    grid-row: 5;
+    align-self: stretch;
+    justify-content: center;
+    padding: 12px 12px 0 0;
+    border-top: 1px solid var(--form-rule);
   }
 
-  .cert-punch-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 26px);
+  .cert-qr {
+    width: 124px;
+    padding: 6px;
   }
 
-  .cert-punch-row {
-    grid-template-columns: none;
-    grid-template-rows: var(--punch-head) repeat(var(--cols, 40), minmax(0, 1fr));
-    height: auto;
-    justify-items: center;
+  .cert-qr-caption {
+    font-size: 10.5px;
   }
-
-  .cert-punch-label {
-    font-size: 10px;
-    align-self: start;
-  }
-
-  .cert-punch-cell {
-    width: 11px;
-    height: 2px;
-
-    &.punched {
-      width: 20px;
-      height: 11px;
-      border-radius: 5px / 2px;
-    }
-  }
-
-  /* --- footer --- */
 
   > .cert-footer {
-    grid-area: footer;
+    grid-column: 5 / 13;
+    grid-row: 5;
+    align-self: stretch;
     grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
     gap: 10px;
-    margin-top: 0;
-    padding-top: 10px;
+    padding: 12px 0 0 12px;
     border-top: 1px solid var(--form-rule);
+    border-left: 1px solid var(--form-rule);
   }
 
   .cert-traits,
@@ -1125,16 +1162,93 @@ body {
     text-align: left;
   }
 
+  /* --- perforation: right edge, ruler on its left, one row per question --- */
+
+  > .cert-perforations {
+    grid-column: 13;
+    grid-row: 3 / 6;
+    align-self: stretch;
+    display: flex;
+    gap: 5px;
+    margin-left: 12px;
+    padding: 8px 0 0 10px;
+    border-block: 0;
+    border-left: 1px solid var(--form-rule);
+  }
+
+  .cert-ruler--punch {
+    display: flex;
+    gap: 3px;
+    margin: 0;
+    /* skip the OK/ERR/SKP/FST header row */
+    padding-top: var(--punch-head);
+
+    .cert-ruler-labels,
+    .cert-ruler-marks {
+      grid-template-columns: none;
+      grid-template-rows: repeat(var(--cols, 40), minmax(0, 1fr));
+      height: 100%;
+    }
+
+    .cert-ruler-labels span {
+      grid-column: auto;
+      grid-row: var(--i);
+      align-self: center;
+      justify-self: end;
+      font-size: 10px;
+    }
+
+    .cert-ruler-marks {
+      width: 9px;
+      margin: 0;
+
+      i {
+        align-self: center;
+        justify-self: end;
+        width: 55%;
+        height: 1.5px;
+
+        &.major {
+          width: 100%;
+          height: 2px;
+        }
+      }
+    }
+  }
+
+  .cert-punch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 24px);
+  }
+
+  .cert-punch-row {
+    grid-template-columns: none;
+    grid-template-rows: var(--punch-head) repeat(var(--cols, 40), minmax(0, 1fr));
+    height: auto;
+    justify-items: center;
+  }
+
+  .cert-punch-label {
+    font-size: 9.5px;
+    align-self: start;
+  }
+
+  .cert-punch-cell {
+    width: 10px;
+    height: 2px;
+
+    &.punched {
+      width: 18px;
+      height: 9px;
+      border-radius: 5px / 2px;
+    }
+  }
+
   /* thumb holds the top of the punch strip */
   .cert-fingerprint {
-    top: 330px;
+    top: 250px;
     bottom: auto;
-    left: 30px;
+    left: auto;
+    right: 30px;
   }
-}
-
-/* portrait: free space sits to the right of the score, put the mark there */
-.cert-page.is-portrait .cert-grade {
-  right: -128px;
-  bottom: 24px;
 }
