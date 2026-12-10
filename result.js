@@ -257,23 +257,23 @@ async function displayResult({ userResult, allResults }) {
   const BRAIN_BY_MODIFIER = {
     // todo(vmyshko): replace by more comic
     Glitch: {
-      img: "brain-smoker.png",
+      img: "brain-smoker.webp",
       label: "some wires are loose",
     },
     "Coinflip Master": {
-      img: "brain-dead.png",
+      img: "brain-dead.webp",
       label: "BRAINZ!",
     },
     Bot: {
-      img: "brain-dummy.png",
+      img: "brain-dummy.webp",
       label: "thoughts not found (404)",
     },
     "Reptile Brain": {
-      img: "brain-reptilian.png",
+      img: "brain-reptilian.webp",
       label: "pure instinct",
     },
     "Quantum Potato": {
-      img: "brain-potato.png",
+      img: "brain-potato.webp",
       label: "superposition of smart",
     },
   };
