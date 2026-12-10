@@ -19,7 +19,7 @@ import {
 } from "./endpoints/get-stats.js";
 import { getCurrentUser, signAnonUser } from "./endpoints/auth.js";
 import { getUserData } from "./endpoints/user-data.js";
-import { saveFeedback } from "./endpoints/save-feedback.endpoint.js";
+import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { fetchClientIpInfo } from "./endpoints/ip-info.js";
 import { calcStaticIqByStats } from "./calc-iq.js";
 import { getDisplayName } from "./helpers/common.js";
@@ -318,28 +318,18 @@ const langsCountryCodes = translationLangKeys.map((key) => ({
     const subject = formData.get("subject");
     const message = formData.get("message");
 
-    const ipInfo = await getCached({
-      fn: fetchClientIpInfo,
-      cacheKey: "client-ip-info",
-    });
+    try {
+      await sendFeedback({ email, displayName, subject, message });
 
-    const userData = {
-      email,
-      displayName,
-      subject,
-      message,
-
-      countryCode: ipInfo.location.country.code,
-
-      ipInfo,
-    };
-
-    await saveFeedback(userData);
-
-    // clear form
-    $formContact.subject.value = "";
-    $formContact.message.value = "";
-
-    $fieldset.disabled = false;
+      // clear form
+      $formContact.subject.value = "";
+      $formContact.message.value = "";
+      showFeedbackPopup("sent");
+    } catch (error) {
+      console.error("feedback not sent", error);
+      showFeedbackPopup("failed");
+    } finally {
+      $fieldset.disabled = false;
+    }
   });
 }

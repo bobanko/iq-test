@@ -19,10 +19,8 @@ import "./result.fbq.js";
 import "./result.ga.js";
 import { analytics, logEvent } from "./endpoints/firebase.init.js";
 import { signAnonUser, getCurrentUser } from "./endpoints/auth.js";
-import { saveFeedback } from "./endpoints/save-feedback.endpoint.js";
 import { getUserData } from "./endpoints/user-data.js";
-import { getCached } from "./helpers/local-cache.helper.js";
-import { fetchClientIpInfo } from "./endpoints/ip-info.js";
+import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { initChart } from "./chart.js";
 import { getBestIqPerUser, calcRankingStats } from "./helpers/ranking.js";
 
@@ -459,26 +457,17 @@ $btnDownloadCertificate.addEventListener("click", () => {
     const message = formData.get("message");
     const selectedReaction = formData.get("reaction");
 
-    const ipInfo = await getCached({
-      fn: fetchClientIpInfo,
-      cacheKey: "client-ip-info",
-    });
+    try {
+      await sendFeedback({ message, resultId, reaction: selectedReaction });
 
-    const userData = {
-      message,
-      resultId,
-
-      reaction: selectedReaction,
-
-      countryCode: ipInfo.location.country.code,
-
-      ipInfo,
-    };
-
-    await saveFeedback(userData);
-    // clear form
-    $formContact.message.value = "";
-
-    $fieldset.disabled = false;
+      // clear form
+      $formContact.message.value = "";
+      showFeedbackPopup("sent");
+    } catch (error) {
+      console.error("feedback not sent", error);
+      showFeedbackPopup("failed");
+    } finally {
+      $fieldset.disabled = false;
+    }
   });
 }

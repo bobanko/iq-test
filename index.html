@@ -592,5 +592,25 @@
         <script type="module" src="./show-version.js" async></script>
       </div>
     </footer>
+    <!-- after a feedback form is sent, see helpers/feedback.helper.js -->
+    <dialog id="$dialogFeedback" class="feedback-popup">
+      <form method="dialog" class="flex-col align-center gap-10">
+        <div data-state="sent" class="flex-col align-center gap-10">
+          <span class="feedback-popup-icon" aria-hidden="true">💌</span>
+          <h3 data-translation="feedback-sent-title">Thanks for your feedback!</h3>
+          <p data-translation="feedback-sent-text">
+            We read every message. It helps us make the test better.
+          </p>
+        </div>
+        <div data-state="failed" class="flex-col align-center gap-10" hidden>
+          <span class="feedback-popup-icon" aria-hidden="true">😵‍💫</span>
+          <h3 data-translation="feedback-failed-title">Message not sent</h3>
+          <p data-translation="feedback-failed-text">
+            Something went wrong. Check your connection and try again: your text is still in the form.
+          </p>
+        </div>
+        <button class="btn-primary" autofocus data-translation="feedback-popup-ok">OK</button>
+      </form>
+    </dialog>
   </body>
 </html>
