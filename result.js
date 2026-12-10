@@ -426,15 +426,19 @@ $btnDownloadCertificate.addEventListener("click", () => {
 {
   const $fieldset = $formContact.querySelector("fieldset");
 
-  // ensure user is signed in (anon)
-  await signAnonUser();
+  // the fieldset is disabled in html: a submit before the handler below exists
+  // would reload the page with the message in the url
+  try {
+    // ensure user is signed in (anon)
+    await signAnonUser();
 
-  // try to pre-fill form
-  $fieldset.disabled = true;
-
-  const user = await getCurrentUser();
-  const userData = (await getUserData(user.uid)) ?? {};
-  const { displayName = "", email = "" } = userData;
+    // try to pre-fill form
+    const user = await getCurrentUser();
+    const userData = (await getUserData(user.uid)) ?? {};
+    const { displayName = "", email = "" } = userData;
+  } catch (error) {
+    console.warn("feedback form: no prefill", error);
+  }
 
   $fieldset.disabled = false;
 

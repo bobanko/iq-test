@@ -277,20 +277,24 @@ const langsCountryCodes = translationLangKeys.map((key) => ({
 {
   const $fieldset = $formContact.querySelector("fieldset");
 
-  await signAnonUser();
+  // the fieldset is disabled in html: a submit before the handler below exists
+  // would reload the page with the name, email and message in the url
+  try {
+    await signAnonUser();
 
-  // try to pre-fill form
-  $fieldset.disabled = true;
+    // try to pre-fill form
+    const user = await getCurrentUser();
+    const userData = (await getUserData(user.uid)) ?? {};
+    const { displayName = "", email = "" } = userData;
+    const formData = { displayName, email };
 
-  const user = await getCurrentUser();
-  const userData = (await getUserData(user.uid)) ?? {};
-  const { displayName = "", email = "" } = userData;
-  const formData = { displayName, email };
+    for (let [key, value] of Object.entries(formData)) {
+      const input = $formContact.elements[key];
 
-  for (let [key, value] of Object.entries(formData)) {
-    const input = $formContact.elements[key];
-
-    input.value = value ?? "";
+      input.value = value ?? "";
+    }
+  } catch (error) {
+    console.warn("contact form: no prefill", error);
   }
 
   $fieldset.disabled = false;
