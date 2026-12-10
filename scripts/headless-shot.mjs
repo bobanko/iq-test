@@ -7,6 +7,7 @@
 //   --eval <js>       expression to print as JSON once the wait is over
 //   --out <file>      screenshot path, default <os tmp>/headless-shot.png
 //   --width <px>      window width, default 1280 (headless Chrome won't go below ~500)
+//   --mobile <px>     emulate a phone of this CSS width (e.g. 390 for iPhone 14), dpr 3, touch, mobile UA
 //   --timeout <ms>    max wait, default 30000
 //
 // Example: wait for the landing "Recent Results" and list rows whose name collapsed
@@ -56,6 +57,7 @@ const { values: opts, positionals } = parseArgs({
     eval: { type: "string" },
     out: { type: "string", default: path.join(os.tmpdir(), "headless-shot.png") },
     width: { type: "string", default: "1280" },
+    mobile: { type: "string" },
     timeout: { type: "string", default: "30000" },
   },
 });
@@ -162,6 +164,15 @@ try {
   await send("Runtime.enable");
   await send("Page.enable");
   await send("Network.setCacheDisabled", { cacheDisabled: true });
+  if (opts.mobile) {
+    const width = Number(opts.mobile);
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 3, mobile: true });
+    await send("Emulation.setTouchEmulationEnabled", { enabled: true });
+    await send("Emulation.setUserAgentOverride", {
+      userAgent:
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    });
+  }
   await send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}/${page}` });
 
   // Firestore data comes after load, so poll the wait expression instead of --virtual-time-budget
