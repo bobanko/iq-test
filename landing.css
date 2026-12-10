@@ -186,15 +186,23 @@ section {
     line-height: 30px;
     display: flex;
     align-items: center;
+
+    /* fixed slot: native emoji (👾 on Windows) are wider than flags and pushed the name */
+    box-sizing: content-box;
+    flex: none;
+    width: 1em;
+    justify-content: center;
   }
 
   .item-text-block {
     display: flex;
     justify-content: center;
 
-    width: 180px;
+    width: 185px;
 
+    /* block is only 40px tall: a wrapped date used to squash the name to 0 height */
     .item-name {
+      flex-shrink: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -202,6 +210,9 @@ section {
 
     .item-date {
       color: darkgray;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 }
