@@ -1,0 +1,455 @@
+<style>
+#iq-test-interface {
+  --ink: #202622;
+  --frame: #222924;
+  --paper: #f5f1e6;
+  --blue: #34505c;
+  --line: #a7aa99;
+  --quiet: #eae7db;
+  --active: #c9ef60;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  width: 100%;
+}
+#iq-test-interface *, #iq-test-interface *::before, #iq-test-interface *::after { box-sizing: border-box; }
+#iq-test-interface .terminal {
+  container-type: inline-size;
+  position: relative;
+  border: 1px solid #3a433b;
+  background: var(--frame);
+  color: var(--ink);
+  padding: 0 11px 11px;
+  font: 500 14px/1.3 Inter, "Helvetica Neue", Arial, sans-serif;
+}
+#iq-test-interface .topbar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: clamp(12px, 3cqi, 32px);
+  min-height: 63px;
+  padding: 5px 12px;
+  color: #f8f4e8;
+}
+#iq-test-interface .wordmark {
+  font: 950 30px/.95 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.075em;
+}
+#iq-test-interface .session-metric {
+  display: grid;
+  gap: 2px;
+  font: 650 12px/1.1 var(--mono);
+  white-space: nowrap;
+}
+#iq-test-interface .session-metric small {
+  color: #c7cfc0;
+  font: 600 10px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+#iq-test-interface .session-metric strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+#iq-test-interface .work-area {
+  background: var(--paper);
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%);
+}
+#iq-test-interface .intro { padding: 18px clamp(12px, 2.6cqi, 29px) 12px; }
+#iq-test-interface .index,
+#iq-test-interface .panel-title {
+  margin: 0;
+  color: var(--blue);
+  font: 750 11px/1.25 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#iq-test-interface h2 {
+  color: var(--ink);
+  margin: 3px 0 0;
+  font: 800 clamp(24px, 4.3cqi, 40px)/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.05em;
+}
+#iq-test-interface .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  margin: 0 clamp(12px, 2.6cqi, 29px);
+  border-top: 1px solid var(--blue);
+}
+#iq-test-interface .problem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  padding: clamp(16px, 3cqi, 33px) clamp(12px, 2.5cqi, 28px) clamp(16px, 3cqi, 33px) 0;
+  background: repeating-linear-gradient(90deg, transparent 0 49px, #34505c0b 49px 50px);
+}
+#iq-test-interface .matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 427px);
+  gap: clamp(6px, 1cqi, 12px);
+}
+#iq-test-interface .tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  background: white;
+  overflow: hidden;
+}
+#iq-test-interface .horizontal { background: linear-gradient(var(--first) 0 50%, #202622 50% calc(50% + 1px), var(--second) calc(50% + 1px)); }
+#iq-test-interface .vertical { background: linear-gradient(90deg, var(--second) 0 50%, #202622 50% calc(50% + 1px), var(--first) calc(50% + 1px)); }
+#iq-test-interface .missing {
+  border: 1px dashed #62746d;
+  background: #eeede2;
+  color: var(--blue);
+  font: 600 clamp(28px, 7cqi, 62px)/1 var(--mono);
+}
+#iq-test-interface .glyph {
+  width: var(--shape-size, 31%);
+  aspect-ratio: 1;
+  display: block;
+  background: var(--shape-color);
+  border: 2px solid #252a24;
+}
+#iq-test-interface .circle { border-radius: 50%; }
+#iq-test-interface .square { border-radius: 9%; }
+#iq-test-interface .triangle {
+  position: relative;
+  border: none;
+  clip-path: polygon(50% 0, 100% 94%, 0 94%);
+  background: #252a24;
+}
+#iq-test-interface .triangle::after {
+  position: absolute;
+  inset: 5%;
+  background: var(--shape-color);
+  content: "";
+  clip-path: polygon(50% 0, 100% 94%, 0 94%);
+}
+#iq-test-interface .answers {
+  min-width: 0;
+  padding: 12px 0 15px clamp(11px, 2.25cqi, 23px);
+  border-left: 1px solid var(--line);
+}
+#iq-test-interface .choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, .9cqi, 10px);
+  margin-top: 9px;
+}
+#iq-test-interface button {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 650 12px/1.12 var(--mono);
+}
+#iq-test-interface button:focus-visible, #iq-test-interface summary:focus-visible {
+  outline: 2px solid #345f90;
+  outline-offset: 2px;
+}
+#iq-test-interface button:disabled { opacity: .45; }
+#iq-test-interface .choice {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  gap: 5px 2px;
+  min-width: 0;
+  padding: 5px;
+  background: #f9f7ee;
+}
+#iq-test-interface .choice:hover:not(:disabled) { border-color: var(--ink); }
+#iq-test-interface .choice .tile { grid-column: 1 / -1; width: 100%; border-color: #c8c8bc; }
+#iq-test-interface .choice .check { visibility: hidden; }
+#iq-test-interface .choice[aria-pressed="true"] {
+  background: var(--active);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+#iq-test-interface .choice[aria-pressed="true"] .check { visibility: visible; }
+#iq-test-interface .question-index-panel {
+  margin: 0 clamp(12px, 2.6cqi, 29px);
+  border-top: 1px solid var(--blue);
+  border-bottom: 1px solid var(--line);
+}
+#iq-test-interface summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 7px 0;
+  color: var(--ink);
+  font: 700 12px/1.15 var(--mono);
+  list-style: none;
+}
+#iq-test-interface summary::-webkit-details-marker { display: none; }
+#iq-test-interface .toggle { font-size: 17px; line-height: 1; color: var(--blue); }
+#iq-test-interface details[open] .toggle { rotate: 180deg; }
+#iq-test-interface .progress-strip { display: grid; grid-template-columns: repeat(40, minmax(0, 1fr)); gap: 2px; }
+#iq-test-interface .progress-strip i { height: 10px; background: #d9dacd; }
+#iq-test-interface .progress-strip i[data-answered] { background: var(--blue); }
+#iq-test-interface .progress-strip i[data-current] { background: var(--active); outline: 1px solid var(--ink); position: relative; }
+#iq-test-interface .number-grid {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0 0 12px;
+}
+#iq-test-interface .number-grid > * {
+  display: grid;
+  place-items: center;
+  min-height: 27px;
+  padding: 0;
+  background: var(--quiet);
+  color: #47564f;
+  font: 700 11px/1 var(--mono);
+}
+#iq-test-interface .number-grid [data-answered] { box-shadow: inset 0 -3px var(--blue); }
+#iq-test-interface .number-grid [aria-current="step"] { background: var(--active); color: var(--ink); border-color: var(--ink); }
+#iq-test-interface .navigation {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 53px;
+  padding: 9px clamp(12px, 2.6cqi, 29px);
+}
+#iq-test-interface .navigation button { min-height: 36px; white-space: nowrap; }
+#iq-test-interface .navigation .forward { background: var(--active); border-color: var(--ink); padding-inline: 15px; }
+#iq-test-interface .navigation .finish { margin-left: auto; border-color: transparent; text-decoration: underline; text-underline-offset: .25em; }
+#iq-test-interface dialog {
+  width: min(calc(100% - 28px), 330px);
+  border: 1px solid var(--blue);
+  padding: 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#iq-test-interface dialog::backdrop { background: #20262278; }
+#iq-test-interface .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+#iq-test-interface button[value=finish] { background: var(--active); border-color: var(--ink); }
+#iq-test-interface .live { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+@container (max-width: 535px) {
+  #iq-test-interface .workspace { grid-template-columns: 1fr; }
+  #iq-test-interface .problem { padding: 12px 0; }
+  #iq-test-interface .matrix { width: min(100%, 310px); }
+  #iq-test-interface .answers { padding: 9px 0 13px; border-top: 1px solid var(--line); border-left: 0; }
+  #iq-test-interface .choices { max-width: 350px; margin: 7px auto 0; }
+  #iq-test-interface .choice .tile { aspect-ratio: 1.35; }
+  #iq-test-interface .number-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+@container (max-width: 350px) {
+  #iq-test-interface .topbar { gap: 10px; padding-inline: 4px; }
+  #iq-test-interface .wordmark { font-size: 25px; }
+  #iq-test-interface .progress-strip { gap: 1px; }
+  #iq-test-interface .number-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (pointer: coarse) {
+  #iq-test-interface .navigation button { min-height: 44px; }
+  #iq-test-interface summary { min-height: 44px; }
+  #iq-test-interface .number-grid button { min-height: 44px; }
+  #iq-test-interface .number-grid { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+}
+</style>
+<div id="iq-test-interface">
+  <article class="terminal" aria-label="420IQ test interface">
+    <header class="topbar">
+      <strong class="wordmark">420IQ</strong>
+      <div class="session-metric"><small>Answered</small><strong data-count>16 / 40</strong></div>
+      <div class="session-metric"><small>Time left</small><strong>39:04</strong></div>
+    </header>
+    <div class="work-area">
+      <header class="intro">
+        <p class="index" data-label>Question 21 / 40</p>
+        <h2>Complete the pattern</h2>
+      </header>
+      <div class="workspace">
+        <section class="problem" aria-label="Pattern">
+          <div class="matrix"></div>
+        </section>
+        <section class="answers" aria-label="Answer choices">
+          <h3 class="panel-title">Choose one answer</h3>
+          <div class="choices"></div>
+        </section>
+      </div>
+      <details class="question-index-panel">
+        <summary class="cursor-interaction">
+          Questions
+          <span class="progress-strip" aria-hidden="true"></span>
+          <span class="toggle" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="number-grid" aria-label="Question numbers"></div>
+      </details>
+      <nav class="navigation" aria-label="Test navigation">
+        <button type="button" class="cursor-interaction" data-prev>← Prev</button>
+        <button type="button" class="forward cursor-interaction" data-next>Next →</button>
+        <button type="button" class="finish cursor-interaction" data-finish>Finish test</button>
+      </nav>
+      <p class="live" aria-live="polite"></p>
+    </div>
+    <dialog aria-labelledby="iq-test-finish">
+      <h2 id="iq-test-finish">Finish test?</h2>
+      <p data-summary></p>
+      <div class="dialog-actions">
+        <button type="button" class="cursor-interaction" value="continue" autofocus>Keep going</button>
+        <button type="button" class="cursor-interaction" value="finish">Finish test</button>
+      </div>
+    </dialog>
+  </article>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("iq-test-interface");
+  const select = selector => root.querySelector(selector);
+  const matrix = select(".matrix");
+  const choices = select(".choices");
+  const navigation = select(".number-grid");
+  const meter = select(".progress-strip");
+  const previous = select("[data-prev]");
+  const next = select("[data-next]");
+  const finish = select("[data-finish]");
+  const dialog = select("dialog");
+  const status = select(".live");
+  const total = 40;
+  const examples = new Map([
+    [20, { side: ["#efb354", "#479fc2"], first: ["square", "#e76478"], second: ["circle", "#48a968"], order: [2, 4, 1, 0, 5, 3] }],
+    [21, { side: ["#00bed2", "#00bd65"], first: ["circle", "#ffdd36"], second: ["triangle", "#ff4e51"], order: [0, 1, 2, 3, 4, 5] }],
+    [22, { side: ["#a683d2", "#ffd97a"], first: ["triangle", "#438db3"], second: ["square", "#f46b4b"], order: [4, 5, 3, 1, 0, 2] }],
+  ]);
+  const letters = "ABCDEF";
+  const originallyAnswered = new Set([1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 17, 18, 19]);
+  const responses = new Map();
+  const cells = [];
+  let current = 21;
+  let finished = false;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function tile(background, shape, size) {
+    const cell = element("span", "tile" + (background ? " " + background : ""));
+    if (shape) {
+      const glyph = element("span", "glyph " + shape[0]);
+      glyph.style.setProperty("--shape-color", shape[1]);
+      glyph.style.setProperty("--shape-size", size);
+      cell.append(glyph);
+    }
+    return cell;
+  }
+
+  for (let number = 1; number <= total; number++) {
+    const mark = element("i", "");
+    const available = examples.has(number);
+    const numberTile = element(available ? "button" : "span", available ? "cursor-interaction" : "", number);
+    if (available) {
+      numberTile.type = "button";
+      numberTile.addEventListener("click", () => goTo(number));
+    }
+    meter.append(mark);
+    navigation.append(numberTile);
+    cells.push({ number, mark, numberTile, available });
+  }
+
+  function paintProgress() {
+    select("[data-count]").textContent = (originallyAnswered.size + responses.size) + " / " + total;
+    for (const { number, mark, numberTile, available } of cells) {
+      const answered = originallyAnswered.has(number) || responses.has(number);
+      mark.toggleAttribute("data-answered", answered);
+      mark.toggleAttribute("data-current", number === current);
+      numberTile.toggleAttribute("data-answered", answered);
+      numberTile.setAttribute("aria-label", "Question " + number + (answered ? ", answered" : ", unanswered"));
+      if (available) {
+        numberTile.setAttribute("aria-current", number === current ? "step" : "false");
+        numberTile.disabled = finished;
+      }
+    }
+    previous.disabled = finished || !examples.has(current - 1);
+    next.disabled = finished || !examples.has(current + 1);
+    finish.disabled = finished;
+  }
+
+  function showQuestion() {
+    const { side, first, second, order } = examples.get(current);
+    select("[data-label]").textContent = "Question " + current + " / " + total;
+    matrix.style.setProperty("--first", side[0]);
+    matrix.style.setProperty("--second", side[1]);
+    matrix.setAttribute("role", "img");
+    matrix.setAttribute("aria-label", "Two rows of three tiles. Top row: horizontal split, horizontal split with a " + first[0] + ", then that " + first[0] + " alone. Bottom row: vertical split, vertical split with a " + second[0] + ", then the missing tile.");
+    matrix.replaceChildren(
+      tile("horizontal"), tile("horizontal", first, "30%"), tile("", first, "30%"),
+      tile("vertical"), tile("vertical", second, "76%"), element("span", "tile missing", "?"),
+    );
+    const variants = [
+      [second, "29%", "small " + second[0]],
+      [[first[0], second[1]], "29%", "small " + first[0] + " in the second shape’s color"],
+      [["square", first[1]], "29%", "small square in the first shape’s color"],
+      [second, "77%", "large " + second[0]],
+      [[first[0], side[0]], "29%", "small " + first[0] + " in the first background color"],
+      [[second[0], side[1]], "77%", "large " + second[0] + " in the second background color"],
+    ];
+    choices.replaceChildren(...order.map((variant, index) => {
+      const [shape, size, label] = variants[variant];
+      const letter = letters[index];
+      const button = element("button", "choice cursor-interaction");
+      const check = element("span", "check", "✓");
+      check.setAttribute("aria-hidden", "true");
+      button.type = "button";
+      button.disabled = finished;
+      button.setAttribute("aria-label", letter + ", " + label);
+      button.setAttribute("aria-pressed", String(responses.get(current) === letter));
+      button.append(element("span", "", letter), check, tile("", shape, size));
+      button.addEventListener("click", () => {
+        responses.set(current, letter);
+        for (const choice of choices.children) choice.setAttribute("aria-pressed", String(choice === button));
+        paintProgress();
+        status.textContent = "Answer " + letter + " selected.";
+      });
+      return button;
+    }));
+    paintProgress();
+  }
+
+  function goTo(number, fromNavigation = false) {
+    if (finished || !examples.has(number)) return;
+    current = number;
+    showQuestion();
+    status.textContent = "Question " + current + " of " + total + ".";
+    if (fromNavigation && document.activeElement.disabled) {
+      (previous.disabled ? next : previous).focus();
+    }
+  }
+
+  previous.addEventListener("click", () => goTo(current - 1, true));
+  next.addEventListener("click", () => goTo(current + 1, true));
+  finish.addEventListener("click", () => {
+    const remaining = total - originallyAnswered.size - responses.size;
+    select("[data-summary]").textContent = remaining + " questions are unanswered.";
+    dialog.returnValue = "";
+    dialog.showModal();
+  });
+  for (const action of dialog.querySelectorAll("button")) {
+    action.addEventListener("click", () => dialog.close(action.value));
+  }
+  dialog.addEventListener("close", () => {
+    if (dialog.returnValue !== "finish") return;
+    finished = true;
+    showQuestion();
+    finish.textContent = "Finished";
+    status.textContent = "Test preview finished.";
+  });
+
+  showQuestion();
+
+  if (globalThis.Tweak) {
+    const options = { accent: "#c9ef60" };
+    const tweak = new Tweak({
+      container: select(".terminal"),
+      onChange: () => root.style.setProperty("--active", options.accent),
+    });
+    tweak.addColorPicker(options, "accent", { label: "Цвет активного состояния", reference: "--active" });
+  }
+})();
+</script>

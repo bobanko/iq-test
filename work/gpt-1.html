@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>420IQ // Certified Result</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f0e7d3;
+      --ink: #201f1b;
+      --blue: #294b62;
+      --rule: #47697c86;
+      --lime: #bde942;
+      --red: #a33126;
+      --desk: #292825;
+      --form: "Courier New", monospace;
+      --display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(8px, 2.2vw, 34px);
+      display: grid;
+      align-items: center;
+      background: radial-gradient(ellipse at 45% 15%, #41403a, var(--desk) 75%);
+      color: var(--ink);
+      font: 700 16px/1.25 var(--form);
+    }
+    h1, h2, p, figure, dl, dd { margin: 0; }
+    a { color: inherit; }
+    main { width: min(100%, 1500px); margin: auto; container-type: inline-size; }
+    .certificate {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 1.35cqi 2.65cqi 1.5cqi;
+      border: 1px solid #a79d86;
+      border-radius: 10px 13px 14px 12px;
+      clip-path: polygon(3.15% 0, 100% 0, 100% 100%, 0 100%, 0 6.25%);
+      background: linear-gradient(103deg, #f8f0df, var(--paper) 54%, #eee1c5);
+      box-shadow: inset 0 0 2cqi #9073523b;
+    }
+    .certificate::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--grain, none) repeat;
+      opacity: .41;
+      mix-blend-mode: multiply;
+    }
+    .wear { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+    .fingerprint {
+      position: absolute;
+      top: 42%;
+      left: -1.4cqi;
+      width: 4.4cqi;
+      height: 6cqi;
+      transform: rotate(-28deg);
+      background:
+        repeating-radial-gradient(ellipse at 47% 48%, #5b514c8a 0 .65px, transparent .93px 2.95px);
+      mask-image: radial-gradient(ellipse, #000 20%, #0009 60%, transparent 73%);
+      opacity: .58;
+    }
+    .coffee {
+      position: absolute;
+      right: -3cqi;
+      bottom: -7.1cqi;
+      width: 13.3cqi;
+      aspect-ratio: 1;
+      border: clamp(2px, .32cqi, 5px) solid #965a2b5c;
+      border-left-color: #965a2b2c;
+      border-top-color: #9e633e6c;
+      border-radius: 50%;
+      transform: rotate(-22deg) scaleY(.9);
+      box-shadow: inset 0 0 3px #aa6d3b5e, 0 0 2px #965a2b63;
+    }
+    .crease {
+      position: absolute;
+      top: -3cqi;
+      right: 23%;
+      height: 19cqi;
+      width: 3px;
+      transform: rotate(28deg);
+      transform-origin: top;
+      background: linear-gradient(90deg, #a98c6780, #fff9e9dd 66%, transparent);
+      mask-image: linear-gradient(#000, transparent 96%);
+      opacity: .65;
+    }
+    .ruler { margin: 0 0 1.35cqi; color: var(--blue); }
+    .ruler-labels, .ruler-marks {
+      display: grid;
+      grid-template-columns: repeat(80, minmax(0, 1fr));
+    }
+    .ruler-labels span {
+      justify-self: center;
+      font-size: clamp(8px, .91cqi, 13px);
+      line-height: 1;
+    }
+    .ruler-marks { height: .75cqi; min-height: 4px; }
+    .ruler-marks i { height: 42%; border-left: 1px solid var(--rule); }
+    .ruler-marks i.major { height: 100%; border-left-color: var(--blue); }
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 1.7cqi;
+      padding-bottom: 1.15cqi;
+      border-bottom: 1px solid var(--blue);
+    }
+    h1 {
+      position: relative;
+      z-index: 0;
+      display: inline-block;
+      font: 900 clamp(24px, 3.65cqi, 57px)/.98 var(--display);
+      letter-spacing: -.055em;
+    }
+    h1::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 67% -2.6% -3% -.5%;
+      background: var(--lime);
+      clip-path: polygon(0 7%, 99% 0, 100% 86%, 1% 100%, 0 80%);
+    }
+    .subtitle {
+      margin-top: .7cqi;
+      font-size: clamp(10px, 1.25cqi, 19px);
+      letter-spacing: .105em;
+      color: var(--blue);
+    }
+    .metadata { border-top: 1px solid var(--rule); }
+    .metadata > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: .35cqi .15cqi;
+      border-bottom: 1px solid var(--rule);
+      font-size: clamp(10px, 1.03cqi, 16px);
+    }
+    dt, .section-title, .form-label { color: var(--blue); }
+    .imprint {
+      color: var(--ink);
+      letter-spacing: .015em;
+      text-shadow: .23px .12px #27231a4d;
+    }
+    .results {
+      display: grid;
+      grid-template-columns: minmax(0, 28fr) minmax(0, 45fr) minmax(0, 24fr);
+      margin: .8cqi 0;
+    }
+    .identity {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5cqi 1.2cqi 4cqi 0;
+    }
+    .subject {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .3rem .65rem;
+      align-items: baseline;
+      border-block: 1px solid var(--blue);
+      padding: 1.1cqi .15cqi;
+      font-size: clamp(12px, 1.45cqi, 24px);
+      overflow-wrap: anywhere;
+    }
+    .subject dd { font-size: 1.13em; }
+    .score {
+      padding-left: .15cqi;
+      font: 900 clamp(44px, 7.55cqi, 116px)/.94 var(--display);
+      letter-spacing: -.085em;
+      white-space: nowrap;
+    }
+    .percentile {
+      padding: 1.15cqi .25cqi 0;
+      font-size: clamp(14px, 2.05cqi, 31px);
+      line-height: 1;
+    }
+    .analysis {
+      border-inline: 1px solid var(--rule);
+      padding: 0 1.55cqi .1cqi;
+    }
+    .section-title {
+      font: 700 clamp(13px, 1.52cqi, 23px)/1.15 var(--form);
+      letter-spacing: .07em;
+    }
+    .chart { margin: .95cqi .15cqi .4cqi; }
+    .plot {
+      position: relative;
+      height: max(107px, 10.4cqi);
+      border: 1px solid var(--rule);
+      border-bottom-color: var(--blue);
+      background:
+        repeating-linear-gradient(to bottom, #597b8f24 0 1px, transparent 1px 11.111%),
+        repeating-linear-gradient(to right, #597b8f39 0 1px, transparent 1px 5%);
+    }
+    .plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .chart-marker {
+      position: absolute;
+      top: .5cqi;
+      left: var(--marker-left, 95%);
+      transform: translateX(var(--marker-align, -100%));
+      padding: .25em .5em;
+      border-radius: 2px;
+      background: var(--ink);
+      color: #fff5de;
+      font-size: clamp(9px, 1.11cqi, 16px);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .axis {
+      display: flex;
+      justify-content: space-between;
+      color: var(--blue);
+      font-size: clamp(10px, 1.15cqi, 17px);
+      margin-top: .26cqi;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr) max-content;
+      gap: .24em .4em;
+      align-items: baseline;
+      font-size: clamp(11px, 1.22cqi, 18px);
+    }
+    .stats > div {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-items: baseline;
+    }
+    .stats > div::after {
+      content: "";
+      grid-column: 2;
+      grid-row: 1;
+      border-bottom: 2px dotted var(--rule);
+    }
+    .stat-bar {
+      white-space: nowrap;
+      font-family: Menlo, Consolas, monospace;
+      font-size: .91em;
+      font-weight: 400;
+    }
+    .stat-bar .empty { color: #4b514b; }
+    .stats dd {
+      grid-column: 3;
+      grid-row: 1;
+      display: flex;
+      gap: .4em;
+      align-items: baseline;
+      justify-content: end;
+    }
+    .stat-percent { min-width: 4ch; text-align: right; }
+    .verification {
+      display: grid;
+      justify-items: center;
+      align-content: space-between;
+      padding: 0 .35cqi 0 1.55cqi;
+      gap: .8cqi;
+    }
+    .grade {
+      margin: -.45cqi 0 0;
+      color: var(--red);
+      font: 700 clamp(46px, 6.7cqi, 106px)/.95 "Marker Felt", "Comic Sans MS", cursive;
+      transform: rotate(-12deg);
+      text-shadow: .4px 0 #a3312670;
+    }
+    .grade::after {
+      content: "";
+      position: absolute;
+      inset: 91% -12% 0 -12%;
+      height: .07em;
+      background: currentColor;
+      clip-path: polygon(0 54%, 32% 4%, 89% 0, 100% 29%, 96% 75%, 30% 67%, 0 100%);
+    }
+    .qr {
+      display: grid;
+      justify-items: center;
+      gap: .27em;
+      width: min(100%, 17cqi);
+      color: var(--blue);
+      font-size: clamp(9px, 1.15cqi, 18px);
+      text-decoration: none;
+    }
+    .qr:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .qr img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      image-rendering: pixelated;
+      display: block;
+      padding: 1%;
+      mix-blend-mode: multiply;
+      background:
+        linear-gradient(var(--blue) 0 0) left top / 13px 2px no-repeat,
+        linear-gradient(var(--blue) 0 0) left top / 2px 13px no-repeat,
+        linear-gradient(var(--blue) 0 0) right top / 13px 2px no-repeat,
+        linear-gradient(var(--blue) 0 0) right top / 2px 13px no-repeat,
+        linear-gradient(var(--blue) 0 0) bottom left / 13px 2px no-repeat,
+        linear-gradient(var(--blue) 0 0) bottom left / 2px 13px no-repeat,
+        linear-gradient(var(--blue) 0 0) bottom right / 13px 2px no-repeat,
+        linear-gradient(var(--blue) 0 0) bottom right / 2px 13px no-repeat;
+    }
+    .perforations {
+      --row-label: clamp(23px, 3.05cqi, 46px);
+      border-block: 1px solid var(--rule);
+      padding: .5cqi 0 .6cqi;
+      color: var(--blue);
+    }
+    .perforations .ruler { margin: 0 0 .2cqi var(--row-label); }
+    .punch-row {
+      display: grid;
+      grid-template-columns: var(--row-label) repeat(80, minmax(0, 1fr));
+      height: clamp(8px, 1.28cqi, 18px);
+      align-items: center;
+    }
+    .row-label { font-size: clamp(8px, .86cqi, 12px); line-height: 1; }
+    .punch-cell {
+      justify-self: center;
+      width: max(1px, 10%);
+      height: 51%;
+      background: #4e718899;
+    }
+    .punch-cell.punched {
+      width: min(66%, 8px);
+      height: 84%;
+      border-radius: 1px;
+      background: linear-gradient(95deg, #1e1b16 4%, #302c24 80%, #5d5139 98%);
+      box-shadow: inset 0 1px 1px #080704, 0 1px 1px #fff4d9;
+    }
+    .footer {
+      display: flex;
+      align-items: center;
+      gap: .65em;
+      padding-top: .63cqi;
+      color: var(--blue);
+      font-size: clamp(10px, 1.12cqi, 17px);
+      letter-spacing: .06em;
+    }
+    .footer::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule); }
+
+    @media (max-width: 740px) {
+      .certificate { padding: 13px 14px; clip-path: polygon(17px 0, 100% 0, 100% 100%, 0 100%, 0 17px); }
+      .ruler { margin-bottom: 11px; }
+      .masthead { padding-bottom: 8px; gap: 12px; }
+      .metadata > div { padding: 2px 0; }
+      .results { grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; margin: 10px 0; }
+      .identity { grid-column: 1; grid-row: 1; padding: 0 10px 0 0; gap: 7px; }
+      .subject { padding: 5px 0; }
+      .score { font-size: clamp(38px, 11cqi, 68px); }
+      .verification { grid-column: 2; grid-row: 1; gap: 7px; padding: 0 0 0 10px; border-left: 1px solid var(--rule); }
+      .qr { width: clamp(90px, 25cqi, 145px); }
+      .analysis { grid-column: 1 / -1; padding: 9px 0 0; border: 0; border-top: 1px solid var(--rule); }
+      .chart { margin: 7px 0 5px; }
+      .axis { margin-top: 2px; }
+      .grade { font-size: clamp(34px, 7cqi, 57px); }
+      .stats { row-gap: .36em; }
+      .perforations { padding: 4px 0; }
+      .footer { padding-top: 5px; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(22px, 6cqi, 30px); }
+      .masthead { grid-template-columns: 1fr; gap: 7px; }
+      .metadata { display: flex; flex-wrap: wrap; gap: 2px 10px; border: 0; }
+      .metadata > div { border: 0; gap: 5px; }
+      .ruler-labels span:nth-child(even) { visibility: hidden; }
+      .punch-cell.punched { width: max(1.5px, 65%); }
+      .stats, .stats dd { column-gap: .25em; }
+    }
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body { padding: 0; background: #fff; }
+      .certificate { print-color-adjust: exact; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="certificate" aria-labelledby="certificate-title">
+      <div class="wear" aria-hidden="true"><i class="fingerprint"></i><i class="coffee"></i><i class="crease"></i></div>
+      <div class="ruler" aria-hidden="true"></div>
+      <header class="masthead">
+        <div>
+          <h1 id="certificate-title">420IQ // CERTIFIED RESULT</h1>
+          <p class="subtitle">UNAUTHORIZED INTELLIGENCE ASSESSMENT</p>
+        </div>
+        <dl class="metadata">
+          <div><dt>TEST ID</dt><dd class="imprint" data-value="testId"></dd></div>
+          <div><dt>VERIFIED BY</dt><dd class="imprint" data-value="verifiedBy"></dd></div>
+        </dl>
+      </header>
+      <div class="results">
+        <section class="identity" aria-label="Test score">
+          <dl class="subject"><dt>SUBJECT</dt><dd class="imprint" data-value="playerName"></dd></dl>
+          <div>
+            <p class="score">IQ: <span data-value="iq"></span></p>
+            <p class="percentile imprint" data-value="percentile"></p>
+          </div>
+        </section>
+        <section class="analysis" aria-labelledby="distribution-title">
+          <h2 id="distribution-title" class="section-title">SCORE DISTRIBUTION</h2>
+          <figure class="chart">
+            <div class="plot">
+              <canvas role="img"></canvas>
+              <span class="chart-marker" aria-hidden="true" data-value="marker"></span>
+            </div>
+            <figcaption class="axis" aria-hidden="true"><span>60</span><span>80</span><span>100</span><span>120</span><span>140</span></figcaption>
+          </figure>
+          <dl class="stats" aria-label="Playful performance stats"></dl>
+        </section>
+        <section class="verification" aria-label="Grade and website">
+          <p class="grade" aria-label="Overall grade A plus" data-value="grade"></p>
+          <a class="qr" href="https://420iq.lol/">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQAAAACLjVdSAAABFUlEQVR42u2Zu27EMBADOYf7/1+eFHrYvhwQpKZU2QtWC4qkacwf55WDOIiDOIhv550kjGeTID4nhfuIeysmxPukkkFAEkhw7GFMSvmxDzEehbmOsNWjmB+ubYyFXJPOfdwIgfigSNc+8EM9gs9h4T5wei0Sl8PMK1PJD2TGsc2T9VLoL2CcqkHC7bnTb0cqZakI8QoipXrK1A2X4Ujj98trMSI4iAEBlUmQ0rw+zSUSnPEDW/O622IYyppS/VgIcNhKdjql8b78zqcrpq4vmOJ+zJAtIZ3+8ujHMBla6sWc4n7s0laINObT92c9xqCIzHW0N/DTcnen3NyPDat1BjLr+zEkWTkk1Pdj5//cQRzEQfwD8QM0xHMu0hg6GQAAAABJRU5ErkJggg==" width="264" height="264" alt="">
+            <span>SCAN // 420IQ.LOL</span>
+          </a>
+        </section>
+      </div>
+      <section class="perforations" aria-label="Encoded answer record">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="punch-grid" aria-hidden="true"></div>
+      </section>
+      <footer class="footer">ARCHETYPE / <span data-value="archetype"></span></footer>
+    </article>
+  </main>
+  <script>
+    const totalQuestions = 40;
+    const demo = {
+      testId: "420-99A1F-01",
+      verifiedBy: "NOBODY",
+      playerName: "NEURAL-NODE-01",
+      archetype: "COLD CALCULATOR",
+      grade: "A+",
+      stats: [
+        ["PATTERN RECOGNITION", 97],
+        ["LOGIC STABILITY", 94],
+        ["REACTION SPEED", 88],
+        ["SANITY", 42],
+      ],
+      answers: Array.from({ length: totalQuestions }, (_, questionIndex) => ({
+        questionIndex,
+        isAnswered: true,
+        isCorrect: questionIndex !== 22,
+        timeSpent: 2100 + (questionIndex % 5) * 600,
+      })),
+    };
+
+    // Illustrative score counts, with each participant represented by their best result.
+    const scoreMin = 60;
+    const scoreMax = 140;
+    const scoreStep = 2;
+    const scores = Array.from({ length: (scoreMax - scoreMin) / scoreStep + 1 }, (_, index) =>
+      scoreMin + index * scoreStep
+    );
+    const sampleWeights = scores.slice(0, -2).map(score => Math.exp(-((score - 100) ** 2) / (2 * 13 ** 2)));
+    const weightTotal = sampleWeights.reduce((sum, weight) => sum + weight, 0);
+    const rankingCounts = sampleWeights.map(weight => Math.round(992 * weight / weightTotal));
+    const peakIndex = scores.indexOf(100);
+    rankingCounts[peakIndex] += 992 - rankingCounts.reduce((sum, count) => sum + count, 0);
+    rankingCounts.push(4, 4);
+
+    const answered = demo.answers.filter(answer => answer.isAnswered);
+    const correct = answered.filter(answer => answer.isCorrect).length;
+    const iq = Math.floor(scoreMin + (scoreMax - scoreMin) * correct / totalQuestions);
+    const sampleSize = rankingCounts.reduce((sum, count) => sum + count, 0);
+    const rankWeight = rankingCounts.reduce((sum, count, index) => {
+      if (scores[index] < iq) return sum + count;
+      if (scores[index] === iq) return sum + count / 2;
+      return sum;
+    }, 0);
+    const percentile = rankWeight / sampleSize * 100;
+    const fields = {
+      ...demo,
+      iq,
+      marker: "YOU: " + iq,
+      percentile: percentile.toFixed(1) + "th percentile",
+    };
+    for (const field of document.querySelectorAll("[data-value]")) {
+      field.textContent = fields[field.dataset.value];
+    }
+
+    const stats = document.querySelector(".stats");
+    const barWidth = 16;
+    for (const [label, percent] of demo.stats) {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const description = document.createElement("dd");
+      description.className = "imprint";
+      const value = document.createElement("span");
+      value.className = "stat-percent";
+      value.textContent = percent + "%";
+      const bar = document.createElement("span");
+      bar.className = "stat-bar";
+      bar.setAttribute("aria-hidden", "true");
+      const empty = document.createElement("span");
+      empty.className = "empty";
+      const filledBlocks = Math.round(percent * barWidth / 100);
+      empty.textContent = "░".repeat(barWidth - filledBlocks);
+      bar.append("[" + "█".repeat(filledBlocks), empty, "]");
+      description.append(bar, value);
+      row.append(term, description);
+      stats.append(row);
+    }
+
+    function createRuler(ruler, interval) {
+      const labels = document.createElement("div");
+      const marks = document.createElement("div");
+      labels.className = "ruler-labels";
+      marks.className = "ruler-marks";
+      for (let column = 1; column <= 80; column++) {
+        const major = column === 1 || column % interval === 0;
+        if (major) {
+          const label = document.createElement("span");
+          label.textContent = column;
+          label.style.gridColumn = column;
+          labels.append(label);
+        }
+        const mark = document.createElement("i");
+        mark.classList.toggle("major", major);
+        marks.append(mark);
+      }
+      ruler.append(labels, marks);
+    }
+
+    const [topRuler, punchRuler] = document.querySelectorAll(".ruler");
+    createRuler(topRuler, 10);
+    createRuler(punchRuler, 5);
+
+    function createPerforations(grid, answers) {
+      const maxTime = Math.max(1, ...answers.map(answer => answer.timeSpent));
+      const encoded = answers.map(({ questionIndex, isCorrect, isAnswered, timeSpent }) => [
+        questionIndex & 1,
+        (questionIndex >> 1) & 1,
+        (questionIndex >> 2) & 1,
+        isCorrect,
+        isAnswered,
+        Math.round(timeSpent / maxTime * 7) & 1,
+      ]);
+      for (const [bit, label] of [[3, "OK"], [4, "ANS"], [0, "I0"], [1, "I1"], [2, "I2"], [5, "T0"]]) {
+        const row = document.createElement("div");
+        row.className = "punch-row";
+        const name = document.createElement("span");
+        name.className = "row-label";
+        name.textContent = label;
+        row.append(name);
+        for (let column = 0; column < 80; column++) {
+          const cell = document.createElement("i");
+          cell.className = "punch-cell";
+          // The 40-question record uses odd-numbered columns on the 80-column form.
+          const answer = encoded[column / 2];
+          cell.classList.toggle("punched", Boolean(answer?.[bit]));
+          row.append(cell);
+        }
+        grid.append(row);
+      }
+    }
+
+    createPerforations(document.querySelector(".punch-grid"), demo.answers);
+
+    const plot = document.querySelector(".plot");
+    const canvas = plot.querySelector("canvas");
+    const markerPosition = (iq - scoreMin) / (scoreMax - scoreMin);
+    plot.style.setProperty("--marker-left", (markerPosition * 100).toFixed(3) + "%");
+    plot.style.setProperty("--marker-align", markerPosition > .6 ? "-100%" : "0%");
+    canvas.setAttribute("aria-label", "Illustrative distribution of best scores per player. Your IQ is " + iq + ".");
+
+    function drawDistribution() {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+
+      const pixelRatio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      const context = canvas.getContext("2d");
+      context.scale(pixelRatio, pixelRatio);
+
+      const values = rankingCounts.map((count, index) =>
+        ((rankingCounts[index - 1] ?? count) + count * 2 + (rankingCounts[index + 1] ?? count)) / 4
+      );
+      const highest = Math.max(...values);
+      const baseline = height - 2;
+      const pointY = value => baseline - value / highest * (height * .81);
+      const ink = getComputedStyle(plot).getPropertyValue("--ink");
+      const lime = getComputedStyle(plot).getPropertyValue("--lime");
+      const points = values.map((value, index) => ({
+        x: width * index / (values.length - 1),
+        y: pointY(value),
+      }));
+      const traceCurve = () => {
+        context.moveTo(points[0].x, points[0].y);
+        for (const { x, y } of points.slice(1)) {
+          context.lineTo(x, y);
+        }
+      };
+
+      context.beginPath();
+      traceCurve();
+      context.lineTo(width, baseline);
+      context.lineTo(0, baseline);
+      context.closePath();
+      context.fillStyle = "#28272115";
+      context.fill();
+
+      context.beginPath();
+      traceCurve();
+      context.strokeStyle = ink;
+      context.lineJoin = "round";
+      context.lineWidth = 2.4;
+      context.stroke();
+
+      const markerIndex = (iq - scoreMin) / scoreStep;
+      const current = points[Math.floor(markerIndex)];
+      const next = points[Math.min(points.length - 1, Math.ceil(markerIndex))];
+      const markerX = markerPosition * width;
+      const markerY = current.y + (next.y - current.y) * (markerIndex % 1);
+      context.beginPath();
+      context.setLineDash([4, 4]);
+      context.moveTo(markerX, 3);
+      context.lineTo(markerX, markerY);
+      context.lineWidth = 1.5;
+      context.stroke();
+
+      context.beginPath();
+      context.setLineDash([]);
+      context.arc(markerX, markerY, 4, 0, Math.PI * 2);
+      context.fillStyle = lime;
+      context.fill();
+      context.stroke();
+    }
+
+    new ResizeObserver(drawDistribution).observe(plot);
+    drawDistribution();
+
+    function makePaperGrain() {
+      const texture = document.createElement("canvas");
+      texture.width = 144;
+      texture.height = 144;
+      const context = texture.getContext("2d");
+      const pixels = context.createImageData(texture.width, texture.height);
+      let seed = 420;
+      for (let pixel = 0; pixel < pixels.data.length; pixel += 4) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        pixels.data[pixel] = 105;
+        pixels.data[pixel + 1] = 78;
+        pixels.data[pixel + 2] = 46;
+        pixels.data[pixel + 3] = (seed >>> 24) % 34;
+      }
+      context.putImageData(pixels, 0, 0);
+      document.querySelector(".certificate").style.setProperty("--grain", 'url("' + texture.toDataURL() + '")');
+    }
+
+    makePaperGrain();
+  </script>
+</body>
+</html>

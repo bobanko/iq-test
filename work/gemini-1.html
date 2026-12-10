@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>420IQ // IBM 80-Column Thermal Overprint Punch Card</title>
+  <style>
+    :root {
+      --ui-bg: #121316;
+      --ui-panel: #1b1d22;
+      --ui-border: #2c303a;
+      --ui-text: #f3f4f6;
+      --ui-muted: #9ca3af;
+      --ui-accent: #b8ff2c;
+      --ui-accent-dark: #14180c;
+
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Courier New", Courier, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--ui-bg);
+      color: var(--ui-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Верхняя панель управления */
+    .control-bar {
+      background: var(--ui-panel);
+      border-bottom: 1px solid var(--ui-border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--ui-accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ui-muted);
+      margin-right: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--ui-border);
+      background: #23262e;
+      color: var(--ui-text);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn:hover {
+      border-color: #4b5263;
+      background: #2a2e38;
+    }
+
+    .ctrl-btn.active {
+      background: #f3f4f6;
+      color: #111827;
+      border-color: #f3f4f6;
+    }
+
+    .ctrl-btn.accent-outline {
+      border-style: dashed;
+      border-color: var(--ui-accent);
+      color: var(--ui-accent);
+      background: rgba(184, 255, 44, 0.06);
+    }
+
+    .ctrl-btn.accent-outline:hover {
+      background: rgba(184, 255, 44, 0.14);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--ui-accent);
+      color: var(--ui-accent-dark);
+      border-color: var(--ui-accent);
+      font-weight: 700;
+    }
+
+    .ctrl-btn.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Рабочая область стола (просвечивает сквозь перфорацию) */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 16px 40px;
+      background-color: #191715;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+        linear-gradient(135deg, #211e1b 0%, #131210 100%);
+      background-size: 18px 18px, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    .meta-bar {
+      width: 100%;
+      max-width: 1140px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .meta-title h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .meta-title p {
+      font-size: 12.5px;
+      color: var(--ui-muted);
+      max-width: 720px;
+    }
+
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--ui-border);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #d1d5db;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-hole {
+      width: 8px;
+      height: 12px;
+      border-radius: 1.5px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #0d0c0b;
+      display: inline-block;
+    }
+
+    .card-viewport {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .certificate-svg {
+      width: 100%;
+      max-width: 1140px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 26px 52px rgba(0, 0, 0, 0.72));
+    }
+
+    /* Эффект впитывания чернил термопечати в картон */
+    .thermal-overprint-layer {
+      mix-blend-mode: multiply;
+      transition: opacity 0.2s ease;
+    }
+
+    .thermal-overprint-layer.hidden-blank {
+      opacity: 0;
+    }
+
+    .wear-blend-layer {
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .marker-stamp-layer {
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .marker-stamp-layer.hidden-blank {
+      opacity: 0;
+    }
+
+    select.ctrl-select {
+      appearance: none;
+      border: 1px solid var(--ui-border);
+      background: #23262e;
+      color: var(--ui-text);
+      padding: 7px 26px 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+
+    select.ctrl-select:hover {
+      border-color: #4b5263;
+      background-color: #2a2e38;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1f232b;
+      border: 1px solid var(--ui-accent);
+      color: #f3f4f6;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхняя панель управления -->
+  <header class="control-bar">
+    <div class="brand-tag">
+      <span class="brand-dot"></span>
+      <span>420IQ // IBM-80 THERMAL LAB</span>
+    </div>
+
+    <div class="controls-group" aria-label="Пресеты результатов">
+      <span class="group-label">Результат:</span>
+      <button class="ctrl-btn active" data-preset="current">IQ 70</button>
+      <button class="ctrl-btn" data-preset="average">IQ 102</button>
+      <button class="ctrl-btn" data-preset="genius">IQ 138</button>
+      <button class="ctrl-btn accent-outline" id="btn-randomize">↻ Рандом</button>
+    </div>
+
+    <div class="controls-group" aria-label="Маркер и износ бумаги">
+      <span class="group-label">Маркер:</span>
+      <select class="ctrl-select" id="select-marker" aria-label="Оценка маркером">
+        <option value="AUTO" selected>Auto</option>
+        <option value="S+">S+</option>
+        <option value="A+">A+</option>
+        <option value="B-">B-</option>
+        <option value="D-">D-</option>
+        <option value="F?">F?</option>
+        <option value="NONE">Без пометки</option>
+      </select>
+
+      <span class="group-label" style="margin-left: 4px;">Износ:</span>
+      <select class="ctrl-select" id="select-wear" aria-label="Степень износа бумаги">
+        <option value="clean">Чистый архив</option>
+        <option value="normal" selected>Рабочий износ</option>
+        <option value="pocket">Из кармана</option>
+      </select>
+    </div>
+
+    <div class="controls-group" aria-label="Режим печати и экспорт">
+      <button class="ctrl-btn" id="btn-toggle-blank" aria-pressed="false">
+        👁 Бланк + Печать
+      </button>
+      <button class="ctrl-btn primary" id="btn-download-png">
+        ⬇ PNG
+      </button>
+    </div>
+  </header>
+
+  <!-- Сцена предпросмотра -->
+  <main class="stage">
+    <div class="meta-bar">
+      <div class="meta-title">
+        <h1>IBM 80-Column: Типографский бланк + Термопечать + Следы эксплуатации</h1>
+        <p>
+          Предпечатанный сепийный формуляр, поверх которого термопринтер наносит метрики, гистограмму нормали и QR-код, а оператор ставит оценку маркером. Включены заломы картона, след от кофейной кружки и отпечаток пальца.
+        </p>
+      </div>
+
+      <div class="legend-strip" aria-label="Легенда рядов перфорации">
+        <div class="legend-item"><span class="legend-hole"></span> <span>Ряд 1 (OK): Верно</span></div>
+        <div class="legend-item"><span>Ряд 2 (ERR): Ошибка</span></div>
+        <div class="legend-item"><span>Ряд 3 (SKP): Пропуск</span></div>
+        <div class="legend-item"><span>Ряд 4 (FST): &lt;3 сек</span></div>
+      </div>
+    </div>
+
+    <div class="card-viewport" id="card-viewport"></div>
+  </main>
+
+  <div class="toast" id="toast">PNG сохранён</div>
+
+  <script>
+    /**
+     * Пресеты результатов прохождения 40 вопросов теста 420iq.lol
+     */
+    const PRESETS = {
+      current: {
+        subject: 'GITBOB-CHROME',
+        iq: 70,
+        statusLabel: 'BORDERLINE FUNCTIONING',
+        percentile: 52.4,
+        topPercent: 48,
+        archetype: 'CHAOTIC CLICKER',
+        flags: ['COINFLIP_MASTER', 'RISK_TAKER', 'OVERTHINKER', 'PURE_GUESS'],
+        testId: '420-E50CC-FF',
+        timestamp: '2026.12.09 23:41',
+        evaluator: 'v0.4-10-g4d06875',
+        stats: {
+          pattern: 16,
+          logic: 37,
+          reaction: 99,
+          sanity: 10
+        },
+        questions: Array.from({ length: 40 }, (_, i) => {
+          const pattern = [
+            1,0,0,1,0,0,0,1,0,2,
+            0,0,1,0,0,0,0,1,0,0,
+            2,0,0,0,1,0,0,0,0,1,
+            0,2,0,0,0,1,0,0,0,0
+          ][i];
+          return {
+            status: pattern === 1 ? 'correct' : pattern === 2 ? 'skipped' : 'wrong',
+            fast: pattern !== 2 && (i % 3 !== 1)
+          };
+        })
+      },
+      average: {
+        subject: 'NORMIE-NODE-04',
+        iq: 102,
+        statusLabel: 'FUNCTIONAL ANALYST',
+        percentile: 55.3,
+        topPercent: 45,
+        archetype: 'BALANCED THINKER',
+        flags: ['STEADY_PACE', 'MEDIAN_LOCKED', 'SAFE_PLAY'],
+        testId: '420-51B08-C2',
+        timestamp: '2026.12.10 01:18',
+        evaluator: 'v0.4-10-g4d06875',
+        stats: {
+          pattern: 58,
+          logic: 64,
+          reaction: 51,
+          sanity: 76
+        },
+        questions: Array.from({ length: 40 }, (_, i) => {
+          const isSkip = i === 19 || i === 33;
+          const isCorrect = !isSkip && (i % 2 === 0 || i % 5 === 1);
+          return {
+            status: isSkip ? 'skipped' : isCorrect ? 'correct' : 'wrong',
+            fast: !isSkip && (i % 2 === 1)
+          };
+        })
+      },
+      genius: {
+        subject: 'NEURAL-ARCHITECT',
+        iq: 138,
+        statusLabel: 'EXCEPTIONAL COGNITION',
+        percentile: 99.4,
+        topPercent: 1,
+        archetype: 'COLD CALCULATOR',
+        flags: ['ZERO_PANIC', 'PATTERN_SAVANT', 'SNIPER_LOGIC'],
+        testId: '420-99A1F-01',
+        timestamp: '2026.12.10 04:11',
+        evaluator: 'v0.4-10-g4d06875',
+        stats: {
+          pattern: 96,
+          logic: 94,
+          reaction: 72,
+          sanity: 88
+        },
+        questions: Array.from({ length: 40 }, (_, i) => {
+          const isWrong = (i === 14 || i === 29 || i === 37);
+          return {
+            status: isWrong ? 'wrong' : 'correct',
+            fast: !isWrong && (i % 2 === 0 || i < 10)
+          };
+        })
+      }
+    };
+
+    let state = {
+      blankOnly: false,
+      markerOverride: 'AUTO',
+      wearLevel: 'normal', // 'clean' | 'normal' | 'pocket'
+      data: JSON.parse(JSON.stringify(PRESETS.current))
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /**
+     * Генерация случайного набора из 40 ответов
+     */
+    function generateRandomRun() {
+      const accuracyBias = 0.25 + Math.random() * 0.65;
+      const speedBias = 0.2 + Math.random() * 0.75;
+      const skipBias = Math.random() * 0.14;
+
+      let correctCount = 0;
+      let fastCount = 0;
+      let skipCount = 0;
+
+      const questions = Array.from({ length: 40 }, () => {
+        const r = Math.random();
+        if (r < skipBias) {
+          skipCount++;
+          return { status: 'skipped', fast: false };
+        }
+        const isCorrect = Math.random() < accuracyBias;
+        if (isCorrect) correctCount++;
+        const isFast = Math.random() < speedBias;
+        if (isFast) fastCount++;
+        return {
+          status: isCorrect ? 'correct' : 'wrong',
+          fast: isFast
+        };
+      });
+
+      const iq = Math.round(62 + (correctCount / 40) * 80);
+      const percentile = Number(Math.min(99.8, Math.max(4.2, ((iq - 55) / 90) * 100)).toFixed(1));
+      const topPercent = Math.max(1, Math.round(100 - percentile));
+
+      let statusLabel = 'AVERAGE COGNITION';
+      let archetype = 'STEADY OPERATOR';
+      if (iq < 75) {
+        statusLabel = 'BORDERLINE FUNCTIONING';
+        archetype = speedBias > 0.65 ? 'CHAOTIC CLICKER' : 'SLEEPY DRIFTER';
+      } else if (iq < 95) {
+        statusLabel = 'BELOW MEDIAN NOISE';
+        archetype = 'IMPULSE GUESSER';
+      } else if (iq < 118) {
+        statusLabel = 'FUNCTIONAL ANALYST';
+        archetype = 'BALANCED THINKER';
+      } else if (iq < 132) {
+        statusLabel = 'HIGH-ORDER PROCESSOR';
+        archetype = 'PATTERN HUNTER';
+      } else {
+        statusLabel = 'EXCEPTIONAL COGNITION';
+        archetype = 'COLD CALCULATOR';
+      }
+
+      const pattern = Math.min(99, Math.max(8, Math.round((correctCount / 40) * 100 + (Math.random() * 14 - 7))));
+      const logic = Math.min(99, Math.max(10, Math.round(((40 - skipCount) / 40) * (correctCount / 40) * 105)));
+      const reaction = Math.min(99, Math.max(12, Math.round((fastCount / 40) * 100)));
+      const sanity = Math.min(99, Math.max(5, Math.round(100 - (skipCount * 4) - (speedBias > 0.7 && iq < 90 ? 48 : 12))));
+
+      const hex = Math.floor(Math.random() * 0xffffff).toString(16).toUpperCase().padStart(6, '0');
+
+      state.data = {
+        subject: 'USER-' + hex.slice(0, 4),
+        iq,
+        statusLabel,
+        percentile,
+        topPercent,
+        archetype,
+        flags: [
+          speedBias > 0.6 ? 'FAST_TRIGGER' : 'DELIBERATE',
+          skipCount > 3 ? 'TIMEOUT_PRONE' : 'FULL_COVERAGE',
+          iq > 115 ? 'HIGH_SIGNAL' : 'NOISE_HEAVY'
+        ],
+        testId: `420-${hex.slice(0, 5)}-${hex.slice(4, 6)}`,
+        timestamp: '2026.12.10 04:11',
+        evaluator: 'v0.4-10-g4d06875',
+        stats: { pattern, logic, reaction, sanity },
+        questions
+      };
+    }
+
+    function normalPdf(x, mean = 100, std = 15) {
+      const z = (x - mean) / std;
+      return Math.exp(-0.5 * z * z);
+    }
+
+    /**
+     * Генерация крупного четкого QR-кода (25x25 модулей) для слоя термопечати
+     */
+    function renderThermalQrSvg(x, y, size, inkColor) {
+      const cells = 25;
+      const cellSize = size / cells;
+      let rects = '';
+
+      const isFinder = (r, c) => {
+        const inTL = r < 8 && c < 8;
+        const inTR = r < 8 && c >= cells - 8;
+        const inBL = r >= cells - 8 && c < 8;
+        return inTL || inTR || inBL;
+      };
+
+      const drawFinder = (fr, fc) => {
+        const px = x + fc * cellSize;
+        const py = y + fr * cellSize;
+        const s = cellSize;
+        // Внешний квадрат 7x7 + вырез + внутренний 3x3 (прозрачный фон бланка виден внутри)
+        return `
+          <path d="M ${px} ${py} h ${7 * s} v ${7 * s} h ${-7 * s} Z M ${px + s} ${py + s} v ${5 * s} h ${5 * s} v ${-5 * s} Z" fill="${inkColor}" fill-rule="evenodd" />
+          <rect x="${px + 2 * s}" y="${py + 2 * s}" width="${3 * s}" height="${3 * s}" fill="${inkColor}" />
+        `;
+      };
+
+      // Тайминг-дорожки
+      const isTiming = (r, c) => (r === 6 && c >= 8 && c <= cells - 9) || (c === 6 && r >= 8 && r <= cells - 9);
+
+      // Выравнивающий паттерн (alignment pattern) в правом нижнем углу
+      const isAlignment = (r, c) => r >= cells - 9 && r <= cells - 5 && c >= cells - 9 && c <= cells - 5;
+      const drawAlignment = () => {
+        const px = x + (cells - 9) * cellSize;
+        const py = y + (cells - 9) * cellSize;
+        const s = cellSize;
+        return `
+          <path d="M ${px} ${py} h ${5 * s} v ${5 * s} h ${-5 * s} Z M ${px + s} ${py + s} v ${3 * s} h ${3 * s} v ${-3 * s} Z" fill="${inkColor}" fill-rule="evenodd" />
+          <rect x="${px + 2 * s}" y="${py + 2 * s}" width="${s}" height="${s}" fill="${inkColor}" />
+        `;
+      };
+
+      // Детерминированная матрица для ссылки https://420iq.lol/result.html#id=...
+      const seedStr = 'https://420iq.lol/result.html#id=' + state.data.testId;
+      let seed = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        seed ^= seedStr.charCodeAt(i);
+        seed = Math.imul(seed, 16777619) >>> 0;
+      }
+
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          if (isFinder(r, c) || isAlignment(r, c)) continue;
+          if (isTiming(r, c)) {
+            if ((r + c) % 2 === 0) {
+              rects += `<rect x="${(x + c * cellSize).toFixed(2)}" y="${(y + r * cellSize).toFixed(2)}" width="${(cellSize * 0.94).toFixed(2)}" height="${(cellSize * 0.94).toFixed(2)}" fill="${inkColor}" />`;
+            }
+            continue;
+          }
+          const h = ((r * 37 + c * 73 + seed) ^ ((r + 3) * (c + 11) * 19)) >>> 0;
+          if (h % 11 < 5) {
+            rects += `<rect x="${(x + c * cellSize).toFixed(2)}" y="${(y + r * cellSize).toFixed(2)}" width="${(cellSize * 0.94).toFixed(2)}" height="${(cellSize * 0.94).toFixed(2)}" fill="${inkColor}" />`;
+          }
+        }
+      }
+
+      rects += drawFinder(0, 0);
+      rects += drawFinder(0, cells - 8);
+      rects += drawFinder(cells - 8, 0);
+      rects += drawAlignment();
+
+      return `<g>${rects}</g>`;
+    }
+
+    /**
+     * Определение итоговой оценки маркером и цвета фетровых чернил
+     */
+    function resolveMarkerGrade(d, override) {
+      let grade = override;
+      if (!grade || grade === 'AUTO') {
+        if (d.iq >= 132) grade = 'S+';
+        else if (d.iq >= 120) grade = 'A+';
+        else if (d.iq >= 98) grade = 'B-';
+        else if (d.iq >= 75) grade = 'C';
+        else grade = 'D-';
+      }
+      if (grade === 'NONE') return null;
+
+      // Палитра реалистичных перманентных маркеров (красный, синий, изумрудный)
+      let color = '#c81e1e'; // классический красный маркер проверки
+      if (grade === 'S+' || grade === 'A+') {
+        color = '#0f6b3a'; // темно-зеленый / изумрудный маркер для высоких баллов
+      } else if (grade === 'B-' || grade === 'C') {
+        color = '#1b499c'; // синий перманентный маркер
+      }
+      return { grade, color };
+    }
+
+    /**
+     * Генерация рукописной оценки фетровым маркером с обводкой и неровными штрихами
+     */
+    function renderHandDrawnMarkerSvg(d, override, blankOnly) {
+      if (blankOnly) return '';
+      const resolved = resolveMarkerGrade(d, override);
+      if (!resolved) return '';
+
+      const { grade, color } = resolved;
+
+      // Рукописные векторные глифы букв и знаков (имитация движения руки)
+      const strokesMap = {
+        'S': 'M 34 10 C 16 4, 4 16, 18 26 C 34 36, 36 52, 12 52 C 4 52, 2 46, 5 42',
+        'A': 'M 6 52 L 21 6 L 35 53 M 10 35 C 18 33, 27 33, 33 34',
+        'B': 'M 9 7 L 8 52 M 8 8 C 28 5, 34 21, 10 28 C 33 29, 37 49, 8 52',
+        'C': 'M 34 14 C 22 3, 5 12, 6 31 C 7 49, 23 55, 35 45',
+        'D': 'M 9 7 L 8 52 M 8 8 C 33 8, 36 49, 8 52',
+        'F': 'M 10 8 L 9 53 M 9 9 L 33 7 M 9 29 L 27 28',
+        '+': 'M 49 18 L 48 41 M 38 30 L 60 29',
+        '-': 'M 40 31 L 60 30',
+        '?': 'M 41 16 C 43 7, 58 7, 57 18 C 56 26, 47 28, 48 36 M 48 46 L 48 49'
+      };
+
+      const chars = grade.split('');
+      let letterPaths = '';
+      chars.forEach((ch, idx) => {
+        const pathData = strokesMap[ch];
+        if (!pathData) return;
+        const offsetX = idx === 0 ? 0 : 4;
+        // Основной проход фетра + внутренний более плотный след чернил
+        letterPaths += `
+          <path d="${pathData}" transform="translate(${offsetX}, 0)" fill="none" stroke="${color}" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" />
+          <path d="${pathData}" transform="translate(${offsetX + 0.4}, 0.3)" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+        `;
+      });
+
+      const hasSecond = chars.length > 1;
+      const ringRx = hasSecond ? 45 : 33;
+      const ringCx = hasSecond ? 33 : 21;
+
+      // Позиционируем пометку маркером на стыке блока IQ и колонтитула (x=312, y=72)
+      return `
+        <g class="marker-stamp-layer" transform="translate(306, 76) rotate(-9)" filter="url(#marker-felt-texture)">
+          <!-- Незамкнутый овал от руки вокруг оценки -->
+          <path d="M ${ringCx - ringRx + 6} 8 C ${ringCx - ringRx - 10} 26, ${ringCx - ringRx + 4} 64, ${ringCx + 4} 63 C ${ringCx + ringRx + 8} 62, ${ringCx + ringRx + 6} 12, ${ringCx + 2} 4 C ${ringCx - 16} 1, ${ringCx - ringRx + 14} 11, ${ringCx - ringRx + 10} 18"
+                fill="none" stroke="${color}" stroke-width="3.6" stroke-linecap="round" opacity="0.78" />
+          <!-- Двойной резкий росчерк снизу -->
+          <path d="M -6 68 Q ${ringCx} 63 ${ringCx + ringRx + 6} 66" fill="none" stroke="${color}" stroke-width="4.2" stroke-linecap="round" opacity="0.84" />
+          <path d="M 4 74 Q ${ringCx + 4} 70 ${ringCx + ringRx - 2} 72" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+          ${letterPaths}
+        </g>
+      `;
+    }
+
+    /**
+     * Генерация реалистичного дактилоскопического отпечатка пальца (петлевой узор)
+     */
+    function renderFingerprintSvg(x, y, angle, opacity) {
+      if (opacity <= 0) return '';
+      let ridges = '';
+      // Концентрические деформированные петли гребней кожи
+      for (let i = 1; i <= 11; i++) {
+        const rx = i * 2.35;
+        const ry = i * 3.45;
+        const pinch = (i % 3 === 0) ? 1.4 : -0.8;
+        const dash = i > 7 ? `stroke-dasharray="${14 + i * 2}, ${3 + (i % 4)}"` : '';
+        ridges += `
+          <path d="M ${-rx} ${ry * 0.35}
+                   C ${-rx * 1.08} ${-ry * 0.95}, ${rx * 1.08} ${-ry * 0.95}, ${rx} ${ry * 0.35}
+                   C ${rx * 0.92} ${ry * 1.05}, ${-rx * 0.7 + pinch} ${ry * 1.02}, ${-rx * 0.85} ${ry * 0.55}"
+                fill="none" stroke="#3b332a" stroke-width="1.05" stroke-linecap="round" ${dash} opacity="${(0.55 - i * 0.025).toFixed(2)}" />
+        `;
+      }
+      return `
+        <g class="wear-blend-layer" transform="translate(${x}, ${y}) rotate(${angle})" opacity="${opacity}" filter="url(#smudge-blur)">
+          <ellipse cx="0" cy="4" rx="26" ry="38" fill="#5c5144" opacity="0.09" />
+          ${ridges}
+        </g>
+      `;
+    }
+
+    /**
+     * Генерация следа от кофейной кружки с капиллярным двойным ободком и каплями
+     */
+    function renderCoffeeStainSvg(cx, cy, radius, opacity) {
+      if (opacity <= 0) return '';
+      return `
+        <g class="wear-blend-layer" transform="translate(${cx}, ${cy})" opacity="${opacity}">
+          <!-- Мягкое внутреннее кофейное пятно -->
+          <circle cx="0" cy="0" r="${radius}" fill="url(#coffee-stain-grad)" />
+          <!-- Внешний плотный капиллярный ободок (двойной контур) -->
+          <ellipse cx="0" cy="0" rx="${radius}" ry="${radius * 0.97}" transform="rotate(-14)"
+                   fill="none" stroke="#6b4223" stroke-width="2.6" opacity="0.62" filter="url(#coffee-rough-edge)" />
+          <ellipse cx="1.8" cy="-1.2" rx="${radius - 2.5}" ry="${(radius - 2.5) * 0.98}" transform="rotate(8)"
+                   fill="none" stroke="#85532c" stroke-width="1.3" opacity="0.45" filter="url(#coffee-rough-edge)" />
+          <!-- Мелкие высохшие капли кофе рядом с ободком -->
+          <circle cx="${-radius - 11}" cy="${radius * 0.32}" r="2.3" fill="#734726" opacity="0.52" />
+          <circle cx="${-radius - 6}" cy="${radius * 0.48}" r="1.2" fill="#734726" opacity="0.45" />
+          <circle cx="${radius * 0.65}" cy="${-radius - 8}" r="1.9" fill="#734726" opacity="0.48" />
+          <circle cx="${radius * 0.82}" cy="${-radius - 4}" r="1.1" fill="#734726" opacity="0.4" />
+        </g>
+      `;
+    }
+
+    /**
+     * Генерация заломов бумаги, складок сгиба и потертостей краев
+     */
+    function renderPaperCreasesSvg(W, H, wearLevel) {
+      if (wearLevel === 'clean') return '';
+      const isPocket = wearLevel === 'pocket';
+      const creaseOpacity = isPocket ? 0.95 : 0.55;
+
+      // Потертости и микро-зазубрины по периметру картона
+      const scuffs = isPocket ? `
+        <path d="M 180 0 L 186 4 L 192 0 Z" fill="#191715" opacity="0.7" />
+        <path d="M 740 ${H} L 745 ${H - 4} L 751 ${H} Z" fill="#191715" opacity="0.75" />
+        <path d="M ${W} 210 L ${W - 4} 215 L ${W} 221 Z" fill="#191715" opacity="0.65" />
+        <ellipse cx="420" cy="4" rx="28" ry="2.2" fill="#b8a88e" opacity="0.55" />
+        <ellipse cx="890" cy="${H - 3}" rx="34" ry="2.5" fill="#b8a88e" opacity="0.5" />
+      ` : `
+        <ellipse cx="420" cy="3" rx="22" ry="1.6" fill="#c4b59b" opacity="0.4" />
+      `;
+
+      return `
+        <g opacity="${creaseOpacity}" pointer-events="none">
+          <!-- Главный вертикальный сгиб посередине (как будто карту складывали пополам) -->
+          <rect x="564" y="0" width="9" height="${H}" fill="url(#crease-vertical-grad)" style="mix-blend-mode: multiply;" />
+          <line x1="568.5" y1="0" x2="568.5" y2="${H}" stroke="#ffffff" stroke-width="0.9" opacity="0.55" />
+          <line x1="569.6" y1="0" x2="569.6" y2="${H}" stroke="#5e5240" stroke-width="0.8" opacity="0.45" />
+
+          <!-- Диагональный залом правого нижнего угла -->
+          <polygon points="${W - 145},${H} ${W},${H - 135} ${W},${H - 122} ${W - 131},${H}" fill="url(#crease-diag-grad)" style="mix-blend-mode: multiply;" />
+          <line x1="${W - 139}" y1="${H}" x2="${W}" y2="${H - 129}" stroke="#ffffff" stroke-width="1.1" opacity="0.65" />
+          <line x1="${W - 137}" y1="${H}" x2="${W}" y2="${H - 127}" stroke="#4f4434" stroke-width="0.9" opacity="0.5" />
+
+          ${isPocket ? `
+            <!-- Дополнительная горизонтальная складка при сильном износе ("Из кармана") -->
+            <rect x="0" y="274" width="${W}" height="8" fill="url(#crease-horiz-grad)" style="mix-blend-mode: multiply;" />
+            <line x1="0" y1="278" x2="${W}" y2="278" stroke="#ffffff" stroke-width="0.9" opacity="0.55" />
+            <line x1="0" y1="279.2" x2="${W}" y2="279.2" stroke="#5e5240" stroke-width="0.9" opacity="0.48" />
+
+            <!-- Диагональный излом левого нижнего края -->
+            <line x1="0" y1="${H - 88}" x2="96" y2="${H}" stroke="#ffffff" stroke-width="1" opacity="0.55" />
+            <line x1="0" y1="${H - 86.5}" x2="94" y2="${H}" stroke="#594d3c" stroke-width="1.1" opacity="0.45" />
+          ` : ''}
+
+          <!-- Затемнение и потертость по кромкам картона -->
+          <rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#8f7e63" stroke-width="${isPocket ? 5 : 2.5}" opacity="${isPocket ? 0.32 : 0.16}" />
+          ${scuffs}
+        </g>
+      `;
+    }
+
+    /**
+     * Генерация SVG перфокарты IBM 80-Column с разделением на:
+     * СЛОЙ 1: Предпечатанный типографский бланк (Pre-printed Form)
+     * СЛОЙ 2: Термопечать / матричный оверпринт (Thermal Overprint)
+     * СЛОЙ 3: Пометка маркером, заломы бумаги, кофейный круг и отпечаток пальца
+     */
+    function buildPunchCardSvg(d, blankOnly = false) {
+      const W = 1140;
+      const H = 520;
+      const cut = 48; // Классический скошенный левый верхний угол IBM
+
+      const cardPath = `M ${cut} 0 L ${W} 0 L ${W} ${H} L 0 ${H} L 0 ${cut} Z`;
+
+      // Палитра типографской краски бланка (слегка выцветшая сепия / оливково-серая)
+      const FORM_INK = '#6e624f';
+      const FORM_INK_LIGHT = '#9c8f79';
+      const FORM_FILL_TINT = '#e9e1d0';
+
+      // Палитра термопечати (угольно-черные чернила с легким теплым оттенком)
+      const THERMAL_INK = '#151618';
+
+      // --- 1. МАТРИЦА ПЕРФОРАЦИИ (40 вопросов x 4 ряда) ---
+      const matrixX = 94;
+      const matrixY = 322;
+      const colStep = 23.8;
+      const rowStep = 24;
+      const holeW = 11.2;
+      const holeH = 16;
+
+      let maskHoles = '';
+      let formPunchOutlines = '';
+
+      d.questions.forEach((q, idx) => {
+        const cx = matrixX + idx * colStep;
+        const rowFlags = [
+          q.status === 'correct',
+          q.status === 'wrong',
+          q.status === 'skipped',
+          q.fast
+        ];
+
+        rowFlags.forEach((isPunched, rIdx) => {
+          const cy = matrixY + rIdx * rowStep;
+          if (!blankOnly && isPunched) {
+            // Пробитое сквозное отверстие в маске перфокарты
+            maskHoles += `<rect x="${cx}" y="${cy}" width="${holeW}" height="${holeH}" rx="1.8" fill="black" />`;
+            // Внутренняя кромка толщины картона
+            formPunchOutlines += `<rect x="${cx}" y="${cy}" width="${holeW}" height="${holeH}" rx="1.8" fill="none" stroke="rgba(35, 28, 18, 0.65)" stroke-width="1.4" />`;
+          } else {
+            // Предпечатанный на бланке контур позиции для перфорации
+            formPunchOutlines += `<rect x="${cx}" y="${cy}" width="${holeW}" height="${holeH}" rx="1.8" fill="none" stroke="${FORM_INK_LIGHT}" stroke-width="0.85" stroke-opacity="0.55" />`;
+          }
+        });
+      });
+
+      // Шкала колонок 1..80 в самом верху перфокарты (типографская печать)
+      let colTicks = '';
+      for (let c = 1; c <= 80; c++) {
+        const tx = 58 + (c - 1) * 13.05;
+        if (c === 1 || c % 5 === 0) {
+          colTicks += `<text x="${tx}" y="21" text-anchor="middle" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="8.5" font-weight="700">${c}</text>`;
+        } else {
+          colTicks += `<line x1="${tx}" y1="14" x2="${tx}" y2="19" stroke="${FORM_INK_LIGHT}" stroke-width="0.8" />`;
+        }
+      }
+
+      // Номера вопросов Q01..Q40 над матрицей перфорации (типографская печать)
+      let qLabels = '';
+      for (let i = 0; i < 40; i++) {
+        const lx = matrixX + i * colStep + holeW / 2;
+        if ((i + 1) % 2 === 1 || i === 39) {
+          qLabels += `<text x="${lx}" y="${matrixY - 7}" text-anchor="middle" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="8" font-weight="700">${String(i + 1).padStart(2, '0')}</text>`;
+        }
+      }
+
+      const rowNames = ['OK', 'ERR', 'SKP', 'FST'];
+      const rowLabelsSvg = rowNames.map((name, rIdx) => {
+        const ry = matrixY + rIdx * rowStep + 11.5;
+        return `
+          <text x="54" y="${ry}" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700">${name}</text>
+          <text x="1054" y="${ry}" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700">${name}</text>
+        `;
+      }).join('');
+
+      // --- 2. ГРАФИК КРИВОЙ НОРМАЛИ (Бланк vs Термопечать) ---
+      const bellX = 398;
+      const bellY = 122;
+      const bellW = 256;
+      const bellH = 124;
+      const minIq = 55;
+      const maxIq = 145;
+      const steps = 64;
+
+      // Контур нормали на предпечатанном бланке (всегда есть на карте)
+      let formCurvePath = '';
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const curIq = minIq + t * (maxIq - minIq);
+        const px = bellX + t * bellW;
+        const pdf = normalPdf(curIq, 100, 15);
+        const py = bellY + bellH - pdf * (bellH * 0.85);
+        formCurvePath += (i === 0 ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+      }
+
+      const ticks = [65, 80, 100, 115, 130, 145];
+      const formBellTicks = ticks.map(val => {
+        const tx = bellX + ((val - minIq) / (maxIq - minIq)) * bellW;
+        return `
+          <line x1="${tx}" y1="${bellY}" x2="${tx}" y2="${bellY + bellH}" stroke="${FORM_INK_LIGHT}" stroke-width="0.9" stroke-dasharray="2,3" />
+          <text x="${tx}" y="${bellY + bellH + 14}" text-anchor="middle" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9" font-weight="700">${val === 145 ? '135+' : val}</text>
+        `;
+      }).join('');
+
+      // Термопринтерная ступенчатая заливка (dot-matrix / thermal plotter bars) до значения IQ юзера
+      const clampedIq = Math.max(minIq + 2, Math.min(maxIq - 2, d.iq));
+      const userT = (clampedIq - minIq) / (maxIq - minIq);
+      const userX = bellX + userT * bellW;
+      const userPdf = normalPdf(clampedIq, 100, 15);
+      const userY = bellY + bellH - userPdf * (bellH * 0.85);
+
+      let thermalPlotterBars = '';
+      const barStep = 5.5;
+      for (let bx = bellX + 2; bx <= userX; bx += barStep) {
+        const t = (bx - bellX) / bellW;
+        const curIq = minIq + t * (maxIq - minIq);
+        const pdf = normalPdf(curIq, 100, 15);
+        const topY = bellY + bellH - pdf * (bellH * 0.85);
+        // Вертикальная штриховка термоголовки с легкой дискретизацией по высоте
+        const quantizedH = Math.max(3, Math.round((bellY + bellH - topY) / 3) * 3);
+        const qTopY = bellY + bellH - quantizedH;
+        thermalPlotterBars += `<rect x="${bx.toFixed(1)}" y="${qTopY.toFixed(1)}" width="3" height="${quantizedH.toFixed(1)}" fill="${THERMAL_INK}" opacity="0.82" />`;
+      }
+
+      const badgeW = 68;
+      const badgeH = 19;
+      const badgeX = Math.max(bellX, Math.min(bellX + bellW - badgeW, userX - badgeW / 2));
+      const badgeY = Math.max(bellY - 4, userY - 27);
+
+      // --- 3. БЛОК СТАТОВ В СТИЛЕ ТЕРМОПРИНТЕРА ---
+      const statItems = [
+        { label: 'PATTERN RECOGNITION', val: d.stats.pattern },
+        { label: 'LOGIC STABILITY', val: d.stats.logic },
+        { label: 'REACTION SPEED', val: d.stats.reaction },
+        { label: 'SANITY INDEX', val: d.stats.sanity }
+      ];
+
+      // Предпечатанные слоты на бланке для 4 статов
+      const formStatSlots = statItems.map((st, idx) => {
+        const sy = 114 + idx * 41;
+        return `
+          <g>
+            <text x="684" y="${sy}" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="10" font-weight="700">${st.label}</text>
+            <rect x="684" y="${sy + 5}" width="218" height="17" fill="none" stroke="${FORM_INK_LIGHT}" stroke-width="0.9" stroke-dasharray="2,2" />
+          </g>
+        `;
+      }).join('');
+
+      // Термопечатные псевдографические шкалы [████████░░░░░░] 16% поверх слотов
+      const thermalStatPrint = statItems.map((st, idx) => {
+        const sy = 114 + idx * 41;
+        const totalBlocks = 14;
+        const filledBlocks = Math.round((st.val / 100) * totalBlocks);
+        const barGlyphs = '█'.repeat(filledBlocks) + '░'.repeat(totalBlocks - filledBlocks);
+        const pctStr = String(st.val).padStart(2, '0') + '%';
+        return `
+          <text x="688" y="${sy + 17.5}" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="12.5" font-weight="700" letter-spacing="0.02em">[${barGlyphs}] ${pctStr}</text>
+        `;
+      }).join('');
+
+      // --- 4. КРУПНЫЙ БЛОК QR-КОДА (158 x 158 px рамка в правой части) ---
+      const qrBoxX = 924;
+      const qrBoxY = 104;
+      const qrBoxW = 162;
+      const qrBoxH = 166;
+      const qrSize = 128;
+      const qrX = qrBoxX + (qrBoxW - qrSize) / 2;
+      const qrY = qrBoxY + 12;
+
+      const qrMatrixSvg = renderThermalQrSvg(qrX, qrY, qrSize, THERMAL_INK);
+
+      // Параметры интенсивности износа
+      const coffeeOpacity = state.wearLevel === 'clean' ? 0 : state.wearLevel === 'pocket' ? 0.85 : 0.56;
+      const fingerOpacity = state.wearLevel === 'clean' ? 0 : state.wearLevel === 'pocket' ? 0.82 : 0.48;
+
+      const markerStampSvg = renderHandDrawnMarkerSvg(d, state.markerOverride, blankOnly);
+      // Кофейный след внизу справа (аккуратно задевает нижнюю кромку матрицы, не мешая QR-коду)
+      const coffeeStainSvg = renderCoffeeStainSvg(865, 468, 66, coffeeOpacity);
+      // Отпечаток пальца оператора у правого края захвата карты
+      const fingerprintSvg = renderFingerprintSvg(1106, 178, -22, fingerOpacity);
+      const secondaryFingerprintSvg = state.wearLevel === 'pocket'
+        ? renderFingerprintSvg(44, 155, 34, 0.58)
+        : '';
+      const creasesSvg = renderPaperCreasesSvg(W, H, state.wearLevel);
+
+      return `
+        <svg id="punchcard-svg" class="certificate-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Маска сквозных отверстий -->
+            <mask id="ibm-punch-mask">
+              <path d="${cardPath}" fill="white" />
+              ${maskHoles}
+            </mask>
+
+            <!-- Текстура волокнистого картона -->
+            <pattern id="cardstock-fibers" width="32" height="32" patternUnits="userSpaceOnUse">
+              <circle cx="5" cy="7" r="0.65" fill="#c7b89e" opacity="0.5" />
+              <circle cx="21" cy="12" r="0.75" fill="#b8a689" opacity="0.4" />
+              <circle cx="14" cy="26" r="0.55" fill="#d1c3ab" opacity="0.55" />
+              <path d="M 2 19 L 6 20" stroke="#bfa988" stroke-width="0.4" opacity="0.35" />
+              <path d="M 24 4 L 27 3" stroke="#bfa988" stroke-width="0.4" opacity="0.35" />
+            </pattern>
+
+            <!-- Легкое растекание чернил термопечати -->
+            <filter id="thermal-ink-bleed" x="-2%" y="-2%" width="104%" height="104%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="0.28" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <!-- Текстура фетрового наконечника маркера -->
+            <filter id="marker-felt-texture" x="-8%" y="-8%" width="116%" height="116%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.35" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+
+            <!-- Неровная капиллярная кромка кофейного пятна -->
+            <filter id="coffee-rough-edge" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="19" result="turb" />
+              <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+
+            <!-- Легкое смазывание отпечатка пальца -->
+            <filter id="smudge-blur" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="0.45" />
+            </filter>
+
+            <!-- Радиальный градиент кофейного пятна -->
+            <radialGradient id="coffee-stain-grad" cx="48%" cy="50%" r="52%">
+              <stop offset="0%" stop-color="#8c582b" stop-opacity="0.03" />
+              <stop offset="72%" stop-color="#8c582b" stop-opacity="0.08" />
+              <stop offset="93%" stop-color="#75451e" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#5e3413" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Градиенты заломов бумаги -->
+            <linearGradient id="crease-vertical-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5e5240" stop-opacity="0" />
+              <stop offset="45%" stop-color="#5e5240" stop-opacity="0.22" />
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#5e5240" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="crease-horiz-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5e5240" stop-opacity="0" />
+              <stop offset="45%" stop-color="#5e5240" stop-opacity="0.22" />
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#5e5240" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="crease-diag-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4f4434" stop-opacity="0.26" />
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#4f4434" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- ===================================================================== -->
+          <!-- ЕДИНАЯ МАСКА ПЕРФОКАРТЫ: ВСЕ СЛОИ ОБРЕЗАЮТСЯ ПО РЕАЛЬНЫМ ОТВЕРСТИЯМ   -->
+          <!-- ===================================================================== -->
+          <g mask="url(#ibm-punch-mask)">
+            <!-- СЛОЙ 1: ПРЕДПЕЧАТАННЫЙ ТИПОГРАФСКИЙ БЛАНК -->
+            <path d="${cardPath}" fill="#f4eee1" />
+            <path d="${cardPath}" fill="url(#cardstock-fibers)" />
+
+            <!-- Фирменная типографская плашка в шапке -->
+            <rect x="0" y="30" width="${W}" height="7" fill="#a8eb38" />
+
+            <!-- Внешняя типографская рамка бланка -->
+            <path d="M ${cut + 4} 8 L ${W - 8} 8 L ${W - 8} ${H - 8} L 8 ${H - 8} L 8 ${cut + 4} Z" fill="none" stroke="${FORM_INK_LIGHT}" stroke-width="1" />
+
+            <!-- Линейка колонок 1–80 -->
+            ${colTicks}
+
+            <!-- Типографский заголовок формы -->
+            <text x="54" y="66" fill="#2c2822" font-family="var(--font-sans)" font-size="23" font-weight="900" letter-spacing="-0.02em">420IQ // CERTIFIED RESULT</text>
+            <text x="54" y="82" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700" letter-spacing="0.06em">FORM IBM-80-TH • UNAUTHORIZED INTELLIGENCE ASSESSMENT</text>
+
+            <!-- Предпечатанное поле SUBJECT и TEST ID -->
+            <rect x="598" y="45" width="488" height="28" rx="2" fill="${FORM_FILL_TINT}" stroke="${FORM_INK_LIGHT}" stroke-width="1" />
+            <text x="610" y="63" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="10.5" font-weight="700">SUBJECT:</text>
+            <line x1="674" y1="66" x2="885" y2="66" stroke="${FORM_INK_LIGHT}" stroke-width="0.9" stroke-dasharray="2,2" />
+            <text x="898" y="63" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="10.5" font-weight="700">RECORD ID:</text>
+            <line x1="974" y1="66" x2="1076" y2="66" stroke="${FORM_INK_LIGHT}" stroke-width="0.9" stroke-dasharray="2,2" />
+
+            <!-- Левый блок бланка: Окно под печать IQ -->
+            <rect x="54" y="102" width="320" height="168" rx="3" fill="${FORM_FILL_TINT}" stroke="${FORM_INK}" stroke-width="1.2" />
+            <text x="68" y="121" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700" letter-spacing="0.07em">01 // COMPOSITE SCORE</text>
+            <line x1="54" y1="128" x2="374" y2="128" stroke="${FORM_INK_LIGHT}" stroke-width="0.8" />
+            <!-- Направляющие линии для термопринтера внутри окна IQ -->
+            <line x1="68" y1="205" x2="360" y2="205" stroke="${FORM_INK_LIGHT}" stroke-width="0.8" stroke-dasharray="3,3" />
+            <line x1="54" y1="216" x2="374" y2="216" stroke="${FORM_INK}" stroke-width="1" />
+            <text x="68" y="235" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700">STATUS:</text>
+            <text x="68" y="255" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700">RANKING:</text>
+
+            <!-- Центральный блок бланка: Предпечатанная сетка и контур нормали -->
+            <text x="398" y="108" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700" letter-spacing="0.06em">02 // DISTRIBUTION CURVE (μ=100, σ=15)</text>
+            ${formBellTicks}
+            <line x1="${bellX}" y1="${bellY + bellH}" x2="${bellX + bellW}" y2="${bellY + bellH}" stroke="${FORM_INK}" stroke-width="1.1" />
+            <path d="${formCurvePath}" fill="none" stroke="${FORM_INK}" stroke-width="1.3" stroke-dasharray="4,2" />
+
+            <!-- Правый блок бланка: Слоты под статы -->
+            <text x="684" y="100" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700" letter-spacing="0.06em">03 // TELEMETRY METRICS</text>
+            ${formStatSlots}
+
+            <!-- Крупная рамка бланка под QR-код -->
+            <rect x="${qrBoxX}" y="${qrBoxY}" width="${qrBoxW}" height="${qrBoxH}" rx="3" fill="${FORM_FILL_TINT}" stroke="${FORM_INK}" stroke-width="1.2" />
+            <!-- Уголки позиционирования на бланке (куда целится термоголовка) -->
+            <path d="M ${qrX - 4} ${qrY + 8} V ${qrY - 4} H ${qrX + 8}" fill="none" stroke="${FORM_INK}" stroke-width="1.2" />
+            <path d="M ${qrX + qrSize - 8} ${qrY - 4} H ${qrX + qrSize + 4} V ${qrY + 8}" fill="none" stroke="${FORM_INK}" stroke-width="1.2" />
+            <path d="M ${qrX - 4} ${qrY + qrSize - 8} V ${qrY + qrSize + 4} H ${qrX + 8}" fill="none" stroke="${FORM_INK}" stroke-width="1.2" />
+            <path d="M ${qrX + qrSize - 8} ${qrY + qrSize + 4} H ${qrX + qrSize + 4} V ${qrY + qrSize - 8}" fill="none" stroke="${FORM_INK}" stroke-width="1.2" />
+            <text x="${qrBoxX + qrBoxW / 2}" y="${qrBoxY + qrBoxH - 8}" text-anchor="middle" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9" font-weight="700">SCAN // 420IQ.LOL</text>
+
+            <!-- Зона перфорации 40 вопросов (разметка бланка) -->
+            <line x1="36" y1="292" x2="${W - 36}" y2="292" stroke="${FORM_INK_LIGHT}" stroke-width="1" stroke-dasharray="4,3" />
+            <text x="54" y="307" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700" letter-spacing="0.06em">04 // 40-QUESTION RESPONSE PUNCH MATRIX (Q01 → Q40)</text>
+            ${qLabels}
+            ${rowLabelsSvg}
+            ${formPunchOutlines}
+
+            <!-- Нижний колонтитул бланка -->
+            <line x1="36" y1="434" x2="${W - 36}" y2="434" stroke="${FORM_INK_LIGHT}" stroke-width="1" />
+            <text x="54" y="456" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="10" font-weight="700">CLASSIFICATION NOTE:</text>
+            <line x1="184" y1="459" x2="1086" y2="459" stroke="${FORM_INK_LIGHT}" stroke-width="0.8" stroke-dasharray="2,2" />
+
+            <text x="54" y="482" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9.5" font-weight="700">
+              VERIFIED BY: NOBODY   |   TRUSTED BY: YOU   |   TIMESTAMP:                    |   EVALUATOR:
+            </text>
+            <text x="1086" y="482" text-anchor="end" fill="${FORM_INK}" font-family="var(--font-mono)" font-size="9" font-weight="700">
+              PUNCH-80 REV.B
+            </text>
+
+            <!-- СЛОЙ 2: ТЕРМОПЕЧАТЬ РЕЗУЛЬТАТА ПОВЕРХ БЛАНКА -->
+            <g class="thermal-overprint-layer ${blankOnly ? 'hidden-blank' : ''}" filter="url(#thermal-ink-bleed)" transform="translate(0.6, -0.4)">
+              <!-- Впечатанные SUBJECT и RECORD ID в шапке -->
+              <text x="676" y="63" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="13.5" font-weight="700" letter-spacing="0.03em">${d.subject}</text>
+              <text x="975" y="63" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="12" font-weight="700">${d.testId}</text>
+
+              <!-- Крупный оттиск IQ в левом окне -->
+              <text x="68" y="192" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="66" font-weight="900" letter-spacing="-0.04em">IQ:${d.iq}</text>
+              <text x="122" y="235" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="11.5" font-weight="700">${d.statusLabel}</text>
+              <text x="122" y="255" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="11.5" font-weight="700">${d.percentile}% (TOP ${d.topPercent}%)</text>
+
+              <!-- Термоплоттерная штриховка кривой нормали и маркер позиции -->
+              ${thermalPlotterBars}
+              <line x1="${userX}" y1="${badgeY + badgeH}" x2="${userX}" y2="${bellY + bellH}" stroke="${THERMAL_INK}" stroke-width="2" />
+              <rect x="${badgeX}" y="${badgeY}" width="${badgeW}" height="${badgeH}" rx="2" fill="${THERMAL_INK}" />
+              <text x="${badgeX + badgeW / 2}" y="${badgeY + 13}" text-anchor="middle" fill="#f4eee1" font-family="var(--font-mono)" font-size="10.5" font-weight="700">YOU:${d.iq}</text>
+
+              <!-- Впечатанные псевдографические полоски статов -->
+              ${thermalStatPrint}
+
+              <!-- Крупный термопечатный QR-код -->
+              ${qrMatrixSvg}
+
+              <!-- Впечатанная строка архетипа и метаданных внизу -->
+              <text x="188" y="456" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="11.5" font-weight="700">
+                [${d.archetype}] // FLAGS: ${d.flags.join(' · ')}
+              </text>
+              <text x="415" y="482" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="10.5" font-weight="700">${d.timestamp}</text>
+              <text x="684" y="482" fill="${THERMAL_INK}" font-family="var(--font-mono)" font-size="10.5" font-weight="700">${d.evaluator}</text>
+            </g>
+
+            <!-- СЛОЙ 3: РУКОПИСНЫЙ МАРКЕР, ПЯТНО КОФЕ, ОТПЕЧАТКИ ПАЛЬЦЕВ И ЗАЛОМЫ -->
+            ${coffeeStainSvg}
+            ${fingerprintSvg}
+            ${secondaryFingerprintSvg}
+            ${markerStampSvg}
+            ${creasesSvg}
+          </g>
+        </svg>
+      `;
+    }
+
+    function render() {
+      const viewport = document.getElementById('card-viewport');
+      viewport.innerHTML = buildPunchCardSvg(state.data, state.blankOnly);
+    }
+
+    /**
+     * Экспорт текущего SVG-сертификата в PNG (2x Retina разрешение, 2280x1040 px)
+     */
+    function exportCertificatePng() {
+      const svgEl = document.getElementById('punchcard-svg');
+      if (!svgEl) return;
+
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('width', '2280');
+      clone.setAttribute('height', '1040');
+
+      // Заменяем CSS-переменные шрифтов на явные значения для автономного рендера в Canvas
+      let svgText = new XMLSerializer().serializeToString(clone);
+      svgText = svgText
+        .replace(/var\(--font-mono\)/g, '"Courier New", Courier, monospace')
+        .replace(/var\(--font-sans\)/g, 'Arial, Helvetica, sans-serif');
+
+      const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 2280;
+        canvas.height = 1040;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+
+        canvas.toBlob(blob => {
+          if (!blob) return;
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = `420iq-punchcard-${state.data.iq}-${state.data.testId}.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('PNG экспортирован (2280×1040 px)');
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+
+    // Переключение пресетов
+    document.querySelectorAll('.ctrl-btn[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ctrl-btn[data-preset]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.data = JSON.parse(JSON.stringify(PRESETS[btn.dataset.preset]));
+        render();
+      });
+    });
+
+    // Случайная генерация 40 ответов
+    document.getElementById('btn-randomize').addEventListener('click', () => {
+      document.querySelectorAll('.ctrl-btn[data-preset]').forEach(b => b.classList.remove('active'));
+      generateRandomRun();
+      render();
+    });
+
+    // Переключатель «Пустой бланк / Бланк + Термопечать»
+    const toggleBlankBtn = document.getElementById('btn-toggle-blank');
+    toggleBlankBtn.addEventListener('click', () => {
+      state.blankOnly = !state.blankOnly;
+      toggleBlankBtn.setAttribute('aria-pressed', String(state.blankOnly));
+      toggleBlankBtn.textContent = state.blankOnly
+        ? '👁 Пустой бланк'
+        : '👁 Бланк + Печать';
+      toggleBlankBtn.classList.toggle('active', state.blankOnly);
+      render();
+    });
+
+    // Выбор оценки маркером
+    document.getElementById('select-marker').addEventListener('change', e => {
+      state.markerOverride = e.target.value;
+      render();
+    });
+
+    // Выбор интенсивности износа бумаги
+    document.getElementById('select-wear').addEventListener('change', e => {
+      state.wearLevel = e.target.value;
+      render();
+    });
+
+    // Экспорт в PNG
+    document.getElementById('btn-download-png').addEventListener('click', exportCertificatePng);
+
+    // Первый рендер
+    render();
+  </script>
+</body>
+</html>
