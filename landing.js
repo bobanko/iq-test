@@ -22,6 +22,7 @@ import { getUserData } from "./endpoints/user-data.js";
 import { saveFeedback } from "./endpoints/save-feedback.endpoint.js";
 import { fetchClientIpInfo } from "./endpoints/ip-info.js";
 import { calcStaticIqByStats } from "./calc-iq.js";
+import { getDisplayName } from "./helpers/common.js";
 
 import "./landing.fbq.js";
 import "./landing.ga.js";
@@ -124,7 +125,7 @@ async function loadStatsFb() {
     console.log({ last10results });
 
     const data_results_recent = last10results.map((data) => ({
-      displayName: data.user?.displayName ?? "not set",
+      displayName: getDisplayName(data.user),
       countryCode: data.user?.countryCode ?? "__",
       value: calcStaticIqByStats(data.stats),
       date: data.datePassed.toDate(),
@@ -155,7 +156,7 @@ async function loadStatsFb() {
 
   getTop10AllTime().then((data) => {
     const data_top10 = data.map((data, index) => ({
-      displayName: data.user?.displayName ?? "not set",
+      displayName: getDisplayName(data.user),
       countryCode: data.user?.countryCode ?? "__",
       value: calcStaticIqByStats(data.stats),
       date: data.datePassed.toDate(),

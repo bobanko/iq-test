@@ -4,7 +4,7 @@ import {
   findCognitiveGroup,
   findCognitiveSubgroup,
 } from "./helpers/cognitive-classification-system.js";
-import { formatTimeSpan } from "./helpers/common.js";
+import { formatTimeSpan, getDisplayName } from "./helpers/common.js";
 import { getHashParameter, updateHashParameter } from "./helpers/hash-param.js";
 import { getNormalizedSeed } from "./helpers/seeded-random.js";
 import {
@@ -154,7 +154,7 @@ async function displayResult({ userResult, allResults }) {
   $testShareLink.value = `${location.origin}#ref=${userResult._userId}`;
 
   const userData = (await getUserData(userResult._userId)) ?? {};
-  const playerName = userData.displayName?.trim() || "Anonymous player";
+  const playerName = getDisplayName(userData);
 
   const { stats: resultsStats, datePassed } = userResult;
 

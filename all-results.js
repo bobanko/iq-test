@@ -9,7 +9,7 @@ import { db } from "./endpoints/firebase.init.js";
 import { deleteResult } from "./endpoints/delete-result.js";
 import { calcStaticIqByStats } from "./calc-iq.js";
 import { emojiFlags, countries } from "./countries.mapping.js";
-import { formatTimeSpan } from "./helpers/common.js";
+import { formatTimeSpan, getDisplayName } from "./helpers/common.js";
 import { stringToHash } from "./helpers/hash-string.js";
 import { getHashParameter } from "./helpers/hash-param.js";
 
@@ -83,7 +83,7 @@ async function loadAllResults() {
       id: result.id,
       iq,
       countryCode: user.countryCode || "__",
-      displayName: user.displayName || "anon",
+      displayName: getDisplayName(user),
       datePassed,
       timeSpent: result.stats?.timeSpent || 0,
       isAnswered: result.stats?.isAnswered ?? 0,

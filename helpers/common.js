@@ -47,3 +47,11 @@ export function scaleViewBox(viewBox, scaleX, scaleY = scaleX) {
     .map((value) => value.toFixed(2))
     .join(" ");
 }
+
+// one name for everyone who left it empty (missing, "" or spaces): plain "visitor" next to a real flag,
+// an alien "visitor" next to the 👾 "Outer space" one
+export const ANON_DISPLAY_NAME = "Anonymous visitor";
+
+export function getDisplayName(user) {
+  return user?.displayName?.trim() || ANON_DISPLAY_NAME;
+}

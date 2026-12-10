@@ -7,7 +7,7 @@ import {
   findCognitiveSubgroup,
   findCognitiveGroup,
 } from "./helpers/cognitive-classification-system.js";
-import { formatTimeSpan } from "./helpers/common.js";
+import { formatTimeSpan, getDisplayName } from "./helpers/common.js";
 import { getHashParameter } from "./helpers/hash-param.js";
 import { getBestIqPerUser, calcRankingStats } from "./helpers/ranking.js";
 import { getUserData } from "./endpoints/user-data.js";
@@ -1044,7 +1044,7 @@ if (!resultId) {
     ]);
 
     const userData = (await getUserData(userResult._userId)) ?? {};
-    const playerName = userData.displayName?.trim() || "Anonymous player";
+    const playerName = getDisplayName(userData);
 
     const { stats, datePassed } = userResult;
     const staticIq = calcStaticIqByStats(stats);
