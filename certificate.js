@@ -1025,10 +1025,9 @@ if (!resultId) {
     renderDemo();
   });
 
-  const LAYOUTS = [null, "landscape", "portrait"];
-  $btnDemoLayout.addEventListener("click", () => {
-    layoutOverride = LAYOUTS[(LAYOUTS.indexOf(layoutOverride) + 1) % LAYOUTS.length];
-    $btnDemoLayout.textContent = `⇄ Layout: ${layoutOverride ?? "auto"}`;
+  $demoLayout.addEventListener("change", (event) => {
+    const { value } = event.target;
+    layoutOverride = value === "auto" ? null : value;
     updateCertScale();
   });
 

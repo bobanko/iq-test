@@ -237,7 +237,12 @@
           <span id="$demoTimeValue">8:00</span>
         </label>
         <button id="$btnDemoShuffle" class="cert-action-btn">🎲 Shuffle</button>
-        <button id="$btnDemoLayout" class="cert-action-btn">⇄ Layout: auto</button>
+        <fieldset id="$demoLayout" class="debug-panel-radios">
+          <legend>Layout</legend>
+          <label><input type="radio" name="demoLayout" value="auto" checked /> auto</label>
+          <label><input type="radio" name="demoLayout" value="landscape" /> landscape</label>
+          <label><input type="radio" name="demoLayout" value="portrait" /> portrait</label>
+        </fieldset>
       </div>
 
       <div id="$certLoading" class="cert-loading">

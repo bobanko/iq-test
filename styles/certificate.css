@@ -468,7 +468,7 @@ body {
 
   dt {
     color: var(--form);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.08em;
   }
 
@@ -488,7 +488,7 @@ body {
   display: block;
   max-width: 100%;
   padding-bottom: 9px;
-  font-size: 17px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.02em;
@@ -1007,8 +1007,12 @@ body {
     padding: 8px 14px 10px 0;
   }
 
+  .cert-subject dt {
+    font-size: 12px;
+  }
+
   .cert-name {
-    font-size: 15px;
+    font-size: 21px;
   }
 
   .cert-iq {
@@ -1169,16 +1173,16 @@ body {
     grid-row: 3 / 6;
     align-self: stretch;
     display: flex;
-    gap: 5px;
-    margin-left: 12px;
-    padding: 8px 0 0 10px;
+    gap: 4px;
+    margin-left: 10px;
+    padding: 8px 0 0 7px;
     border-block: 0;
     border-left: 1px solid var(--form-rule);
   }
 
   .cert-ruler--punch {
     display: flex;
-    gap: 3px;
+    gap: 2px;
     margin: 0;
     /* skip the OK/ERR/SKP/FST header row */
     padding-top: var(--punch-head);
@@ -1195,11 +1199,11 @@ body {
       grid-row: var(--i);
       align-self: center;
       justify-self: end;
-      font-size: 10px;
+      font-size: 9px;
     }
 
     .cert-ruler-marks {
-      width: 9px;
+      width: 7px;
       margin: 0;
 
       i {
@@ -1218,7 +1222,7 @@ body {
 
   .cert-punch-grid {
     display: grid;
-    grid-template-columns: repeat(4, 24px);
+    grid-template-columns: repeat(4, 19px);
   }
 
   .cert-punch-row {
@@ -1232,17 +1236,17 @@ body {
   }
 
   .cert-punch-label {
-    font-size: 9.5px;
+    font-size: 8.5px;
     align-self: start;
   }
 
   .cert-punch-cell {
-    width: 10px;
+    width: 8px;
     height: 2px;
 
     &.punched {
-      width: 18px;
-      height: 9px;
+      width: 14px;
+      height: 7px;
       border-radius: 5px / 2px;
     }
   }

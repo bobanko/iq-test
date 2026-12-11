@@ -37,3 +37,35 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+.debug-panel-radios {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #d5deff;
+  font-size: 14px;
+
+  legend {
+    float: left;
+    margin-right: 2px;
+    padding: 0;
+    color: #b3c2fb;
+    font-weight: 600;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  input {
+    margin: 0;
+    accent-color: #5b8af5;
+    cursor: pointer;
+  }
+}
