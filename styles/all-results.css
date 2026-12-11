@@ -1,3 +1,19 @@
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  width: 100%;
+  margin-bottom: 16px;
+  font-size: 0.9em;
+  color: var(--text-muted);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 .results-table {
   border-collapse: collapse;
   font-size: 0.9em;
@@ -41,6 +57,34 @@
 
     &:hover {
       background: hsla(from var(--accent-color) h s l / 0.08);
+    }
+  }
+
+  /* the other runs of a group of retakes, shown under its best run */
+  tbody tr.is-repeat {
+    font-size: 0.95em;
+    color: var(--text-muted);
+
+    td {
+      border-bottom-style: dashed;
+    }
+
+    .col-index {
+      padding-left: 20px;
+    }
+  }
+
+  .repeats-toggle {
+    padding: 1px 6px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-transform: none;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--surface-hover);
     }
   }
 

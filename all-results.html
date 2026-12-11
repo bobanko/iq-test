@@ -29,8 +29,12 @@
     </header>
 
     <main class="flex-col align-center w-100p" style="margin: 0 auto">
-      <div class="flex-row align-center gap-10" style="margin-bottom: 16px">
-        <span id="$resultsCount" style="color: #888; font-size: 0.9em"></span>
+      <div id="$resultsToolbar" class="results-toolbar" hidden>
+        <span id="$resultsCount"></span>
+        <label class="flex-row align-center gap-5">
+          <input id="$groupRepeats" type="checkbox" checked />
+          group retakes (same player, up to 3 h apart)
+        </label>
       </div>
 
       <div id="$resultsTableWrap" class="w-100p" style="overflow-x: auto" hidden>
