@@ -466,7 +466,11 @@ $btnDownloadCertificate.addEventListener("click", () => {
     const selectedReaction = formData.get("reaction");
 
     try {
-      await sendFeedback({ message, resultId, reaction: selectedReaction });
+      // a verdict with words goes to the public reviews on the landing too
+      await sendFeedback(
+        { message, resultId, reaction: selectedReaction },
+        { publish: Boolean(message?.trim()) },
+      );
 
       // clear form
       $formContact.message.value = "";

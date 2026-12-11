@@ -1,0 +1,140 @@
+/* public reviews: a row on the landing, the full list on reviews.html (helpers/reviews.js) */
+
+.reviews-section {
+  padding: 20px;
+  border: 2px solid var(--bg-primary);
+
+  .reviews-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+
+    h2 {
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 520px;
+      color: var(--text-muted);
+    }
+  }
+
+  .reviews-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 24px;
+  }
+}
+
+/* landing: one row that scrolls sideways */
+.reviews-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(300px, 80%);
+  gap: 12px;
+  margin: 20px 0;
+  padding: 4px 2px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+
+  > * {
+    scroll-snap-align: start;
+  }
+
+  .review-card-message {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    overflow: hidden;
+  }
+}
+
+/* reviews.html */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.reviews-empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* a pastel card of --color with dark tinted text, like the result page stat cards;
+   dark theme: a dark card of the same hue */
+.review-card {
+  --color: #f6f7f9;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+
+  color: hsl(from var(--color) h s calc(l - 80));
+  background-color: var(--color);
+  border: 1px solid hsl(from var(--color) h s calc(l - 10));
+  border-radius: 12px;
+  box-shadow:
+    0 2px 3px hsla(from var(--color) h s calc(l - 80) / 0.1),
+    inset 0px 1px 2px 0px white;
+
+  [data-theme="dark"] & {
+    color: hsl(from var(--color) h s 88%);
+    background-color: hsl(from var(--color) h calc(s * 0.45) 17%);
+    border-color: hsl(from var(--color) h calc(s * 0.45) 30%);
+    box-shadow: 0 2px 3px #0000004d;
+  }
+
+  .review-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .review-card-emoji {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .review-card-reaction {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .review-card-message {
+    flex: 1;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .review-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 10px;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  .review-card-who {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

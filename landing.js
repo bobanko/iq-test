@@ -22,9 +22,13 @@ import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { calcStaticIqByStats } from "./calc-iq.js";
 import { getDisplayName } from "./helpers/common.js";
 import { initAdminLinks } from "./helpers/admin-bar.js";
+import { getPublicFeedback } from "./endpoints/public-feedback.js";
+import { renderReviewCard } from "./helpers/reviews.js";
 
 import "./landing.fbq.js";
 import "./landing.ga.js";
+
+let currentLang = null; // set by switchLang, null: the page's own English
 
 // handle menu item highlights
 const menuItems = $navMenu.querySelectorAll("a");
@@ -90,6 +94,29 @@ function initSlider() {
 
 initSlider();
 initAdminLinks();
+loadReviews();
+
+// the 10 newest public reviews, the rest on reviews.html
+async function loadReviews() {
+  try {
+    const reviews = await getPublicFeedback({ max: 10 });
+
+    if (!reviews.length) {
+      const $empty = document.createElement("p");
+      $empty.className = "reviews-empty";
+      $empty.dataset.translation = "reviews-empty";
+      $empty.textContent = "No reviews yet. Take the test and be the first!";
+      $reviewsList.replaceWith($empty);
+    } else {
+      $reviewsList.replaceChildren(...reviews.map(renderReviewCard));
+    }
+
+    if (currentLang) applyTranslations(currentLang); // the new cards
+  } catch (error) {
+    console.warn("reviews not loaded", error);
+    $reviewsList.closest("section").hidden = true;
+  }
+}
 
 // -----
 
@@ -215,6 +242,7 @@ loadStatsFb();
 // lang menu
 
 function switchLang(countryCode) {
+  currentLang = countryCode;
   $langFlag.textContent = emojiFlags[countryCode];
   $langCountryCode.textContent = countryCode;
 

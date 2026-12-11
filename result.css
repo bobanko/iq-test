@@ -343,6 +343,12 @@ hr {
   }
 }
 
+.feedback-public-note {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
 .feedback-send {
   align-self: flex-end;
   padding: 10px 24px;

@@ -70,6 +70,9 @@
           <!-- <a href="#index">home</a> -->
           <!-- <a href="#about">about</a> -->
           <!-- <a href="#pricing">pricing</a> -->
+          <a class="p-5" href="#reviews" data-translation="header-nav-reviews"
+            >reviews</a
+          >
           <a class="p-5" href="#faq" data-translation="header-nav-faqs">FAQs</a>
           <a class="p-5" href="#contact" data-translation="header-nav-contact"
             >contact us</a
@@ -139,6 +142,9 @@
             <a class="p-10" href="#stats" data-translation="header-nav-stats"
               >Statistics</a
             >
+            <a class="p-10" href="#reviews" data-translation="header-nav-reviews"
+              >reviews</a
+            >
             <a class="p-10" href="#faq" data-translation="footer-nav-faqs"
               >FAQs</a
             >
@@ -155,6 +161,9 @@
             <!-- lang buttons go here -->
           </nav>
         </div>
+
+        <!-- also in the footer, see helpers/theme.js -->
+        <button class="theme-toggle header-theme-toggle" data-theme-toggle></button>
 
         <button id="$btnBurgerMenu" class="button-with-icon mobile-only">
           <span class="button-text px-10" data-translation="header-mobile-menu"
@@ -321,6 +330,41 @@
 
       <!-- <hr class="my-20" />
       <a href="#">view detailed statistics</a> -->
+    </section>
+
+    <!-- public reviews, see helpers/reviews.js -->
+
+    <section id="reviews" class="reviews-section radius-30">
+      <div class="reviews-head">
+        <h2 data-translation="reviews-title">What players say</h2>
+        <p data-translation="reviews-subtitle">
+          Real verdicts from people who took the test. Take it and leave yours
+          on your result page!
+        </p>
+      </div>
+
+      <div id="$reviewsList" class="reviews-row">
+        <span class="is-loading">...</span>
+      </div>
+
+      <div class="reviews-actions">
+        <a
+          href="./quiz.html"
+          class="button-link"
+          data-fbq="trackCustom"
+          data-fbq-event="StartQuiz"
+          data-fbq-params='{"source": "landing_reviews"}'
+          data-ga="start_quiz"
+          data-ga-params='{"source": "landing_reviews"}'
+        >
+          <button class="btn-primary p-10" data-translation="reviews-btn-test">
+            take the test
+          </button>
+        </a>
+        <a href="./reviews.html" data-translation="reviews-all-link"
+          >all reviews →</a
+        >
+      </div>
     </section>
 
     <!-- next section -->

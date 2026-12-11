@@ -1,6 +1,6 @@
-/* footer of the admin pages, see helpers/admin-bar.js */
+/* layout of the simple pages (admin pages, reviews.html): header, main, footer; see helpers/admin-bar.js */
 
-body.admin-page {
+body.simple-page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -16,10 +16,10 @@ body.admin-page {
   }
 }
 
-.admin-footer {
+.page-footer {
   margin-top: 30px;
 
-  .admin-footer-row {
+  .page-footer-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

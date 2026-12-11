@@ -11,7 +11,7 @@
     <script src="./helpers/theme.js"></script>
     <script src="./all-results.js" type="module" async></script>
   </head>
-  <body class="admin-page inter-regular w-100p">
+  <body class="simple-page inter-regular w-100p">
     <header
       class="flex-row align-center py-10"
       style="justify-content: space-between"
@@ -25,7 +25,10 @@
           <span style="font-size: 10px">challenge your brain</span>
         </div>
       </div>
-      <a href="./index.html" class="button px-10 nowrap">← Back to main</a>
+      <div class="flex-row align-center gap-10">
+        <a href="./index.html" class="button px-10 nowrap">← Back to main</a>
+        <button class="theme-toggle" data-theme-toggle></button>
+      </div>
     </header>
 
     <main class="flex-col align-center w-100p" style="margin: 0 auto">
@@ -61,9 +64,9 @@
       </div>
     </main>
 
-    <footer class="admin-footer">
+    <footer class="page-footer">
       <hr />
-      <div class="admin-footer-row">
+      <div class="page-footer-row">
         <nav id="$adminLinks" class="admin-links" hidden></nav>
         <div id="$adminAccount" class="admin-account"></div>
         <button class="theme-toggle" data-theme-toggle></button>

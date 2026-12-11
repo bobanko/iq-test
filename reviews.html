@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="flex-col align-center justify-space-around">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Player reviews · IQ Test</title>
+    <link rel="icon" href="./images/brain-ios.png" type="image/png" />
+    <link rel="stylesheet" href="./landing.css" />
+    <link rel="stylesheet" href="./styles/admin-bar.css" />
+    <script src="./helpers/theme.js"></script>
+    <script src="./reviews-page.js" type="module" async></script>
+  </head>
+  <body class="simple-page inter-regular w-100p">
+    <header
+      class="flex-row align-center py-10"
+      style="justify-content: space-between"
+    >
+      <a
+        href="./index.html"
+        class="flex-row align-center py-10 nowrap"
+        style="color: inherit; text-decoration: none"
+      >
+        <img src="./images/brain-ios.png" width="40px" alt="" />
+        <div class="flex-col px-10">
+          <span class="beta" style="font-weight: bold; font-size: 28px"
+            >Player Reviews</span
+          >
+          <span style="font-size: 10px">challenge your brain</span>
+        </div>
+      </a>
+      <div class="flex-row align-center gap-10">
+        <a href="./index.html" class="button px-10 nowrap">← Back to main</a>
+        <button class="theme-toggle" data-theme-toggle></button>
+      </div>
+    </header>
+
+    <main class="flex-col gap-20">
+      <section class="reviews-section radius-30">
+        <div class="reviews-head">
+          <h2>What players say</h2>
+          <p>
+            Real verdicts from people who took the test. Take it and leave
+            yours on your result page!
+          </p>
+          <a
+            href="./quiz.html"
+            class="button-link"
+            data-fbq="trackCustom"
+            data-fbq-event="StartQuiz"
+            data-fbq-params='{"source": "reviews"}'
+            data-ga="start_quiz"
+            data-ga-params='{"source": "reviews"}'
+          >
+            <button class="btn-primary p-10 my-10">take the test</button>
+          </a>
+        </div>
+      </section>
+
+      <div id="$reviewsList" class="reviews-grid">
+        <span class="is-loading">...</span>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <hr />
+      <div class="page-footer-row">
+        <nav class="menu flex-row align-center">
+          <a class="p-10" href="./index.html">home</a>
+        </nav>
+        <!-- shown to a signed-in admin, see helpers/admin-bar.js -->
+        <nav id="$adminLinks" class="admin-links" hidden></nav>
+        <button class="theme-toggle" data-theme-toggle></button>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -3,18 +3,16 @@ import { getUserData } from "./endpoints/user-data.js";
 import { deleteFeedback } from "./endpoints/delete-feedback.js";
 import { initAdminBar } from "./helpers/admin-bar.js";
 import { emojiFlags, countries } from "./countries.mapping.js";
+import { getPublicFeedback, unpublishFeedback } from "./endpoints/public-feedback.js";
+import { REACTIONS } from "./helpers/reviews.js";
 
 // Admin only: feedback has emails, firestore.rules let only admins read it.
 // Two kinds of feedback: the landing contact form (name, email, subject, message)
 // and the verdict on the result page (reaction, resultId, optional message).
+// A verdict with words is also published right away as a public review (public-feedback/{id}):
+// an admin can take it down here.
 // Styled like the result page cards: styles/feedback.css.
 
-// --color: card hue, like the stat cards of the result page
-const REACTIONS = {
-  "too-easy": { emoji: "😎", label: "Too easy", color: "#eaf4fe" },
-  hard: { emoji: "🤯", label: "Hard", color: "#fef8e2" },
-  guessed: { emoji: "💀", label: "I guessed everything", color: "#feebee" },
-};
 const CONTACT = { emoji: "✉️", label: "Message", color: "#f6f7f9" };
 const OTHER_REACTION_COLOR = "#f3e8fd"; // old verdicts stored the emoji itself
 
@@ -81,7 +79,8 @@ function renderStats(feedbacks) {
 
 // ===== Feedback cards =====
 
-function renderFeedbackItem(feedback) {
+// isPublic: shown in the public reviews (landing, reviews.html)
+function renderFeedbackItem(feedback, { isPublic = false } = {}) {
   const { id, message, email, displayName, userName, countryCode, createdAt, resultId } =
     feedback;
   const kind = getKind(feedback);
@@ -106,11 +105,28 @@ function renderFeedbackItem(feedback) {
   if (date) $date.dateTime = date.toISOString();
   $head.append($date);
 
+  if (isPublic) {
+    const $btnHide = createElement("button", "feedback-card-public", "📢 public · hide");
+    $btnHide.title = "Shown in the reviews on the landing: take it down (the feedback stays here)";
+    $btnHide.addEventListener("click", async () => {
+      if (!confirm("Take this review down from the site?")) return;
+      try {
+        await unpublishFeedback(id);
+        $btnHide.remove();
+      } catch (err) {
+        alert("Failed to hide: " + err.message);
+      }
+    });
+    $head.append($btnHide);
+  }
+
   const $btnDelete = createElement("button", "feedback-card-delete", "🗑️");
   $btnDelete.title = "Delete feedback";
   $btnDelete.addEventListener("click", async () => {
-    if (!confirm("Delete this feedback?")) return;
+    if (!confirm("Delete this feedback?" + (isPublic ? " It goes from the site too." : "")))
+      return;
     try {
+      if (isPublic) await unpublishFeedback(id);
       await deleteFeedback(id);
       $card.remove();
     } catch (err) {
@@ -154,7 +170,12 @@ function renderFeedbackItem(feedback) {
 async function loadFeedback() {
   $feedbackList.textContent = "Loading...";
   try {
-    const feedbacks = await getAllFeedback();
+    const [feedbacks, publicIds] = await Promise.all([
+      getAllFeedback(),
+      getPublicFeedback()
+        .then((reviews) => new Set(reviews.map((review) => review.id)))
+        .catch(() => new Set()),
+    ]);
     renderStats(feedbacks);
 
     if (!feedbacks.length) {
@@ -176,7 +197,10 @@ async function loadFeedback() {
 
     $feedbackList.replaceChildren(
       ...feedbacks.map((fb) =>
-        renderFeedbackItem({ ...fb, userName: userNames[fb._userId] }),
+        renderFeedbackItem(
+          { ...fb, userName: userNames[fb._userId] },
+          { isPublic: publicIds.has(fb.id) },
+        ),
       ),
     );
   } catch (e) {

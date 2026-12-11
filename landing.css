@@ -9,6 +9,7 @@
 @import url(./styles/feedback-popup.css);
 @import url(./styles/buton.css);
 @import url(./styles/app-preview.css);
+@import url(./styles/reviews.css);
 
 :root {
   --max-width: 1200px;
@@ -47,6 +48,11 @@ body {
   @media screen {
     padding: 0 40px;
   }
+}
+
+.header-theme-toggle {
+  align-self: center;
+  margin-left: 6px;
 }
 
 .beta:after {

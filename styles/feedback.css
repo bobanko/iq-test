@@ -125,6 +125,22 @@
     opacity: 0.6;
   }
 
+  .feedback-card-public {
+    flex: none;
+    padding: 1px 8px;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
+    cursor: pointer;
+    opacity: 0.7;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
   .feedback-card-delete {
     flex: none;
     padding: 0 4px;
