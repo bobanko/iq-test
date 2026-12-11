@@ -12,7 +12,7 @@
     ],
     "headers": [
       {
-        "source": "**/*.@(html|js|mjs|css|json)",
+        "regex": "^(.*/)?([^./]*|[^/]*\\.(html|js|mjs|css|json))$",
         "headers": [
           {
             "key": "Cache-Control",
