@@ -8,6 +8,7 @@
 //   --out <file>      screenshot path, default <os tmp>/headless-shot.png
 //   --width <px>      window width, default 1280 (headless Chrome won't go below ~500)
 //   --mobile <px>     emulate a phone of this CSS width (e.g. 390 for iPhone 14), dpr 3, touch, mobile UA
+//   --color-scheme <light|dark>  emulate the system theme (prefers-color-scheme), default: the OS one
 //   --timeout <ms>    max wait, default 30000
 //
 // Example: wait for the landing "Recent Results" and list rows whose name collapsed
@@ -58,6 +59,7 @@ const { values: opts, positionals } = parseArgs({
     out: { type: "string", default: path.join(os.tmpdir(), "headless-shot.png") },
     width: { type: "string", default: "1280" },
     mobile: { type: "string" },
+    "color-scheme": { type: "string" },
     timeout: { type: "string", default: "30000" },
   },
 });
@@ -83,6 +85,9 @@ function startServer() {
   return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
 }
 
+// a fresh profile per run: no saved theme or sign-in leaks into the next check, runs can go in parallel
+const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "headless-shot-profile-"));
+
 function startChrome(debugPort) {
   const chromePath = CHROME_PATHS.find((p) => fs.existsSync(p));
   if (!chromePath) throw new Error("Chrome not found, set $CHROME");
@@ -93,7 +98,7 @@ function startChrome(debugPort) {
       "--headless=new",
       "--disable-gpu",
       "--no-first-run",
-      `--user-data-dir=${path.join(os.tmpdir(), "headless-shot-profile")}`,
+      `--user-data-dir=${profileDir}`,
       `--remote-debugging-port=${debugPort}`,
       `--window-size=${opts.width},1800`,
       "about:blank",
@@ -173,6 +178,11 @@ try {
         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
     });
   }
+  if (opts["color-scheme"]) {
+    await send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-color-scheme", value: opts["color-scheme"] }],
+    });
+  }
   await send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}/${page}` });
 
   // Firestore data comes after load, so poll the wait expression instead of --virtual-time-budget
@@ -196,4 +206,7 @@ try {
 } finally {
   chrome.kill();
   server.close();
+  // Chrome may hold the profile files for a moment after the kill
+  await sleep(500);
+  fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }
