@@ -28,6 +28,11 @@
   align-items: start;
 }
 
+/* text in a row with an emoji: the emoji font moves one item's baseline */
+.align-baseline {
+  align-items: baseline;
+}
+
 .justify-unset {
   justify-content: unset;
 }
