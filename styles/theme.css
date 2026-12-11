@@ -22,10 +22,10 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --page-bg: #131519;
+  --page-bg: #181b21;
   --text: #e6e7ea;
   --text-muted: #9a9da5;
-  --surface: #1d2026;
+  --surface: #22262e;
   --surface-hover: #ffffff12;
   --border-subtle: #ffffff21;
   --shadow-color: #00000066;

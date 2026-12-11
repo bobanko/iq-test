@@ -31,8 +31,8 @@
 
 :root[data-theme="dark"] {
   --inactive-color: #c8cad0;
-  --bg-secondary: #36291c;
-  --bg-primary: hsla(from var(--color-primary) h s l / 0.22);
+  --bg-secondary: #6b4a26;
+  --bg-primary: hsla(from var(--color-primary) h s l / 0.4);
 }
 
 html {
@@ -125,6 +125,15 @@ section {
 
   /* todo: can change hue, keep opacity */
   background-color: var(--bg-primary);
+}
+
+/* "Prove it!": on the dark blue splash the plain accent is too close to the background */
+.splash-accent {
+  color: var(--accent-color);
+
+  [data-theme="dark"] & {
+    color: hsl(from var(--accent-color) h s calc(l + 18));
+  }
 }
 
 /* STATS */
