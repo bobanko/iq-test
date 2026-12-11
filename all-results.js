@@ -12,6 +12,20 @@ import { emojiFlags, countries } from "./countries.mapping.js";
 import { formatTimeSpan, getDisplayName } from "./helpers/common.js";
 import { initAdminBar } from "./helpers/admin-bar.js";
 
+// ===== Junk runs =====
+
+// clicked through too fast or barely answered: such a result says nothing about the player.
+// Marked in the table, the broken criterion in red.
+const MIN_TIME_MS = 10_000;
+const MIN_ANSWERED = 5;
+
+function getJunkReasons({ timeSpent, isAnswered }) {
+  return {
+    tooFast: timeSpent < MIN_TIME_MS,
+    fewAnswers: isAnswered < MIN_ANSWERED,
+  };
+}
+
 // ===== State =====
 
 let isAdmin = false;
@@ -127,10 +141,25 @@ function renderResults() {
 
   sorted.forEach((result, index) => {
     const $tr = document.createElement("tr");
+    const junk = getJunkReasons(result);
+    const isJunk = junk.tooFast || junk.fewAnswers;
+    $tr.classList.toggle("is-junk", isJunk);
 
     // # (row number)
     const $tdIndex = document.createElement("td");
     $tdIndex.textContent = index + 1;
+    if (isJunk) {
+      const $mark = document.createElement("span");
+      $mark.className = "junk-mark";
+      $mark.textContent = "⚠️";
+      $mark.title = [
+        junk.tooFast && `faster than ${MIN_TIME_MS / 1000}s`,
+        junk.fewAnswers && `fewer than ${MIN_ANSWERED} answers`,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      $tdIndex.append(" ", $mark);
+    }
     $tr.appendChild($tdIndex);
 
     // IQ
@@ -168,12 +197,20 @@ function renderResults() {
     // Time spent
     const $tdTime = document.createElement("td");
     $tdTime.textContent = formatTimeSpan(result.timeSpent);
+    if (junk.tooFast) {
+      $tdTime.classList.add("cell-junk");
+      $tdTime.title = `faster than ${MIN_TIME_MS / 1000}s`;
+    }
     $tr.appendChild($tdTime);
 
     // Answered / Total
     const $tdAnswered = document.createElement("td");
     $tdAnswered.className = "col-correct";
     $tdAnswered.textContent = `${result.isAnswered}/${result.total}`;
+    if (junk.fewAnswers) {
+      $tdAnswered.classList.add("cell-junk");
+      $tdAnswered.title = `fewer than ${MIN_ANSWERED} answers`;
+    }
     $tr.appendChild($tdAnswered);
 
     // Correct / Total
@@ -213,7 +250,11 @@ function renderResults() {
     $resultsBody.appendChild($tr);
   });
 
-  $resultsCount.textContent = `Total: ${allResults.length} results`;
+  const junkCount = allResults.filter((r) => {
+    const { tooFast, fewAnswers } = getJunkReasons(r);
+    return tooFast || fewAnswers;
+  }).length;
+  $resultsCount.textContent = `Total: ${allResults.length} results, ⚠️ ${junkCount} junk (under ${MIN_TIME_MS / 1000}s or fewer than ${MIN_ANSWERED} answers)`;
 }
 
 // ===== Init =====
