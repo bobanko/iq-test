@@ -36,7 +36,7 @@
 
     const next = theme === "dark" ? "light" : "dark";
     document.querySelectorAll("[data-theme-toggle]").forEach(($button) => {
-      $button.textContent = theme === "dark" ? "☀️" : "🌙";
+      $button.textContent = theme === "dark" ? "🌞" : "🌚";
       $button.title = `${next} theme`;
       $button.setAttribute("aria-label", `switch to ${next} theme`);
     });
