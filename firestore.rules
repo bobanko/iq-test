@@ -46,10 +46,34 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    function isCount(value, max) {
+      return value is int && value >= 0 && value <= max;
+    }
+
+    // The score is counted in the browser, so a result can still be faked;
+    // this only keeps out junk that breaks the tables (iq = isCorrect / total).
+    // total isn't fixed to 40, so a quiz of another length still saves.
+    function isValidResult(data) {
+      return data.keys().hasOnly(['_userId', 'datePassed', 'seed', 'stats', 'zAnswers'])
+        && data.datePassed == request.time
+        && data.seed is number
+        && data.zAnswers is list
+        && data.stats is map
+        && data.stats.keys().hasOnly(['isAnswered', 'isCorrect', 'total', 'timeSpent'])
+        && isCount(data.stats.total, 100)
+        && data.stats.total >= 1
+        && data.zAnswers.size() == data.stats.total
+        && isCount(data.stats.isAnswered, data.stats.total)
+        && isCount(data.stats.isCorrect, data.stats.isAnswered)
+        && data.stats.timeSpent is int
+        && data.stats.timeSpent >= 0;
+    }
+
     match /quiz-results/{resultId} {
       allow read: if true;
       allow create: if signedIn()
-        && request.resource.data._userId == request.auth.uid;
+        && request.resource.data._userId == request.auth.uid
+        && isValidResult(request.resource.data);
       allow update: if false;
       allow delete: if isAdmin();
     }
