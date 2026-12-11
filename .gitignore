@@ -5,3 +5,5 @@ firebase-debug.log
 
 # Generated deploy metadata
 /version.json
+
+.claude/settings.local.json
