@@ -242,9 +242,21 @@ section {
 
 /* FOOTER */
 
+/* footer menu (admin links join it): an item stays on one line, the menu wraps instead */
+footer nav.menu {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+  a {
+    white-space: nowrap;
+  }
+}
+
 .footer-logo {
   container-type: inline-size;
-  width: 100%;
+  /* takes the space the menu leaves, down to the icon alone */
+  flex: 1 1 0;
+  min-width: 40px;
 
   .footer-logo-text {
     @container (width < 150px) {

@@ -842,8 +842,15 @@ footer {
     border-color: var(--hr-color);
   }
 
+  /* admin links join the menu: an item stays on one line, the menu wraps instead */
+  nav.menu {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
   nav.menu a {
     display: flex;
+    white-space: nowrap;
     text-transform: capitalize;
     text-decoration: none;
     color: var(--inactive-color, #999);

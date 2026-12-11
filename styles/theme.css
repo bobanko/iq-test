@@ -65,27 +65,16 @@ button.theme-toggle {
   }
 }
 
-/* links to the admin pages in the footers, filled in by helpers/admin-bar.js */
+/* links to the admin pages, filled in by helpers/admin-bar.js; the wrapper sits inside a footer
+   nav.menu and leaves no box, so the links are items of that menu, styled like the others */
 .admin-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 16px;
-  font-size: 14px;
+  display: contents;
 
   &[hidden] {
     display: none;
   }
 
   a {
-    color: var(--text-muted);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--accent-color, #2196f3);
-    }
-
     &[aria-current="page"] {
       color: var(--accent-color, #2196f3);
       text-decoration: underline;

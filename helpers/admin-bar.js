@@ -4,8 +4,8 @@ import {
   signOutAdmin,
 } from "../endpoints/admin.js";
 
-// Admin corner of the footers (styles/admin-bar.css, styles/theme.css):
-// - $adminLinks: links to the admin pages, shown only while an admin is signed in (any page);
+// Admin part of the footers (styles/admin-bar.css, styles/theme.css):
+// - $adminLinks: links to the admin pages, inside the footer menu, shown only while an admin is signed in (any page);
 // - $adminAccount: sign in / out (admin pages only).
 
 const ADMIN_PAGES = [
@@ -43,6 +43,7 @@ function renderAdminLinks($links) {
   $links.replaceChildren(
     ...ADMIN_PAGES.map(({ href, text }) => {
       const $link = document.createElement("a");
+      $link.className = "p-10"; // like the other footer menu items
       $link.href = href;
       $link.textContent = text;
       if (page(new URL($link.href)) === page(location)) {
