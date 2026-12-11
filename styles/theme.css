@@ -22,15 +22,19 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --page-bg: #181b21;
-  --text: #e6e7ea;
-  --text-muted: #9a9da5;
-  --surface: #22262e;
+  /* deep navy: the blue of the light pages, at night */
+  --page-bg: #0e1220;
+  --text: #e8eaf2;
+  --text-muted: #9aa2b8;
+  --surface: #161c2e;
   --surface-hover: #ffffff12;
-  --border-subtle: #ffffff21;
+  --border-subtle: #8fa6ff29;
   --shadow-color: #00000066;
 
   --airmail-gap: var(--surface);
+
+  /* hero cards (landing splash, 404): the light pages' blue, deepened into indigo */
+  --splash-bg: linear-gradient(120deg, #1a3263, #2a2566);
 }
 
 html {

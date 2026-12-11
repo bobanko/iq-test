@@ -23,7 +23,6 @@
       }
 
       :root[data-theme="dark"] {
-        --bg-primary: hsla(from var(--accent-color) h s l / 0.4);
         --ink: var(--text);
         --ink-soft: var(--text-muted);
       }
@@ -76,7 +75,7 @@
 
         padding: 80px 40px;
         border-radius: 30px;
-        background-color: var(--bg-primary);
+        background: var(--splash-bg, var(--bg-primary));
         text-align: center;
       }
 

@@ -31,8 +31,9 @@
 
 :root[data-theme="dark"] {
   --inactive-color: #c8cad0;
-  --bg-secondary: #6b4a26;
-  --bg-primary: hsla(from var(--color-primary) h s l / 0.4);
+  /* light: peach cards; dark: navy cards with a thin border, see .bg-secondary */
+  --bg-secondary: #151b2f;
+  --bg-primary: hsla(from var(--color-primary) h s l / 0.3);
 }
 
 html {
@@ -100,6 +101,10 @@ section {
 
 .bg-secondary {
   background-color: var(--bg-secondary);
+
+  [data-theme="dark"] & {
+    box-shadow: inset 0 0 0 1.5px var(--border-subtle);
+  }
 }
 
 .button-with-icon {
@@ -125,6 +130,10 @@ section {
 
   /* todo: can change hue, keep opacity */
   background-color: var(--bg-primary);
+
+  [data-theme="dark"] & {
+    background: var(--splash-bg);
+  }
 }
 
 /* "Prove it!": on the dark blue splash the plain accent is too close to the background */
@@ -152,6 +161,22 @@ section {
       font-weight: bold;
     }
 
+    /* dark: each number in its own color of the palette, like the quiz tiles */
+    [data-theme="dark"] & {
+      &:nth-child(4n + 1) .stat-value {
+        color: var(--blue);
+      }
+      &:nth-child(4n + 2) .stat-value {
+        color: var(--yellow-alt);
+      }
+      &:nth-child(4n + 3) .stat-value {
+        color: #ff5ca8;
+      }
+      &:nth-child(4n + 4) .stat-value {
+        color: hsl(from var(--accent-color) h s calc(l + 10));
+      }
+    }
+
     .stat-text {
       font-size: min(3cqw, 20px);
     }
@@ -163,6 +188,11 @@ section {
 
   border: 2px solid;
   border-color: var(--bg-primary);
+
+  [data-theme="dark"] & {
+    border-color: var(--border-subtle);
+    background-color: var(--bg-secondary);
+  }
 
   h3 {
     text-transform: capitalize;

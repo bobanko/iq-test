@@ -4,6 +4,12 @@
   padding: 20px;
   border: 2px solid var(--bg-primary);
 
+  /* dark: a navy card like the IQ statistics */
+  [data-theme="dark"] & {
+    border-color: var(--border-subtle);
+    background-color: var(--bg-secondary, var(--surface));
+  }
+
   .reviews-head {
     display: flex;
     flex-direction: column;
