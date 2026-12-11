@@ -4,6 +4,7 @@
 @import url(./styles/button.css);
 @import url(./styles/inputs.css);
 @import url(./styles/palette.css);
+@import url(./styles/theme.css);
 @import url(./styles/patterns/patterns.css);
 @import url(./styles/animations.css);
 @import url(./styles/debug-panel.css);
@@ -15,7 +16,7 @@
 @import url(./styles/chart.css);
 
 :root {
-  --body-bg-color: #fefefe;
+  --page-bg: #fefefe;
   --accent-color: #2196f3;
 
   --debug-color: black;
@@ -30,13 +31,18 @@
   --gap-section: 10px;
 }
 
+:root[data-theme="dark"] {
+  --hr-color: #ffffff2b;
+  --section-shadow: 0 1px 3px #0000004d;
+  --section-border: 1px solid var(--border-subtle);
+}
+
 ::selection {
   background-color: var(--yellow);
 }
 
 html {
   min-height: 100%;
-  background-color: var(--body-bg-color);
 }
 
 body {
@@ -47,7 +53,7 @@ body {
 }
 
 section {
-  background-color: #fff;
+  background-color: var(--surface);
   border-radius: var(--section-radius);
   border: var(--section-border);
   box-shadow: var(--section-shadow);
@@ -98,7 +104,7 @@ hr {
 .empty-loader {
   &:empty::after {
     content: "...";
-    color: black;
+    color: var(--text);
     animation: fadeIn 400ms alternate infinite;
   }
 }
@@ -112,6 +118,11 @@ hr {
 
 .info-icon {
   color: #0000003d;
+
+  [data-theme="dark"] & {
+    color: #ffffff4d;
+  }
+
   font-weight: 800;
   font-size: 20px;
   line-height: 1;
@@ -133,6 +144,14 @@ hr {
   box-shadow:
     0 2px 3px hsla(from var(--color) h s calc(l - 80) / 0.1),
     inset 0px 1px 2px 0px white;
+
+  /* the pastel --color as a dark card of the same hue with light text; action buttons have their own */
+  [data-theme="dark"] &:not(.action-btn) {
+    color: hsl(from var(--color) h s 88%);
+    background-color: hsl(from var(--color) h calc(s * 0.45) 17%);
+    border-color: hsl(from var(--color) h calc(s * 0.45) 30%);
+    box-shadow: 0 2px 3px #0000004d;
+  }
 
   img.stat-icon {
     aspect-ratio: 1 / 1;
@@ -165,7 +184,7 @@ hr {
 .feedback-section {
   --pw: 15px;
   --red: #f44336;
-  --white: #f2f2f2;
+  --white: var(--airmail-gap, #f2f2f2);
   --blue: #2196f3;
 
   display: flex;
@@ -177,7 +196,7 @@ hr {
   position: relative;
 
   background:
-    linear-gradient(white, white),
+    linear-gradient(var(--surface), var(--surface)),
     repeating-linear-gradient(
       -45deg,
       var(--red) calc(var(--pw) * 0),
@@ -271,6 +290,19 @@ hr {
     opacity: 0;
     pointer-events: none;
   }
+
+  [data-theme="dark"] & {
+    border-color: #3a3e47;
+    background: #262a31;
+
+    &:hover {
+      background: #2d3139;
+    }
+
+    &:has(input:checked) {
+      background: hsl(from var(--accent-color) h 40% 22%);
+    }
+  }
 }
 
 .feedback-option-emoji {
@@ -295,6 +327,10 @@ hr {
     width: 100%;
     border: 2px solid #e8eaf0;
     border-radius: 10px;
+
+    [data-theme="dark"] & {
+      border-color: #3a3e47;
+    }
     padding: 12px;
     font-size: 14px;
     resize: vertical;
@@ -386,6 +422,10 @@ hr {
       /* taken from: https://thenounproject.com/icon/up-hand-drawn-arrow-1563367/ */
       background-image: url(./images/up-hand-drawn-arrow.png);
       background-size: contain;
+
+      [data-theme="dark"] & {
+        filter: invert(1);
+      }
     }
   }
 }
@@ -435,6 +475,11 @@ hr {
   --color: var(--green);
   color: hsl(from var(--color) h s calc(l - 20));
   background-color: hsl(from var(--color) h calc(s / 1.2) calc(l + 20));
+
+  [data-theme="dark"] & {
+    color: hsl(from var(--color) h s 70%);
+    background-color: hsl(from var(--color) h calc(s / 2) 18%);
+  }
 }
 
 .hero-description {
@@ -461,6 +506,10 @@ hr {
 .gauge-track {
   fill: none;
   stroke: #e0e0e0;
+
+  [data-theme="dark"] & {
+    stroke: #3a3e47;
+  }
   stroke-width: 8;
   stroke-linecap: round;
 }
@@ -543,6 +592,10 @@ hr {
   font-size: 15px;
   line-height: 1.6;
   color: #444;
+
+  [data-theme="dark"] & {
+    color: #c5c7cc;
+  }
 }
 
 .type-body {
@@ -567,6 +620,12 @@ hr {
     background-color: var(--color);
     border-color: hsl(from var(--color) h s calc(l - 10));
     color: hsl(from var(--color) h s calc(l - 60));
+
+    [data-theme="dark"] & {
+      color: hsl(from var(--color) h s 85%);
+      background-color: hsl(from var(--color) h calc(s * 0.45) 20%);
+      border-color: hsl(from var(--color) h calc(s * 0.45) 34%);
+    }
   }
 }
 
@@ -627,6 +686,10 @@ hr {
     rotate: 140deg;
     background-image: url(./images/up-hand-drawn-arrow.png);
     background-size: contain;
+
+    [data-theme="dark"] & {
+      filter: invert(1);
+    }
   }
 }
 
@@ -667,6 +730,19 @@ button.action-btn {
   box-shadow: 0 2px 3px hsl(from var(--color) h s 20% / 0.1);
 
   box-sizing: border-box;
+
+  [data-theme="dark"] &:not(.primary) {
+    --bg: hsl(from var(--color) h calc(s * 0.6) 17%);
+    --fg: hsl(from var(--color) h s 85%);
+    --edge: hsl(from var(--color) h calc(s * 0.6) 35%);
+
+    &:hover {
+      background-color: hsl(from var(--color) h calc(s * 0.6) 21%);
+    }
+    &:active {
+      background-color: hsl(from var(--color) h calc(s * 0.6) 25%);
+    }
+  }
 
   &:hover {
     translate: 0 -2px;

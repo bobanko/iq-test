@@ -1,0 +1,95 @@
+/* Light / dark colors of the pages with a theme: landing, result, 404, admin pages (not the quiz).
+   helpers/theme.js sets <html data-theme="light|dark">.
+   Shared styles use these vars with the light value as a fallback, so the quiz, which doesn't
+   load this file, stays light. Page-only dark tweaks sit next to the rules they change,
+   as [data-theme="dark"] & { ... } */
+
+:root {
+  color-scheme: light;
+
+  --page-bg: white;
+  --text: black;
+  --text-muted: #888;
+  --surface: white; /* cards, popups, form backgrounds */
+  --surface-hover: #0000000d;
+  --border-subtle: #0000001a;
+  --shadow-color: #00000014;
+
+  /* light stripes of the airmail border around the feedback forms */
+  --airmail-gap: #f2f2f2;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #131519;
+  --text: #e6e7ea;
+  --text-muted: #9a9da5;
+  --surface: #1d2026;
+  --surface-hover: #ffffff12;
+  --border-subtle: #ffffff21;
+  --shadow-color: #00000066;
+
+  --airmail-gap: var(--surface);
+}
+
+html {
+  background-color: var(--page-bg);
+  color: var(--text);
+}
+
+/* black single-color icons (discord logo) */
+[data-theme="dark"] .icon-mono {
+  filter: invert(1);
+}
+
+button.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--surface-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color, #2196f3);
+  }
+}
+
+/* links to the admin pages in the footers, filled in by helpers/admin-bar.js */
+.admin-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  font-size: 14px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent-color, #2196f3);
+    }
+
+    &[aria-current="page"] {
+      color: var(--accent-color, #2196f3);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}

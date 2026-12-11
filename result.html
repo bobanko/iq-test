@@ -6,6 +6,7 @@
     <title>IQ test results</title>
     <link rel="icon" href="./images/brain-ios.png" type="image/png" />
     <link rel="stylesheet" href="./result.css" />
+    <script src="./helpers/theme.js"></script>
 
     <script src="./result.js" type="module" async></script>
     <!-- Meta Pixel Code -->
@@ -370,7 +371,7 @@
 
         <span
           class="smarter-note handwritten"
-          style="color: black; left: 70px; right: initial; bottom: 110%"
+          style="color: var(--text); left: 70px; right: initial; bottom: 110%"
           >* primary action</span
         >
       </button>
@@ -405,7 +406,7 @@
       >
         <div class="flex-row align-center gap-10">
           <img
-            class="stat-icon"
+            class="stat-icon icon-mono"
             src="./images/emojis/restart.png"
             alt=""
             width="36"
@@ -563,14 +564,19 @@
             data-ga-params='{"source": "result_footer"}'
           >
             <img
+              class="icon-mono"
               src="./images/icons/Discord-Symbol-Black.svg"
               alt="discord"
               width="20px"
             />
             <span>discord</span>
           </a>
+          <button class="theme-toggle" data-theme-toggle></button>
         </nav>
       </div>
+
+      <!-- shown to a signed-in admin, see helpers/admin-bar.js -->
+      <nav id="$adminLinks" class="admin-links p-10" hidden></nav>
 
       <hr />
 

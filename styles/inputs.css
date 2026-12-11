@@ -36,7 +36,7 @@ select {
   appearance: none;
 
   /* iphone shows blue somewhy, this is reset */
-  color: black;
+  color: var(--text, black);
   box-sizing: border-box;
   background-image: url(../images/keyboard_arrow_down.svg);
   background-repeat: no-repeat;

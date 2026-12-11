@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="./landing.css" />
     <link rel="stylesheet" href="./styles/feedback.css" />
     <link rel="stylesheet" href="./styles/admin-bar.css" />
+    <script src="./helpers/theme.js"></script>
     <script src="./feedback.js" type="module" async></script>
   </head>
-  <body class="inter-regular w-100p">
+  <body class="admin-page inter-regular w-100p">
     <header
       class="flex-row align-center py-10"
       style="justify-content: space-between"
@@ -38,5 +39,14 @@
       <h2 data-translation="feedback-list-title">Feedback from Users</h2>
       <div id="$feedbackList" class="flex-col gap-2 w-100p"></div>
     </main>
+
+    <footer class="admin-footer">
+      <hr />
+      <div class="admin-footer-row">
+        <nav id="$adminLinks" class="admin-links" hidden></nav>
+        <div id="$adminAccount" class="admin-account"></div>
+        <button class="theme-toggle" data-theme-toggle></button>
+      </div>
+    </footer>
   </body>
 </html>

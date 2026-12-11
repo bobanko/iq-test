@@ -24,6 +24,9 @@ import { getPublicProfile } from "./endpoints/public-profile.js";
 import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { initChart } from "./chart.js";
 import { getBestIqPerUser, calcRankingStats } from "./helpers/ranking.js";
+import { initAdminLinks } from "./helpers/admin-bar.js";
+
+initAdminLinks();
 
 function revealStat($el) {
   $el?.classList.remove("empty-loader");

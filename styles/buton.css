@@ -6,7 +6,7 @@ button {
   border-radius: 5px;
   user-select: none;
 
-  color: black;
+  color: var(--text, black);
   text-decoration: none;
 
   text-transform: capitalize;

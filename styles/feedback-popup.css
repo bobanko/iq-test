@@ -7,10 +7,14 @@
 
   text-align: center;
   color: var(--dark, #2b2b2b);
-  background: white;
+  background: var(--surface, white);
   border: none;
   border-radius: 16px;
   box-shadow: 0 10px 40px #00000040;
+
+  [data-theme="dark"] & {
+    color: var(--text);
+  }
 
   &[open] {
     animation: feedbackPopupIn 250ms ease-out;

@@ -21,6 +21,7 @@ import { getUserData } from "./endpoints/user-data.js";
 import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { calcStaticIqByStats } from "./calc-iq.js";
 import { getDisplayName } from "./helpers/common.js";
+import { initAdminLinks } from "./helpers/admin-bar.js";
 
 import "./landing.fbq.js";
 import "./landing.ga.js";
@@ -88,6 +89,7 @@ function initSlider() {
 }
 
 initSlider();
+initAdminLinks();
 
 // -----
 

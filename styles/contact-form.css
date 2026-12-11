@@ -3,7 +3,7 @@
 
   --pw: 15px;
   --red: #f44336;
-  --white: #f2f2f2;
+  --white: var(--airmail-gap, #f2f2f2);
   --blue: #2196f3;
 
   --shift: 0px; /* to 60 */
@@ -11,7 +11,7 @@
   /* animation: shift60 1500ms infinite ease-in-out alternate-reverse; */
 
   background:
-    linear-gradient(white, white),
+    linear-gradient(var(--surface, white), var(--surface, white)),
     repeating-linear-gradient(
       -45deg,
       var(--red) calc(var(--pw) * 0 + var(--shift)),

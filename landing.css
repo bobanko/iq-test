@@ -3,6 +3,7 @@
 @import url(./styles/helpers.css);
 @import url(./styles/animations.css);
 @import url(./styles/palette.css);
+@import url(./styles/theme.css);
 @import url(./styles/inputs.css);
 @import url(./styles/contact-form.css);
 @import url(./styles/feedback-popup.css);
@@ -25,6 +26,12 @@
 
   --input-color: hsl(from var(--accent-color) h s calc(l * 1.5) / 1);
   --hr-color: var(--bg-primary);
+}
+
+:root[data-theme="dark"] {
+  --inactive-color: #c8cad0;
+  --bg-secondary: #36291c;
+  --bg-primary: hsla(from var(--color-primary) h s l / 0.22);
 }
 
 html {
@@ -166,7 +173,7 @@ section {
   transition: background-color 150ms;
 
   &[href]:hover {
-    background-color: rgba(0, 0, 0, 0.05);
+    background-color: var(--surface-hover);
   }
 
   .item-value {
@@ -287,7 +294,7 @@ h1 {
   right: 0;
   z-index: 1;
 
-  background: white;
+  background: var(--surface);
   border: 2px solid var(--color-primary);
   border-radius: 5px;
   padding: 10px 0;

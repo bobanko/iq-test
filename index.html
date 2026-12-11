@@ -6,6 +6,7 @@
     <title data-translation="header-title">IQ Test</title>
     <link rel="icon" href="./images/brain-ios.png" type="image/png" />
     <link rel="stylesheet" href="./landing.css" />
+    <script src="./helpers/theme.js"></script>
 
     <script src="./landing.js" type="module" async></script>
 
@@ -33,9 +34,9 @@
     </template>
 
     <template id="$tmplBtnLang">
-      <button class="button-with-icon">
+      <button class="button-with-icon gap-10">
         <span class="icon-emoji">🇺🇦</span>
-        <span class="button-text px-10">ua</span>
+        <span class="button-text">ua</span>
       </button>
     </template>
     <!-- end templates -->
@@ -83,6 +84,7 @@
             data-ga-params='{"source": "landing_header"}'
           >
             <img
+              class="icon-mono"
               src="./images/icons/Discord-Symbol-Black.svg"
               alt="discord"
               width="20px"
@@ -165,7 +167,7 @@
           id="$btnLangClose"
           class="btn-cancel p-10"
           hidden
-          style="z-index: 1; background-color: white"
+          style="z-index: 1; background-color: var(--surface)"
         >
           <span>✖️</span>
         </button>
@@ -563,6 +565,7 @@
             data-ga-params='{"source": "landing_footer"}'
           >
             <img
+              class="icon-mono"
               src="./images/icons/Discord-Symbol-Black.svg"
               alt="discord"
               width="20px"
@@ -576,8 +579,12 @@
           <a class="p-10" href="#faq" data-translation="footer-nav-faqs"
             >FAQs</a
           >
+          <button class="theme-toggle" data-theme-toggle></button>
         </nav>
       </div>
+
+      <!-- shown to a signed-in admin, see helpers/admin-bar.js -->
+      <nav id="$adminLinks" class="admin-links p-10" hidden></nav>
 
       <hr />
 
