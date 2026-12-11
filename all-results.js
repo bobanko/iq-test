@@ -33,36 +33,22 @@ function isJunk(result) {
 
 // ===== Repeats =====
 
-// Runs of one player (same _userId) at most this far apart make one group.
-// On the live data, retakes come within minutes, at most ~3 h; the next gaps are days.
-const REPEAT_GAP_MS = 3 * 60 * 60 * 1000;
-
+// All runs of one account (same _userId) make one group, however far apart.
 // -> [{ main, others }]: main is the best run (highest IQ, then the latest), others newest first
 function groupRepeats(results) {
   const byUser = new Map();
   const groups = [];
 
   for (const result of results) {
-    if (!result.userId || !result.datePassed) {
+    if (!result.userId) {
       groups.push([result]);
       continue;
     }
-    if (!byUser.has(result.userId)) byUser.set(result.userId, []);
-    byUser.get(result.userId).push(result);
-  }
-
-  for (const runs of byUser.values()) {
-    runs.sort((a, b) => a.datePassed - b.datePassed);
-
-    let group = [runs[0]];
-    for (const run of runs.slice(1)) {
-      if (run.datePassed - group.at(-1).datePassed > REPEAT_GAP_MS) {
-        groups.push(group);
-        group = [];
-      }
-      group.push(run);
+    if (!byUser.has(result.userId)) {
+      byUser.set(result.userId, []);
+      groups.push(byUser.get(result.userId));
     }
-    groups.push(group);
+    byUser.get(result.userId).push(result);
   }
 
   return groups.map((runs) => {
@@ -226,7 +212,7 @@ function renderRow(result, { number, others = [], isExpanded = false, isRepeat =
     const $toggle = document.createElement("button");
     $toggle.className = "repeats-toggle";
     $toggle.textContent = `${isExpanded ? "▾" : "▸"} ×${others.length + 1}`;
-    $toggle.title = `${others.length + 1} runs in a row by this player, the best one shown`;
+    $toggle.title = `${others.length + 1} runs from this account, the best one shown`;
     $toggle.setAttribute("aria-expanded", isExpanded);
     $toggle.addEventListener("click", () => {
       if (isExpanded) expandedGroups.delete(result.id);
