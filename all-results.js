@@ -218,7 +218,7 @@ function renderResults() {
 
 // ===== Init =====
 
-async function init() {
+function init() {
   // setup sort handlers
   const columns = [
     null,
@@ -237,13 +237,30 @@ async function init() {
     }
   });
 
-  // delete buttons for admins (Google sign in), firestore.rules check it too
+  // the whole page is for admins (Google sign in + admins/{uid});
+  // delete is also checked by firestore.rules
   initAdminBar((state) => {
     isAdmin = state.isAdmin;
     $colActions.hidden = !isAdmin;
-    renderResults();
-  });
+    $resultsTableWrap.hidden = !isAdmin;
+    $loadingIndicator.style.color = "";
 
+    if (!isAdmin) {
+      allResults = [];
+      $resultsBody.innerHTML = "";
+      $resultsCount.textContent = "";
+      $loadingIndicator.hidden = false;
+      $loadingIndicator.innerHTML = "<i>Admins only: sign in below.</i>";
+      return;
+    }
+
+    loadAndRender();
+  });
+}
+
+async function loadAndRender() {
+  $loadingIndicator.hidden = false;
+  $loadingIndicator.textContent = "Loading...";
   try {
     allResults = await loadAllResults();
     $loadingIndicator.hidden = true;
