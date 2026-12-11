@@ -2,108 +2,186 @@ import { getAllFeedback } from "./endpoints/get-feedback.js";
 import { getUserData } from "./endpoints/user-data.js";
 import { deleteFeedback } from "./endpoints/delete-feedback.js";
 import { initAdminBar } from "./helpers/admin-bar.js";
+import { emojiFlags, countries } from "./countries.mapping.js";
 
 // Admin only: feedback has emails, firestore.rules let only admins read it.
+// Two kinds of feedback: the landing contact form (name, email, subject, message)
+// and the verdict on the result page (reaction, resultId, optional message).
+// Styled like the result page cards: styles/feedback.css.
 
-const $feedbackList = document.getElementById("$feedbackList");
+// --color: card hue, like the stat cards of the result page
+const REACTIONS = {
+  "too-easy": { emoji: "😎", label: "Too easy", color: "#eaf4fe" },
+  hard: { emoji: "🤯", label: "Hard", color: "#fef8e2" },
+  guessed: { emoji: "💀", label: "I guessed everything", color: "#feebee" },
+};
+const CONTACT = { emoji: "✉️", label: "Message", color: "#f6f7f9" };
+const OTHER_REACTION_COLOR = "#f3e8fd"; // old verdicts stored the emoji itself
 
-function escapeHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
+function getKind({ reaction, subject }) {
+  if (!reaction) return { ...CONTACT, label: subject || CONTACT.label };
+  return (
+    REACTIONS[reaction] ?? { emoji: reaction, label: "Verdict", color: OTHER_REACTION_COLOR }
+  );
 }
 
-function renderFeedbackItem({
-  message,
-  subject,
-  email,
-  displayName,
-  reaction,
-  createdAt,
-  _userId,
-  userName,
-  id,
-}) {
-  const $item = document.createElement("div");
-  $item.className = "feedback-item flex-col gap-1";
-
-  if (subject) {
-    const $subject = document.createElement("div");
-    $subject.className = "feedback-subject";
-    $subject.textContent = subject;
-    $item.appendChild($subject);
-  }
-
-  const $message = document.createElement("div");
-  $message.className = "feedback-message";
-  $message.textContent = message || "";
-  $item.appendChild($message);
-
-  const $meta = document.createElement("div");
-  $meta.className = "feedback-meta";
-
-  const nameDisplay = displayName || userName || _userId || "anon";
-  const dateStr = createdAt
-    ? new Date(createdAt.seconds * 1000).toLocaleString()
-    : "-";
-
-  const parts = [nameDisplay];
-  if (email) parts.push(email);
-  if (reaction) parts.push(reaction);
-  parts.push(dateStr);
-
-  $meta.textContent = parts.join(" · ");
-
-  $item.appendChild($meta);
-
-  {
-    const $btnDelete = document.createElement("button");
-    $btnDelete.className = "delete-feedback-btn";
-    $btnDelete.textContent = "🗑️";
-    $btnDelete.addEventListener("click", async () => {
-      if (!confirm("Delete this feedback?")) return;
-      try {
-        await deleteFeedback(id);
-        $item.remove();
-      } catch (err) {
-        alert("Failed to delete: " + err.message);
-      }
-    });
-    $meta.appendChild($btnDelete);
-  }
-
-  return $item;
+function createElement(tag, className, text) {
+  const $el = document.createElement(tag);
+  if (className) $el.className = className;
+  if (text != null) $el.textContent = text;
+  return $el;
 }
+
+// ===== Summary cards =====
+
+const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+
+function renderStats(feedbacks) {
+  const verdicts = feedbacks.filter((fb) => fb.reaction);
+  const cards = [
+    {
+      emoji: "💬",
+      label: "total",
+      value: feedbacks.length,
+      sub: `${plural(feedbacks.length - verdicts.length, "message")} · ${plural(verdicts.length, "verdict")}`,
+      color: "#eaf4fe",
+    },
+    ...Object.entries(REACTIONS).map(([key, { emoji, label, color }]) => ({
+      emoji,
+      label,
+      value: verdicts.filter((fb) => fb.reaction === key).length,
+      color,
+    })),
+  ];
+
+  $feedbackStats.replaceChildren(
+    ...cards.map(({ emoji, label, value, sub, color }) => {
+      const $card = createElement("div", "feedback-stat");
+      $card.style.setProperty("--color", color);
+
+      const $row = createElement("div", "flex-row align-center gap-10");
+      $row.append(
+        createElement("span", "feedback-stat-icon", emoji),
+        (() => {
+          const $col = createElement("div", "flex-col");
+          $col.append(
+            createElement("span", "feedback-stat-label", label),
+            createElement("span", "feedback-stat-value", value),
+          );
+          return $col;
+        })(),
+      );
+      $card.append($row);
+      if (sub) $card.append(createElement("span", "feedback-stat-sub", sub));
+      return $card;
+    }),
+  );
+  $feedbackStats.hidden = false;
+}
+
+// ===== Feedback cards =====
+
+function renderFeedbackItem(feedback) {
+  const { id, message, email, displayName, userName, countryCode, createdAt, resultId } =
+    feedback;
+  const kind = getKind(feedback);
+
+  const $card = createElement("article", "feedback-card");
+  $card.style.setProperty("--color", kind.color);
+
+  $card.append(createElement("span", "feedback-card-icon", kind.emoji));
+
+  const $body = createElement("div", "feedback-card-body");
+
+  // title, date, delete
+  const $head = createElement("div", "feedback-card-head");
+  $head.append(createElement("span", "feedback-card-title", kind.label));
+
+  const date = createdAt ? new Date(createdAt.seconds * 1000) : null;
+  const $date = createElement(
+    "time",
+    "feedback-card-date",
+    date ? date.toLocaleString() : "no date",
+  );
+  if (date) $date.dateTime = date.toISOString();
+  $head.append($date);
+
+  const $btnDelete = createElement("button", "feedback-card-delete", "🗑️");
+  $btnDelete.title = "Delete feedback";
+  $btnDelete.addEventListener("click", async () => {
+    if (!confirm("Delete this feedback?")) return;
+    try {
+      await deleteFeedback(id);
+      $card.remove();
+    } catch (err) {
+      alert("Failed to delete: " + err.message);
+    }
+  });
+  $head.append($btnDelete);
+  $body.append($head);
+
+  if (message) $body.append(createElement("p", "feedback-card-message", message));
+
+  // who + links
+  const $meta = createElement("div", "feedback-card-meta");
+  const flag = emojiFlags[countryCode];
+  const $who = createElement(
+    "span",
+    null,
+    `${flag ? flag + " " : ""}${displayName || userName || "anon"}`,
+  );
+  if (countryCode) $who.title = countries[countryCode] || countryCode;
+  $meta.append($who);
+
+  if (email) {
+    const $email = createElement("a", null, email);
+    $email.href = `mailto:${email}`;
+    $meta.append($email);
+  }
+  if (resultId) {
+    const $result = createElement("a", null, "result →");
+    $result.href = `./result.html#id=${encodeURIComponent(resultId)}`;
+    $meta.append($result);
+  }
+  $body.append($meta);
+
+  $card.append($body);
+  return $card;
+}
+
+// ===== Loading =====
 
 async function loadFeedback() {
-  $feedbackList.innerHTML = "Loading...";
+  $feedbackList.textContent = "Loading...";
   try {
     const feedbacks = await getAllFeedback();
+    renderStats(feedbacks);
+
     if (!feedbacks.length) {
       $feedbackList.innerHTML = "<i>No feedback yet.</i>";
       return;
     }
-    // Fetch user names in parallel
-    const userIdSet = new Set(
-      feedbacks.map((fb) => fb._userId).filter(Boolean),
+
+    // names of players who sent a verdict (the contact form has its own name field)
+    const userIds = new Set(
+      feedbacks.filter((fb) => !fb.displayName && fb._userId).map((fb) => fb._userId),
     );
-    const userIdToName = {};
+    const userNames = {};
     await Promise.all(
-      Array.from(userIdSet).map(async (userId) => {
-        const userData = await getUserData(userId);
-        userIdToName[userId] = userData?.name || userData?.displayName || null;
+      [...userIds].map(async (userId) => {
+        const userData = await getUserData(userId).catch(() => null);
+        userNames[userId] = userData?.name || userData?.displayName || null;
       }),
     );
-    $feedbackList.innerHTML = "";
-    feedbacks.forEach((fb) => {
-      $feedbackList.appendChild(
-        renderFeedbackItem({ ...fb, userName: userIdToName[fb._userId] }),
-      );
-    });
+
+    $feedbackList.replaceChildren(
+      ...feedbacks.map((fb) =>
+        renderFeedbackItem({ ...fb, userName: userNames[fb._userId] }),
+      ),
+    );
   } catch (e) {
-    const $error = document.createElement("span");
+    const $error = createElement("span", null, `Failed to load feedback: ${e.message}`);
     $error.style.color = "red";
-    $error.textContent = `Failed to load feedback: ${e.message}`;
     $feedbackList.replaceChildren($error);
   }
 }
@@ -112,6 +190,7 @@ initAdminBar(({ isAdmin }) => {
   if (isAdmin) {
     loadFeedback();
   } else {
+    $feedbackStats.hidden = true;
     $feedbackList.innerHTML = "<i>Admins only: sign in below.</i>";
   }
 });

@@ -30,14 +30,11 @@
           >
         </div>
       </div>
-      <a href="./index.html" class="button px-10">← Back to main</a>
+      <a href="./index.html" class="button px-10 nowrap">← Back to main</a>
     </header>
-    <main
-      class="flex-col align-center w-100p"
-      style="max-width: 600px; margin: 0 auto"
-    >
-      <h2 data-translation="feedback-list-title">Feedback from Users</h2>
-      <div id="$feedbackList" class="flex-col gap-2 w-100p"></div>
+    <main class="feedback-page">
+      <div id="$feedbackStats" class="feedback-stats" hidden></div>
+      <div id="$feedbackList" class="feedback-list"></div>
     </main>
 
     <footer class="admin-footer">

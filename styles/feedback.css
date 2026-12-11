@@ -1,35 +1,187 @@
-.feedback-item {
-  border: 1px solid var(--hr-color);
-  border-radius: 8px;
-  background: var(--bg-secondary);
-  margin-bottom: 8px;
-  padding: 12px;
-}
-.feedback-subject {
-  font-weight: bold;
-  font-size: 1.1em;
-  margin-bottom: 2px;
-}
-.feedback-message {
-  font-size: 1.1em;
-  margin-bottom: 4px;
-}
-.feedback-meta {
-  color: #888;
-  font-size: 0.9em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.delete-feedback-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1em;
-  padding: 2px 6px;
-  opacity: 0.6;
+/* feedback admin page, cards in the style of the result page (result.css .result-stat) */
 
-  &:hover {
-    opacity: 1;
+.feedback-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* a pastel card of --color with dark tinted text; dark theme: a dark card of the same hue */
+.feedback-stat,
+.feedback-card {
+  --color: #f6f7f9;
+
+  color: hsl(from var(--color) h s calc(l - 80));
+  background-color: var(--color);
+  border: 1px solid hsl(from var(--color) h s calc(l - 10));
+  border-radius: 12px;
+  box-shadow:
+    0 2px 3px hsla(from var(--color) h s calc(l - 80) / 0.1),
+    inset 0px 1px 2px 0px white;
+
+  [data-theme="dark"] & {
+    color: hsl(from var(--color) h s 88%);
+    background-color: hsl(from var(--color) h calc(s * 0.45) 17%);
+    border-color: hsl(from var(--color) h calc(s * 0.45) 30%);
+    box-shadow: 0 2px 3px #0000004d;
+  }
+}
+
+/* ===== Summary ===== */
+
+.feedback-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.feedback-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+
+  .feedback-stat-icon {
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .feedback-stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+
+  .feedback-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .feedback-stat-sub {
+    font-size: 13px;
+    font-style: italic;
+    opacity: 0.6;
+  }
+}
+
+/* ===== List ===== */
+
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feedback-card {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+
+  .feedback-card-icon {
+    flex: none;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .feedback-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .feedback-card-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .feedback-card-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .feedback-card-date {
+    flex: none;
+    font-size: 13px;
+    opacity: 0.6;
+  }
+
+  .feedback-card-delete {
+    flex: none;
+    padding: 0 4px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    opacity: 0.5;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .feedback-card-message {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .feedback-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 13px;
+    opacity: 0.75;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: hsl(from currentColor h s l / 0.4);
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+
+      &:hover {
+        color: var(--accent-color);
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .feedback-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feedback-card {
+    padding: 12px;
+    gap: 10px;
+
+    .feedback-card-icon {
+      font-size: 28px;
+    }
+
+    .feedback-card-head {
+      flex-wrap: wrap;
+    }
   }
 }
