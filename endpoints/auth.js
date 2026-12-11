@@ -8,10 +8,15 @@ export function onAuthStateChanged(handler) {
   getAuth().onAuthStateChanged(handler);
 }
 
+// Signs in anonymously only when nobody is signed in:
+// signInAnonymously would replace an admin's Google session with a new anon user.
 export async function signAnonUser() {
   const auth = getAuth();
 
   try {
+    await auth.authStateReady(); // the saved session is restored asynchronously
+    if (auth.currentUser) return auth.currentUser;
+
     const { user } = await signInAnonymously(auth);
 
     // Signed in..
