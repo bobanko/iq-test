@@ -375,6 +375,12 @@ hr {
   margin: 0 0 var(--gap-section);
 }
 
+/* the side cards share the hero's height, so no empty corner is left under them */
+.hero-sidebar > .result-stat {
+  flex: 1;
+  justify-content: center;
+}
+
 .result-hero {
   grid-column: span 3;
   display: grid;

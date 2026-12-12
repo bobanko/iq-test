@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- hand-drawn up arrow, traced after the noun project icon 1563367 (up-hand-drawn-arrow.png);
+  <!-- hand-drawn up arrow, traced after the noun project icon 1563367;
        used as a CSS mask, so it takes the text color (result.css) -->
   <g fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round">
     <!-- shaft: thins toward the head -->
