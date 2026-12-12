@@ -206,14 +206,17 @@ async function displayResult({ userResult, allResults }) {
   $globalRankValue.textContent = `#${globalRank.toFixed(0)}`;
 
   // below the middle the flattering phrasings sound silly ("top 86%", "smarter than 14%"),
-  // so they own up to it with a wink
+  // so they own up to it with a wink; the very top gets teased instead
   const isBelowMiddle = topPt > 50;
+  const isTopTen = topPt <= 10;
 
   // percentile rank card
   $percentileValue.textContent = `${topPt.toFixed(0)}%`;
   $percentileDesc.textContent = isBelowMiddle
     ? `You are smarter than ${percetileRank.toFixed(0)}% of people. We tried to make it sound better`
-    : `You are smarter than ${percetileRank.toFixed(0)}% of people`;
+    : isTopTen
+      ? `You are smarter than ${percetileRank.toFixed(0)}% of people. They've noticed, and they're tired of it`
+      : `You are smarter than ${percetileRank.toFixed(0)}% of people`;
 
   // reveal stat values
   revealStat($percentileValue);
@@ -294,7 +297,9 @@ async function displayResult({ userResult, allResults }) {
   // sublabels
   $topRankLabel.textContent = isBelowMiddle
     ? `Top ${topPt.toFixed(0)}% of test takers. It's a roomy top ✨`
-    : `Top ${topPt.toFixed(0)}% of test takers ✨`;
+    : isTopTen
+      ? `Top ${topPt.toFixed(0)}% of test takers. Lonely up there? ✨`
+      : `Top ${topPt.toFixed(0)}% of test takers ✨`;
 
   $heroDescription.textContent =
     staticIq >= 120
@@ -331,7 +336,10 @@ async function displayResult({ userResult, allResults }) {
   $chartMainLegend.innerHTML = isBelowMiddle
     ? `You are in the top <b class="highlight">${percetileRank.toFixed(0)}%</b> of the smartest people in the world*
       <br /><small class="legend-footnote">*counting from the other end. We tried to cheer you up.</small>`
-    : `You are in the top <b class="highlight">${topPt.toFixed(0)}%</b> of the smartest people in the world.`;
+    : isTopTen
+      ? `You are in the top <b class="highlight">${topPt.toFixed(0)}%</b> of the smartest people in the world*
+      <br /><small class="legend-footnote">*you probably knew that already. And told everyone.</small>`
+      : `You are in the top <b class="highlight">${topPt.toFixed(0)}%</b> of the smartest people in the world.`;
 
   // todo(vmyshko): update with real comparison?
   // ===== Smarter Than =====
