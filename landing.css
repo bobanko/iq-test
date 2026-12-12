@@ -131,8 +131,20 @@ section {
   /* todo: can change hue, keep opacity */
   background-color: var(--bg-primary);
 
+  /* dark: a blue halo behind the phone (.app-preview) over the gradient; the halo sits in the
+     splash's own background, as the phone's container clips a shadow wider than 30px */
+  --phone-glow-at: 75% 53%;
+  --phone-glow-size: 32% 75%;
+
   [data-theme="dark"] & {
-    background: var(--splash-bg);
+    background:
+      radial-gradient(
+        ellipse var(--phone-glow-size) at var(--phone-glow-at),
+        hsla(from var(--accent-color) h s l / 0.6),
+        hsla(from var(--accent-color) h s l / 0.22) 55%,
+        transparent
+      ),
+      var(--splash-bg);
   }
 }
 
@@ -403,6 +415,10 @@ h1 {
 
   .section-splash {
     flex-direction: column;
+
+    /* the phone is under the text, centered */
+    --phone-glow-at: 50% 71%;
+    --phone-glow-size: 62% 42%;
   }
 
   .mobile-center {

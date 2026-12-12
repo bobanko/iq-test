@@ -20,6 +20,15 @@
     /* chehol */ 0px 0px 0px 4px var(--splash-mob-frame-color),
     /* shadow */ 5px 0px 20px 4px #000000a3;
 
+  /* dark: a blue glow instead of the shadow; it fades out within the 30px margin,
+     past which .app-preview-container clips it */
+  [data-theme="dark"] & {
+    box-shadow:
+      0px 0px 0px 4px var(--splash-mob-frame-color),
+      0px 0px 14px 2px hsla(from var(--accent-color, #2196f3) h s calc(l + 10) / 0.6),
+      0px 0px 26px 6px hsla(from var(--accent-color, #2196f3) h s l / 0.35);
+  }
+
   /* to move screenshot */
   padding-top: 45px;
   background-color: #c0c0c0;
