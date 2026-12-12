@@ -55,7 +55,7 @@ function onHashChanged() {
         questionIndex: i,
         isAnswered: true,
         isCorrect: i < correct,
-        timeSpent: avgTimePerQ,
+        timeSpent: avgTimePerQ / 100, // in 100 ms ticks, like real runs
       }));
 
       const userResult = {
