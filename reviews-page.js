@@ -6,6 +6,7 @@ import { initAdminLinks } from "./helpers/admin-bar.js";
 import "./meta-data-fbq.js";
 import "./meta-pixel-code.js";
 import "./data-ga.js";
+import "./data-gtm.js";
 
 // All public reviews, newest first (the landing shows the 10 newest).
 

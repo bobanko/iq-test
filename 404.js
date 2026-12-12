@@ -1,5 +1,6 @@
 import "./404.fbq.js";
 import "./404.ga.js";
+import "./404.gtm.js";
 
 // the "0" in "404" is a random brain from the result page
 const BRAINS = [

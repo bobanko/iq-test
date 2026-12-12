@@ -27,6 +27,7 @@ import { renderReviewCard } from "./helpers/reviews.js";
 
 import "./landing.fbq.js";
 import "./landing.ga.js";
+import "./landing.gtm.js";
 
 let currentLang = null; // set by switchLang, null: the page's own English
 

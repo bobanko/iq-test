@@ -17,6 +17,7 @@ import { getModifiers, getBrain } from "./helpers/modifiers.js";
 
 import "./result.fbq.js";
 import "./result.ga.js";
+import "./result.gtm.js";
 import { analytics, logEvent } from "./endpoints/firebase.init.js";
 import { signAnonUser, getCurrentUser } from "./endpoints/auth.js";
 import { getUserData } from "./endpoints/user-data.js";

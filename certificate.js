@@ -18,6 +18,7 @@ import { getSeededRandom } from "./helpers/seeded-random.js";
 import { getModifiers } from "./helpers/modifiers.js";
 import "./certificate.fbq.js";
 import "./certificate.ga.js";
+import "./certificate.gtm.js";
 
 // design widths of the two card layouts (see .cert-page / .is-portrait)
 const PAGE_WIDTH_PX = { landscape: 1140, portrait: 620 };

@@ -23,6 +23,7 @@ import { copyTextFrom } from "./helpers/copy.js";
 
 import "./quiz.fbq.js";
 import "./quiz.ga.js";
+import "./quiz.gtm.js";
 
 // globals
 const patternsInRowDefault = 3;
