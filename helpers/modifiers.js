@@ -212,6 +212,38 @@ const MODIFIERS = [
   },
 ];
 
+// ===== Brain avatar =====
+
+// The first modifier of this list that the run has picks the brain on the result page.
+// Order matters: a run can have Streak God and Reptile Brain at once. On the live runs
+// of 2026-12-12 it spreads like this (59 runs): dead 11, smoker 10, dummy 9, krang 8,
+// cosmic 6, cyber 6, default 6, potato 3, reptilian 2; among IQ 120+ no brain has over a third.
+const BRAIN_BY_MODIFIER = [
+  ["Quantum Potato", { img: "brain-potato.webp", label: "superposition of smart" }],
+  ["Reptile Brain", { img: "brain-reptilian.webp", label: "pure instinct" }],
+  ["Streak God", { img: "brain-cosmic.png", label: "galaxy brain energy" }],
+  ["Rage Quit", { img: "brain-krang.png", label: "too angry to finish" }],
+  ["Chaos", { img: "brain-krang.png", label: "unstable mutation" }],
+  ["Fast Thinker", { img: "brain-cyber.png", label: "brain: overclocked" }],
+  ["Metronome", { img: "brain-cyber.png", label: "runs like clockwork" }],
+  ["Glitch", { img: "brain-smoker.webp", label: "some wires are loose" }],
+  ["Running on Fumes", { img: "brain-smoker.webp", label: "needs a smoke break" }],
+  ["Coinflip Master", { img: "brain-dead.webp", label: "BRAINZ!" }],
+  ["Pure Guess", { img: "brain-dummy.webp", label: "thoughts not found (404)" }],
+  ["Bot", { img: "brain-dummy.webp", label: "thoughts not found (404)" }],
+];
+
+const DEFAULT_BRAIN = { img: "brain-default.webp", label: "not bad for a human" };
+
+/**
+ * @param {Array<{label: string}>} modifiers from getModifiers
+ * @returns {{img: string, label: string}} file in images/brains/ and its handwritten caption
+ */
+export function getBrain(modifiers) {
+  const labels = new Set(modifiers.map((m) => m.label));
+  return BRAIN_BY_MODIFIER.find(([label]) => labels.has(label))?.[1] ?? DEFAULT_BRAIN;
+}
+
 const MAX_MODIFIERS = 3;
 
 // for a run nothing above describes, so everyone gets at least one

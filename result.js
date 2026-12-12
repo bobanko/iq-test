@@ -13,7 +13,7 @@ import {
   calculateStandardDeviation,
 } from "./helpers/statistics.js";
 import { getArchetype } from "./helpers/archetypes.js";
-import { getModifiers } from "./helpers/modifiers.js";
+import { getModifiers, getBrain } from "./helpers/modifiers.js";
 
 import "./result.fbq.js";
 import "./result.ga.js";
@@ -240,37 +240,10 @@ async function displayResult({ userResult, allResults }) {
   const answers = userResult.zAnswers ?? [];
   const modifiers = getModifiers(answers);
 
-  // brain image and label based on modifiers (last match wins)
-  const BRAIN_BY_MODIFIER = {
-    // todo(vmyshko): replace by more comic
-    Glitch: {
-      img: "brain-smoker.webp",
-      label: "some wires are loose",
-    },
-    "Coinflip Master": {
-      img: "brain-dead.webp",
-      label: "BRAINZ!",
-    },
-    Bot: {
-      img: "brain-dummy.webp",
-      label: "thoughts not found (404)",
-    },
-    "Reptile Brain": {
-      img: "brain-reptilian.webp",
-      label: "pure instinct",
-    },
-    "Quantum Potato": {
-      img: "brain-potato.webp",
-      label: "superposition of smart",
-    },
-  };
-  for (const m of modifiers) {
-    const brain = BRAIN_BY_MODIFIER[m.label];
-    if (brain) {
-      $brainImg.src = `./images/brains/${brain.img}`;
-      $brainLabel.textContent = brain.label;
-    }
-  }
+  // brain image and label: the first of its modifiers that has a brain (helpers/modifiers.js)
+  const brain = getBrain(modifiers);
+  $brainImg.src = `./images/brains/${brain.img}`;
+  $brainLabel.textContent = brain.label;
 
   $cognitiveTypeTags.innerHTML = modifiers
     .map(
