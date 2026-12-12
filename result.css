@@ -421,6 +421,12 @@ hr {
     rotate: -10deg;
     bottom: 0;
     opacity: 0.7;
+
+    /* dark: solid white, a faded label is hard to read on the dark card; the arrow follows */
+    [data-theme="dark"] & {
+      color: white;
+      opacity: 1;
+    }
     animation: updown 2s ease-in-out infinite alternate;
 
     &::after {
@@ -643,6 +649,12 @@ hr {
   white-space: nowrap;
   text-transform: none;
   text-shadow: none;
+
+  /* dark: solid white, a faded label is hard to read on the dark card; the arrow follows */
+  [data-theme="dark"] & {
+    color: white;
+    opacity: 1;
+  }
 
   &::after {
     content: "";
