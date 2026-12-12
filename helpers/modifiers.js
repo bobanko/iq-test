@@ -215,17 +215,22 @@ const MODIFIERS = [
 // ===== Brain avatar =====
 
 // The first modifier of this list that the run has picks the brain on the result page.
-// Order matters: a run can have Streak God and Reptile Brain at once. On the live runs
-// of 2026-12-12 it spreads like this (59 runs): dead 11, smoker 10, dummy 9, krang 8,
-// cosmic 6, cyber 6, default 6, potato 3, reptilian 2; among IQ 120+ no brain has over a third.
+// Order matters: a run can have Streak God and Reptile Brain at once. Originals of the
+// pictures are in images/brains/originals/ (scripts/brains-to-webp.mjs makes the webp).
 const BRAIN_BY_MODIFIER = [
   ["Quantum Potato", { img: "brain-potato.webp", label: "superposition of smart" }],
   ["Reptile Brain", { img: "brain-reptilian.webp", label: "pure instinct" }],
-  ["Streak God", { img: "brain-cosmic.png", label: "galaxy brain energy" }],
-  ["Rage Quit", { img: "brain-krang.png", label: "too angry to finish" }],
-  ["Chaos", { img: "brain-krang.png", label: "unstable mutation" }],
-  ["Fast Thinker", { img: "brain-cyber.png", label: "brain: overclocked" }],
-  ["Metronome", { img: "brain-cyber.png", label: "runs like clockwork" }],
+  ["Streak God", { img: "brain-cosmic.webp", label: "galaxy brain energy" }],
+  ["Panic Mode", { img: "brain-panic-mode.webp", label: "this is fine. it is not." }],
+  ["Rage Quit", { img: "brain-krang.webp", label: "too angry to finish" }],
+  ["Overthinker", { img: "brain-overthinker.webp", label: "still thinking about Q12" }],
+  ["Second Wind", { img: "brain-second-wind.webp", label: "just warming up" }],
+  ["Slow and Steady", { img: "brain-slow-and-steady.webp", label: "slow, but gets there" }],
+  ["Fast Thinker", { img: "brain-cyber.webp", label: "brain: overclocked" }],
+  ["Chaos", { img: "brain-krang.webp", label: "unstable mutation" }],
+  ["Metronome", { img: "brain-cyber.webp", label: "runs like clockwork" }],
+  ["Unpredictable", { img: "brain-unpredictable.webp", label: "which way? yes." }],
+  ["Risk Taker", { img: "brain-risk-taker.webp", label: "brakes are for cowards" }],
   ["Glitch", { img: "brain-smoker.webp", label: "some wires are loose" }],
   ["Running on Fumes", { img: "brain-smoker.webp", label: "needs a smoke break" }],
   ["Coinflip Master", { img: "brain-dead.webp", label: "BRAINZ!" }],

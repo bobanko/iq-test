@@ -9,6 +9,15 @@ const BRAINS = [
   "brain-potato.webp",
   "brain-reptilian.webp",
   "brain-smoker.webp",
+  "brain-cosmic.webp",
+  "brain-cyber.webp",
+  "brain-krang.webp",
+  "brain-overthinker.webp",
+  "brain-panic-mode.webp",
+  "brain-risk-taker.webp",
+  "brain-second-wind.webp",
+  "brain-slow-and-steady.webp",
+  "brain-unpredictable.webp",
 ];
 
 const brain = BRAINS[Math.floor(Math.random() * BRAINS.length)];

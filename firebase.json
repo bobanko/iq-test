@@ -7,6 +7,7 @@
       "**/node_modules/**",
       "docs/**",
       "scripts/**",
+      "images/brains/originals/**",
       "**/*.md",
       "firestore.rules"
     ],
