@@ -19,6 +19,16 @@
 
 [] Сделать регу - фире.аус
 
+## analytics
+
+[ ] переехать чисто на GTM (`gtm-code.js`, `data-gtm.js`, `*.gtm.js`), убрать Meta Pixel и GA4 из кода:
+
+- в контейнере GTM завести теги GA4 и Meta Pixel + Custom Event триггеры на наши события
+- перенести события: `data-fbq` / `data-ga` → `data-gtm`, `logEvent(...)` / `window.fbq(...)` в `*.ga.js`, `*.fbq.js`, `result.js` → `window.dataLayer.push({ event, ...params })`
+- удалить `meta-pixel-code.js`, `meta-data-fbq.js`, `data-ga.js`, `*.fbq.js`, `*.ga.js`, noscript-пиксель Meta в html, `getAnalytics` из `endpoints/firebase.init.js` и `endpoints/firebase.js`
+- проверить, что события не дублируются (GTM Preview + Meta Events Manager + GA4 DebugView)
+- обновить `docs/gdpr-plan.md`: consent теперь через GTM (Consent Mode v2), а не отдельно для GA и Pixel
+
 ## done
 
 [x] Сделать сбор доп вопросов возраст пол и тд -- форма, сохр в фиребазу
