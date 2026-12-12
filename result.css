@@ -527,7 +527,7 @@ hr {
   height: 200px;
 }
 
-/* the footnote under the legend: a below-middle or a top-ten score */
+/* the joke under the chart legend, see helpers/result-quips.js */
 .legend-footnote {
   font-style: italic;
   opacity: 0.6;

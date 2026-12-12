@@ -25,6 +25,7 @@ import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { initChart } from "./chart.js";
 import { getBestIqPerUser, calcRankingStats } from "./helpers/ranking.js";
 import { initAdminLinks } from "./helpers/admin-bar.js";
+import { getResultQuips } from "./helpers/result-quips.js";
 
 initAdminLinks();
 
@@ -205,18 +206,12 @@ async function displayResult({ userResult, allResults }) {
   $dateTakenValue.textContent = datePassed.toDate().toLocaleDateString();
   $globalRankValue.textContent = `#${globalRank.toFixed(0)}`;
 
-  // below the middle the flattering phrasings sound silly ("top 86%", "smarter than 14%"),
-  // so they own up to it with a wink; the very top gets teased instead
-  const isBelowMiddle = topPt > 50;
-  const isTopTen = topPt <= 10;
+  // captions that react to the score, a random variant each visit (helpers/result-quips.js)
+  const quips = getResultQuips(topPt, percetileRank);
 
   // percentile rank card
   $percentileValue.textContent = `${topPt.toFixed(0)}%`;
-  $percentileDesc.textContent = isBelowMiddle
-    ? `You are smarter than ${percetileRank.toFixed(0)}% of people. We tried to make it sound better`
-    : isTopTen
-      ? `You are smarter than ${percetileRank.toFixed(0)}% of people. They've noticed, and they're tired of it`
-      : `You are smarter than ${percetileRank.toFixed(0)}% of people`;
+  $percentileDesc.textContent = quips.percentileDesc;
 
   // reveal stat values
   revealStat($percentileValue);
@@ -295,11 +290,7 @@ async function displayResult({ userResult, allResults }) {
   revealStat($answerSpeedValue);
 
   // sublabels
-  $topRankLabel.textContent = isBelowMiddle
-    ? `Top ${topPt.toFixed(0)}% of test takers. It's a roomy top ✨`
-    : isTopTen
-      ? `Top ${topPt.toFixed(0)}% of test takers. Lonely up there? ✨`
-      : `Top ${topPt.toFixed(0)}% of test takers ✨`;
+  $topRankLabel.textContent = quips.rankLabel;
 
   $heroDescription.textContent =
     staticIq >= 120
@@ -332,14 +323,7 @@ async function displayResult({ userResult, allResults }) {
         ? "Almost perfect"
         : `${total - isCorrect} missed`;
 
-  // below the middle: the same share counted from the bottom, which is technically true
-  $chartMainLegend.innerHTML = isBelowMiddle
-    ? `You are in the top <b class="highlight">${percetileRank.toFixed(0)}%</b> of the smartest people in the world*
-      <br /><small class="legend-footnote">*counting from the other end. We tried to cheer you up.</small>`
-    : isTopTen
-      ? `You are in the top <b class="highlight">${topPt.toFixed(0)}%</b> of the smartest people in the world*
-      <br /><small class="legend-footnote">*you probably knew that already. And told everyone.</small>`
-      : `You are in the top <b class="highlight">${topPt.toFixed(0)}%</b> of the smartest people in the world.`;
+  $chartMainLegend.innerHTML = quips.legendHtml;
 
   // todo(vmyshko): update with real comparison?
   // ===== Smarter Than =====
