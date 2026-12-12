@@ -45,7 +45,7 @@ function updatePercentileGauge(percentile) {
 
   // position dot along the arc
   const angle = Math.PI * (1 - fraction); // π..0 (left to right)
-  const cx = 60 - 50 * Math.cos(angle);
+  const cx = 60 + 50 * Math.cos(angle); // cos(π) = -1: the left end, x = 10
   const cy = 65 - 50 * Math.sin(angle);
   $gaugeDot.setAttribute("cx", cx);
   $gaugeDot.setAttribute("cy", cy);
