@@ -498,52 +498,6 @@ hr {
   text-align: center;
 }
 
-/* ===== Percentile Gauge ===== */
-
-.percentile-gauge {
-  width: 100%;
-  max-width: 160px;
-  margin: 0 auto;
-}
-
-.gauge-svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.gauge-track {
-  fill: none;
-  stroke: #e0e0e0;
-
-  [data-theme="dark"] & {
-    stroke: #3a3e47;
-  }
-  stroke-width: 8;
-  stroke-linecap: round;
-}
-
-.gauge-fill {
-  fill: none;
-  stroke: #4caf50;
-  stroke-width: 8;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 800ms ease;
-}
-
-.gauge-dot {
-  fill: #7c4dff;
-  transition:
-    cx 800ms ease,
-    cy 800ms ease;
-}
-
-.gauge-labels {
-  font-size: 11px;
-  opacity: 0.5;
-  margin-top: -4px;
-}
-
 /* ===== Stats Row ===== */
 
 .stats-row {

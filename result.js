@@ -33,24 +33,6 @@ function revealStat($el) {
   $el?.classList.add("stat-revealed");
 }
 
-function updatePercentileGauge(percentile) {
-  const fraction = Math.min(Math.max(percentile / 100, 0), 1);
-
-  // arc from (10,65) to (110,65) with radius 50 — semicircle
-  const totalLength = Math.PI * 50; // ≈157
-  const arcLength = totalLength * fraction;
-
-  $gaugeArc.style.strokeDasharray = `${totalLength}`;
-  $gaugeArc.style.strokeDashoffset = `${totalLength - arcLength}`;
-
-  // position dot along the arc
-  const angle = Math.PI * (1 - fraction); // π..0 (left to right)
-  const cx = 60 + 50 * Math.cos(angle); // cos(π) = -1: the left end, x = 10
-  const cy = 65 - 50 * Math.sin(angle);
-  $gaugeDot.setAttribute("cx", cx);
-  $gaugeDot.setAttribute("cy", cy);
-}
-
 function updateSeed() {
   const seed = getNormalizedSeed();
 
@@ -232,7 +214,6 @@ async function displayResult({ userResult, allResults }) {
   $percentileDesc.textContent = isBelowMiddle
     ? `You are smarter than ${percetileRank.toFixed(0)}% of people. We tried to make it sound better`
     : `You are smarter than ${percetileRank.toFixed(0)}% of people`;
-  updatePercentileGauge(percetileRank);
 
   // reveal stat values
   revealStat($percentileValue);
