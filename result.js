@@ -223,9 +223,15 @@ async function displayResult({ userResult, allResults }) {
   $dateTakenValue.textContent = datePassed.toDate().toLocaleDateString();
   $globalRankValue.textContent = `#${globalRank.toFixed(0)}`;
 
+  // below the middle the flattering phrasings sound silly ("top 86%", "smarter than 14%"),
+  // so they own up to it with a wink
+  const isBelowMiddle = topPt > 50;
+
   // percentile rank card
   $percentileValue.textContent = `${topPt.toFixed(0)}%`;
-  $percentileDesc.textContent = `You are smarter than ${percetileRank.toFixed(0)}% of people`;
+  $percentileDesc.textContent = isBelowMiddle
+    ? `You are smarter than ${percetileRank.toFixed(0)}% of people. We tried to make it sound better`
+    : `You are smarter than ${percetileRank.toFixed(0)}% of people`;
   updatePercentileGauge(percetileRank);
 
   // reveal stat values
@@ -305,7 +311,9 @@ async function displayResult({ userResult, allResults }) {
   revealStat($answerSpeedValue);
 
   // sublabels
-  $topRankLabel.textContent = `Top ${topPt.toFixed(0)}% of test takers ✨`;
+  $topRankLabel.textContent = isBelowMiddle
+    ? `Top ${topPt.toFixed(0)}% of test takers. It's a roomy top ✨`
+    : `Top ${topPt.toFixed(0)}% of test takers ✨`;
 
   $heroDescription.textContent =
     staticIq >= 120
@@ -338,8 +346,11 @@ async function displayResult({ userResult, allResults }) {
         ? "Almost perfect"
         : `${total - isCorrect} missed`;
 
-  $chartMainLegend.innerHTML = `
-  You are in the top  <b class="highlight">${topPt.toFixed(0)}%</b> of the smartest people in the world.`;
+  // below the middle: the same share counted from the bottom, which is technically true
+  $chartMainLegend.innerHTML = isBelowMiddle
+    ? `You are in the top <b class="highlight">${percetileRank.toFixed(0)}%</b> of the smartest people in the world*
+      <br /><small class="legend-footnote">*counting from the other end. We tried to cheer you up.</small>`
+    : `You are in the top <b class="highlight">${topPt.toFixed(0)}%</b> of the smartest people in the world.`;
 
   // todo(vmyshko): update with real comparison?
   // ===== Smarter Than =====

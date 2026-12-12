@@ -567,6 +567,12 @@ hr {
   height: 200px;
 }
 
+/* the "*counting from the other end" line under the legend of a below-middle score */
+.legend-footnote {
+  font-style: italic;
+  opacity: 0.6;
+}
+
 .chart-type-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
