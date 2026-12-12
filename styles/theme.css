@@ -29,6 +29,8 @@
   --surface: #161c2e;
   --surface-hover: #ffffff12;
   --border-subtle: #8fa6ff29;
+  /* edges of the big cards (splash, stats, reviews, 404): a light blue line, easy to see */
+  --card-border: hsla(from var(--accent-color, #2196f3) h s calc(l + 15) / 0.45);
   --shadow-color: #00000066;
 
   --airmail-gap: var(--surface);

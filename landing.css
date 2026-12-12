@@ -103,7 +103,7 @@ section {
   background-color: var(--bg-secondary);
 
   [data-theme="dark"] & {
-    box-shadow: inset 0 0 0 1.5px var(--border-subtle);
+    box-shadow: inset 0 0 0 1.5px var(--card-border);
   }
 }
 
@@ -134,17 +134,18 @@ section {
   /* dark: a blue halo behind the phone (.app-preview) over the gradient; the halo sits in the
      splash's own background, as the phone's container clips a shadow wider than 30px */
   --phone-glow-at: 75% 53%;
-  --phone-glow-size: 32% 75%;
+  --phone-glow-size: 36% 85%;
 
   [data-theme="dark"] & {
     background:
       radial-gradient(
         ellipse var(--phone-glow-size) at var(--phone-glow-at),
-        hsla(from var(--accent-color) h s l / 0.6),
-        hsla(from var(--accent-color) h s l / 0.22) 55%,
+        hsla(from var(--accent-color) h s l / 0.85),
+        hsla(from var(--accent-color) h s l / 0.35) 55%,
         transparent
       ),
       var(--splash-bg);
+    box-shadow: inset 0 0 0 1.5px var(--card-border);
   }
 }
 
@@ -202,7 +203,7 @@ section {
   border-color: var(--bg-primary);
 
   [data-theme="dark"] & {
-    border-color: var(--border-subtle);
+    border-color: var(--card-border);
     background-color: var(--bg-secondary);
   }
 
@@ -418,7 +419,7 @@ h1 {
 
     /* the phone is under the text, centered */
     --phone-glow-at: 50% 71%;
-    --phone-glow-size: 62% 42%;
+    --phone-glow-size: 70% 48%;
   }
 
   .mobile-center {

@@ -20,6 +20,12 @@ button {
     background-color: var(--color);
     border-color: rgba(0, 0, 0, 0.3);
 
+    /* dark: a light edge and a soft glow, or the button sinks into the dark blue */
+    [data-theme="dark"] & {
+      border-color: hsl(from var(--color) h s calc(l + 22));
+      box-shadow: 0 0 12px 1px hsla(from var(--color) h s l / 0.5);
+    }
+
     &:hover {
       background-color: hsla(from var(--color) h s l / 0.8);
     }
@@ -33,6 +39,10 @@ button {
 
   &.btn-secondary {
     border-color: var(--color);
+
+    [data-theme="dark"] & {
+      border-color: hsl(from var(--color) h s calc(l + 15));
+    }
 
     &:hover {
       background-color: hsla(from var(--color) h s l / 0.2);

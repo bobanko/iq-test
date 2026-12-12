@@ -6,7 +6,7 @@
 
   /* dark: a navy card like the IQ statistics */
   [data-theme="dark"] & {
-    border-color: var(--border-subtle);
+    border-color: var(--card-border, var(--border-subtle));
     background-color: var(--bg-secondary, var(--surface));
   }
 

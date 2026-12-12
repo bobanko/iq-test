@@ -25,8 +25,8 @@
   [data-theme="dark"] & {
     box-shadow:
       0px 0px 0px 4px var(--splash-mob-frame-color),
-      0px 0px 14px 2px hsla(from var(--accent-color, #2196f3) h s calc(l + 10) / 0.6),
-      0px 0px 26px 6px hsla(from var(--accent-color, #2196f3) h s l / 0.35);
+      0px 0px 16px 3px hsla(from var(--accent-color, #2196f3) h s calc(l + 15) / 0.85),
+      0px 0px 28px 8px hsla(from var(--accent-color, #2196f3) h s l / 0.55);
   }
 
   /* to move screenshot */
