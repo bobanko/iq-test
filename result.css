@@ -425,13 +425,10 @@ hr {
       position: absolute;
       top: 0;
       left: 80%;
-      /* taken from: https://thenounproject.com/icon/up-hand-drawn-arrow-1563367/ */
-      background-image: url(./images/up-hand-drawn-arrow.png);
-      background-size: contain;
-
-      [data-theme="dark"] & {
-        filter: invert(1);
-      }
+      /* traced after: https://thenounproject.com/icon/up-hand-drawn-arrow-1563367/
+         a mask in the text color, so it turns light in the dark theme by itself */
+      background-color: currentColor;
+      mask: url(./images/up-hand-drawn-arrow.svg) center / contain no-repeat;
     }
   }
 }
@@ -690,12 +687,9 @@ hr {
     top: -15%;
     right: 85%;
     rotate: 140deg;
-    background-image: url(./images/up-hand-drawn-arrow.png);
-    background-size: contain;
-
-    [data-theme="dark"] & {
-      filter: invert(1);
-    }
+    /* in the text color, like the .brain-label arrow */
+    background-color: currentColor;
+    mask: url(./images/up-hand-drawn-arrow.svg) center / contain no-repeat;
   }
 }
 

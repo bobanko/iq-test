@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- hand-drawn up arrow, traced after the noun project icon 1563367 (up-hand-drawn-arrow.png);
+       used as a CSS mask, so it takes the text color (result.css) -->
+  <g fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shaft: thins toward the head -->
+    <path d="M84,319 C92,323 112,337 130,343 C148,349 170,353 190,353 C210,353 230,349 250,342 C270,335 300,315 310,310" stroke-width="21" />
+    <path d="M250,342 C260,337 290,325 310,310 C330,295 353,272 370,253 C387,234 403,206 410,197" stroke-width="18" />
+    <path d="M370,253 C377,244 400,214 410,197 C420,181 426,161 429,154" stroke-width="15" />
+    <!-- head: a heavy left barb, a thin one going down -->
+    <path d="M348,203 C352,202 363,200 370,197 C377,194 382,195 392,187 C402,180 423,158 429,152" stroke-width="21" />
+    <path d="M430 154 C429 190 429 222 430 250" stroke-width="11" />
+  </g>
+</svg>
