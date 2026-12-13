@@ -3,6 +3,8 @@
 // variants at random on every visit, so a second look may say something new.
 //   top: you are in the top X%; smarter: you are smarter than Y% of people (top + smarter = 100)
 
+import { formatPercent } from "./ranking.js";
+
 const TIERS = [
   {
     // the top third: tease the smart ones
@@ -79,8 +81,8 @@ const TIERS = [
 const pickAny = (variants) => variants[Math.floor(Math.random() * variants.length)];
 
 export function getResultQuips(topPt, smarterPt) {
-  const top = topPt.toFixed(0);
-  const smarter = smarterPt.toFixed(0);
+  const top = formatPercent(topPt);
+  const smarter = formatPercent(smarterPt);
   // by the shown, rounded number: "top 33%" is always in the same tier
   const tier = TIERS.find(({ upTo }) => Number(top) <= upTo);
 

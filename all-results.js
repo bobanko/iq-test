@@ -11,25 +11,20 @@ import { calcStaticIqByStats } from "./calc-iq.js";
 import { emojiFlags, countries } from "./countries.mapping.js";
 import { formatTimeSpan, getDisplayName } from "./helpers/common.js";
 import { initAdminBar } from "./helpers/admin-bar.js";
+import {
+  getJunkReasons,
+  isJunkResult,
+  MIN_ANSWERED_SHARE,
+  MIN_MEDIAN_ANSWER_MS,
+} from "./helpers/junk-results.js";
 
 // ===== Junk runs =====
 
-// clicked through too fast or barely answered: such a result says nothing about the player.
+// the same runs are left out of every ranking and chart.
 // Marked in the table, the broken criterion in red.
-const MIN_TIME_MS = 10_000;
-const MIN_ANSWERED = 5;
-
-function getJunkReasons({ timeSpent, isAnswered }) {
-  return {
-    tooFast: timeSpent < MIN_TIME_MS,
-    fewAnswers: isAnswered < MIN_ANSWERED,
-  };
-}
-
-function isJunk(result) {
-  const { tooFast, fewAnswers } = getJunkReasons(result);
-  return tooFast || fewAnswers;
-}
+const TOO_FAST_TEXT = `under ${MIN_MEDIAN_ANSWER_MS / 1000}s per answer (median)`;
+const FEW_ANSWERS_TEXT = `under ${MIN_ANSWERED_SHARE * 100}% answered`;
+const TESTER_TEXT = "developer's test account (configs/testers.config.js)";
 
 // ===== Repeats =====
 
@@ -99,6 +94,8 @@ async function loadAllResults() {
       isAnswered: result.stats?.isAnswered ?? 0,
       isCorrect: result.stats?.isCorrect ?? 0,
       total: result.stats?.total ?? 0,
+      isJunk: isJunkResult(result),
+      junk: getJunkReasons(result),
     };
   });
 }
@@ -151,9 +148,13 @@ const COLUMNS = [
 ];
 
 function renderResults() {
+  const shownResults = $showJunk.checked
+    ? allResults
+    : allResults.filter((result) => !result.isJunk);
+
   const groups = $groupRepeats.checked
-    ? groupRepeats(allResults)
-    : allResults.map((main) => ({ main, others: [] }));
+    ? groupRepeats(shownResults)
+    : shownResults.map((main) => ({ main, others: [] }));
 
   const dir = sortDirection === "asc" ? 1 : -1;
   groups.sort((a, b) => compareResults(a.main, b.main, sortColumn) * dir);
@@ -179,30 +180,31 @@ function renderResults() {
   });
 
   const players = new Set(allResults.map((r) => r.userId || r.id)).size;
-  const junkCount = allResults.filter(isJunk).length;
+  const junkCount = allResults.filter((result) => result.isJunk).length;
   $resultsCount.textContent =
     `Total: ${allResults.length} results from ${players} players, ` +
-    `⚠️ ${junkCount} junk (under ${MIN_TIME_MS / 1000}s or fewer than ${MIN_ANSWERED} answers)`;
+    `⚠️ ${junkCount} junk (${TOO_FAST_TEXT}, ${FEW_ANSWERS_TEXT} or a test account)`;
 }
 
 // number: shown for a group's main row; others: its repeats (a toggle shows them under it)
 function renderRow(result, { number, others = [], isExpanded = false, isRepeat = false }) {
   const $tr = document.createElement("tr");
-  const junk = getJunkReasons(result);
-  $tr.classList.toggle("is-junk", junk.tooFast || junk.fewAnswers);
+  const { junk } = result;
+  $tr.classList.toggle("is-junk", result.isJunk);
   $tr.classList.toggle("is-repeat", isRepeat);
 
   // # (row number), junk mark, repeats toggle
   const $tdIndex = document.createElement("td");
   $tdIndex.className = "col-index";
   $tdIndex.textContent = isRepeat ? "↳" : number;
-  if (junk.tooFast || junk.fewAnswers) {
+  if (result.isJunk) {
     const $mark = document.createElement("span");
     $mark.className = "junk-mark";
     $mark.textContent = "⚠️";
     $mark.title = [
-      junk.tooFast && `faster than ${MIN_TIME_MS / 1000}s`,
-      junk.fewAnswers && `fewer than ${MIN_ANSWERED} answers`,
+      junk.tooFast && TOO_FAST_TEXT,
+      junk.fewAnswers && FEW_ANSWERS_TEXT,
+      junk.tester && TESTER_TEXT,
     ]
       .filter(Boolean)
       .join(", ");
@@ -245,7 +247,12 @@ function renderRow(result, { number, others = [], isExpanded = false, isRepeat =
   const $tdName = document.createElement("td");
   $tdName.className = "col-name";
   $tdName.textContent = result.displayName;
-  $tdName.title = result.displayName;
+  // uid on hover: to add a test account to configs/testers.config.js
+  $tdName.title = `${result.displayName}\nuid: ${result.userId}`;
+  if (junk.tester) {
+    $tdName.classList.add("cell-junk");
+    $tdName.title += `\n${TESTER_TEXT}`;
+  }
   $tr.appendChild($tdName);
 
   // Date
@@ -260,7 +267,7 @@ function renderRow(result, { number, others = [], isExpanded = false, isRepeat =
   $tdTime.textContent = formatTimeSpan(result.timeSpent);
   if (junk.tooFast) {
     $tdTime.classList.add("cell-junk");
-    $tdTime.title = `faster than ${MIN_TIME_MS / 1000}s`;
+    $tdTime.title = TOO_FAST_TEXT;
   }
   $tr.appendChild($tdTime);
 
@@ -270,7 +277,7 @@ function renderRow(result, { number, others = [], isExpanded = false, isRepeat =
   $tdAnswered.textContent = `${result.isAnswered}/${result.total}`;
   if (junk.fewAnswers) {
     $tdAnswered.classList.add("cell-junk");
-    $tdAnswered.title = `fewer than ${MIN_ANSWERED} answers`;
+    $tdAnswered.title = FEW_ANSWERS_TEXT;
   }
   $tr.appendChild($tdAnswered);
 
@@ -321,6 +328,7 @@ function init() {
   });
 
   $groupRepeats.addEventListener("change", renderResults);
+  $showJunk.addEventListener("change", renderResults);
 
   // the whole page is for admins (Google sign in + admins/{uid});
   // delete is also checked by firestore.rules

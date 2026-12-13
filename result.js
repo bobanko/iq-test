@@ -24,7 +24,12 @@ import { getUserData } from "./endpoints/user-data.js";
 import { getPublicProfile } from "./endpoints/public-profile.js";
 import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { initChart } from "./chart.js";
-import { getBestIqPerUser, calcRankingStats } from "./helpers/ranking.js";
+import {
+  getBestIqPerUser,
+  calcRankingStats,
+  formatPercent,
+} from "./helpers/ranking.js";
+import { excludeJunkResults } from "./helpers/junk-results.js";
 import { initAdminLinks } from "./helpers/admin-bar.js";
 import { getResultQuips } from "./helpers/result-quips.js";
 
@@ -126,7 +131,8 @@ function onHashChanged() {
 
   (async () => {
     //
-    const allResults = await getAllResults();
+    // mean, std, ranking and chart are built from real runs only
+    const allResults = excludeJunkResults(await getAllResults());
     const userResult = await getResultById(resultId);
 
     console.log({ allResults });
@@ -211,7 +217,7 @@ async function displayResult({ userResult, allResults }) {
   const quips = getResultQuips(topPt, percetileRank);
 
   // percentile rank card
-  $percentileValue.textContent = `${topPt.toFixed(0)}%`;
+  $percentileValue.textContent = `${formatPercent(topPt)}%`;
   $percentileDesc.textContent = quips.percentileDesc;
 
   // reveal stat values

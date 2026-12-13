@@ -9,7 +9,14 @@ import {
 } from "./helpers/cognitive-classification-system.js";
 import { formatTimeSpan, getDisplayName } from "./helpers/common.js";
 import { getHashParameter } from "./helpers/hash-param.js";
-import { getBestIqPerUser, calcRankingStats } from "./helpers/ranking.js";
+import {
+  getBestIqPerUser,
+  calcRankingStats,
+  hasRealNorm,
+  getNormDensity,
+  formatPercent,
+} from "./helpers/ranking.js";
+import { excludeJunkResults } from "./helpers/junk-results.js";
 import { getPublicProfile } from "./endpoints/public-profile.js";
 import { generateCertificateText } from "./helpers/tier-generator.js";
 import { stringToHash } from "./helpers/hash-string.js";
@@ -475,13 +482,9 @@ function getDensityCurve(iqs) {
   const xs = [];
   for (let x = IQ_MIN; x <= IQ_MAX; x += STEP) xs.push(x);
 
-  // too few results for a meaningful shape: fall back to the textbook bell
-  if (iqs.length < 5) {
-    return {
-      xs,
-      ys: xs.map((x) => Math.exp(-0.5 * ((x - 100) / 15) ** 2)),
-      step: STEP,
-    };
+  // too few real players for our own shape: the reference norm's bell
+  if (!hasRealNorm(iqs)) {
+    return { xs, ys: xs.map(getNormDensity), step: STEP };
   }
 
   // gaussian KDE with Silverman's bandwidth, so small samples stay smooth
@@ -878,7 +881,7 @@ function fillCertificate({
     time: formatTimeSpan(timeSpent),
     correct: isCorrect,
     total: isAnswered,
-    topPt: topPt.toFixed(0),
+    topPt: formatPercent(topPt),
     subgroup: findCognitiveSubgroup(staticIq).name,
     seed,
   });
@@ -914,7 +917,7 @@ function fillCertificate({
   });
 
   $certPage.querySelector(".cert-chart-legend").innerHTML =
-    `TOP <b>${Math.max(topPt, 0.1).toFixed(topPt < 1 ? 1 : 0)}%</b> OF TEST TAKERS`;
+    `TOP <b>${formatPercent(topPt)}%</b> OF TEST TAKERS`;
 
   renderStats([
     ["PATTERN RECOGNITION", funStats.patternRecognition],
@@ -1049,7 +1052,7 @@ if (!resultId) {
     const { stats, datePassed } = userResult;
     const staticIq = calcStaticIqByStats(stats);
 
-    const bestIqByUser = getBestIqPerUser(allResults);
+    const bestIqByUser = getBestIqPerUser(excludeJunkResults(allResults));
     const allBestIqs = Object.values(bestIqByUser);
     const { topPercent: topPt, percentileRank } = calcRankingStats(
       allBestIqs,

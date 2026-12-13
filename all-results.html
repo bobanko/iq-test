@@ -34,10 +34,16 @@
     <main class="flex-col align-center w-100p" style="margin: 0 auto">
       <div id="$resultsToolbar" class="results-toolbar" hidden>
         <span id="$resultsCount"></span>
-        <label class="flex-row align-center gap-5">
-          <input id="$groupRepeats" type="checkbox" checked />
-          group runs of one account
-        </label>
+        <div class="flex-row align-center gap-10">
+          <label class="flex-row align-center gap-5">
+            <input id="$groupRepeats" type="checkbox" checked />
+            group runs of one account
+          </label>
+          <label class="flex-row align-center gap-5">
+            <input id="$showJunk" type="checkbox" checked />
+            show junk runs
+          </label>
+        </div>
       </div>
 
       <div id="$resultsTableWrap" class="w-100p" style="overflow-x: auto" hidden>

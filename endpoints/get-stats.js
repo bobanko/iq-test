@@ -14,6 +14,7 @@ import {
 import { db } from "./firebase.init.js";
 import { calcStaticIqByStats } from "../calc-iq.js";
 import { getPublicProfiles } from "./public-profile.js";
+import { excludeJunkResults } from "../helpers/junk-results.js";
 
 const quizResultsCol = collection(db, "quiz-results");
 
@@ -37,15 +38,24 @@ export async function getResultsLast24hCount() {
   return testsLast24h.data().count;
 }
 
+// most recent runs are junk, so read a wider window to still fill 10 rows
+const RECENT_RESULTS_WINDOW = 50;
+
 export async function getResultsLast10() {
   const testResultsSnapshot = await getDocs(
-    query(quizResultsCol, orderBy("datePassed", "desc"), limit(10)),
+    query(
+      quizResultsCol,
+      orderBy("datePassed", "desc"),
+      limit(RECENT_RESULTS_WINDOW),
+    ),
   );
 
-  const testResults = testResultsSnapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+  const testResults = excludeJunkResults(
+    testResultsSnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })),
+  ).slice(0, 10);
 
   const users = await getPublicProfiles(testResults.map((result) => result._userId));
 
@@ -65,10 +75,12 @@ export function getRecentResultsInCountry(countryCode) {
 export async function getTop10AllTime() {
   const resultsSnapshot = await getDocs(quizResultsCol);
 
-  const results = resultsSnapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+  const results = excludeJunkResults(
+    resultsSnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })),
+  );
 
   const users = await getPublicProfiles(results.map((r) => r._userId));
 
@@ -119,10 +131,12 @@ export async function getResultById(id) {
 
 export async function getStatsByCountry() {
   const resultsSnapshot = await getDocs(quizResultsCol);
-  const results = resultsSnapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+  const results = excludeJunkResults(
+    resultsSnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })),
+  );
 
   const users = await getPublicProfiles(results.map((r) => r._userId));
 
