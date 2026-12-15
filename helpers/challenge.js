@@ -7,6 +7,7 @@ import { getResultById } from "../endpoints/get-stats.js";
 import { getPublicProfile } from "../endpoints/public-profile.js";
 import { emojiFlags } from "../countries.mapping.js";
 import { getDisplayName } from "./common.js";
+import { getBrain, getModifiers } from "./modifiers.js";
 
 export const CHALLENGE_HASH_PARAM = "challenge";
 
@@ -20,7 +21,7 @@ export function getChallengeLink({ resultId, seed }) {
   return url.href;
 }
 
-// the challenger's result with name, flag and IQ; null if it's gone or can't be read
+// the challenger's result with name, flag, IQ and brain; null if it's gone or can't be read
 export async function loadChallenge(resultId) {
   if (!resultId) return null;
 
@@ -36,6 +37,8 @@ export async function loadChallenge(resultId) {
       name: getDisplayName(profile),
       flag: emojiFlags[profile.countryCode] ?? emojiFlags.__,
       iq: calcStaticIqByStats(result.stats),
+      // same brain as on their result page
+      brain: getBrain(getModifiers(result.zAnswers ?? [])),
     };
   } catch (error) {
     console.warn("challenge: can't load", resultId, error);

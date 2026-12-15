@@ -115,16 +115,6 @@
     <!-- templates end -->
 
     <header class="flex-col" style="z-index: 1">
-      <!-- "challenge a friend": shown when the link names a result of this test -->
-      <div
-        id="$challengeBanner"
-        class="challenge-banner flex-row align-center justify-center gap-5 px-10 py-5"
-        hidden
-      >
-        <span aria-hidden="true">⚔️</span>
-        <span id="$challengeBannerText"></span>
-      </div>
-
       <div class="flex-col w-100p border-box p-10">
         <div
           class="flex-row align-center"
@@ -320,6 +310,35 @@
             confirm
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- "challenge a friend": the link names a result of this test; shown before the quiz starts -->
+    <div
+      id="$modalOverlayChallenge"
+      class="modal-overlay overlay flex-col align-center justify-center"
+      hidden
+    >
+      <div
+        class="popup-container challenge-popup flex-col align-center p-20 gap-10"
+      >
+        <div class="challenge-popup-title">⚔️ challenge</div>
+        <img id="$challengeBrainImg" class="challenge-popup-brain" alt="" />
+        <div class="flex-col align-center">
+          <span id="$challengeName" class="challenge-popup-name"></span>
+          <span>scored</span>
+          <strong id="$challengeIq" class="challenge-popup-iq"></strong>
+        </div>
+        <div style="font-size: 20px">Can you beat it?</div>
+
+        <hr class="w-100p" />
+        <button
+          id="$btnAcceptChallenge"
+          class="primary p-10"
+          data-gtm="challenge_start"
+        >
+          accept the challenge
+        </button>
       </div>
     </div>
 

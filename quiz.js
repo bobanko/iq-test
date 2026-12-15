@@ -201,6 +201,7 @@ function onHashChanged() {
 
 // ===== Challenge a friend =====
 // quiz.html#seed=<seed>&challenge=<resultId>: someone's result on this very test to beat.
+// It's shown in a popup before the quiz, the timer waits until it's accepted.
 // A missing result or another test (new seed) quietly turns it into a plain run.
 let challenge = null;
 
@@ -208,18 +209,30 @@ function getActiveChallenge() {
   return challenge && challenge.seed === currentQuiz.seed ? challenge : null;
 }
 
-function updateChallengeBanner() {
-  const activeChallenge = getActiveChallenge();
-  $challengeBanner.hidden = !activeChallenge;
-  if (!activeChallenge) return;
+function showChallengePopup({ flag, name, iq, brain }) {
+  $challengeBrainImg.src = `./images/brains/${brain.img}`;
+  $challengeBrainImg.alt = brain.label;
+  $challengeName.textContent = `${flag} ${name}`;
+  $challengeIq.textContent = `${iq} IQ`;
 
-  const { flag, name, iq } = activeChallenge;
-  $challengeBannerText.textContent = `${flag} ${name} scored ${iq} IQ. Can you beat it?`;
+  // the quiz is already generated and ticking: hold it until accepted
+  timer.stop();
+  $modalOverlayChallenge.hidden = false;
 }
+
+$btnAcceptChallenge.addEventListener("click", () => {
+  $modalOverlayChallenge.hidden = true;
+
+  // nothing could be answered behind the popup, so the time so far is the popup's
+  currentQuiz.questions.forEach((question) => (question.timeSpent = 0));
+  timer.start();
+});
 
 async function prepareChallenge() {
   challenge = await loadChallenge(getHashParameter(CHALLENGE_HASH_PARAM));
-  updateChallengeBanner();
+
+  const activeChallenge = getActiveChallenge();
+  if (activeChallenge) showChallengePopup(activeChallenge);
 }
 
 const currentQuiz = {
@@ -358,8 +371,6 @@ function generateQuiz({ seed }) {
   // select question to start from
 
   $questionList.children[questionIndexToSelect].click();
-
-  updateChallengeBanner();
 
   timer.start();
 }
