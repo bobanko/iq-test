@@ -19,9 +19,16 @@ import "./result.fbq.js";
 import "./result.ga.js";
 import "./result.gtm.js";
 import { analytics, logEvent } from "./endpoints/firebase.init.js";
-import { signAnonUser, getCurrentUser } from "./endpoints/auth.js";
+import {
+  signAnonUser,
+  getCurrentUser,
+  getSignedInUser,
+} from "./endpoints/auth.js";
 import { getUserData } from "./endpoints/user-data.js";
-import { getPublicProfile } from "./endpoints/public-profile.js";
+import {
+  getPublicProfile,
+  getPublicProfiles,
+} from "./endpoints/public-profile.js";
 import { sendFeedback, showFeedbackPopup } from "./helpers/feedback.helper.js";
 import { initChart } from "./chart.js";
 import {
@@ -32,7 +39,16 @@ import {
 import { excludeJunkResults } from "./helpers/junk-results.js";
 import { initAdminLinks } from "./helpers/admin-bar.js";
 import { getResultQuips } from "./helpers/result-quips.js";
-import { getChallengeLink } from "./helpers/challenge.js";
+import {
+  describeRun,
+  getChallengeBoard,
+  getChallengeLink,
+  getPlayerLink,
+  loadChallenge,
+  renderVersus,
+} from "./helpers/challenge.js";
+import { getChallengeReplies } from "./endpoints/challenges.js";
+import { shareLink } from "./helpers/share.js";
 
 initAdminLinks();
 
@@ -140,8 +156,46 @@ function onHashChanged() {
     console.log({ userResult });
 
     await displayResult({ userResult, allResults, resultId });
+    await displayChallenge({ userResult: { id: resultId, ...userResult } });
   })();
 }
+
+// ===== Challenge a friend =====
+// A reply gets the "X vs Y" card; every run links to its player's page,
+// with the count of friends who took this run's challenge.
+async function displayChallenge({ userResult }) {
+  const [viewer, owner, replies] = await Promise.all([
+    getSignedInUser(),
+    getPublicProfile(userResult._userId),
+    getChallengeReplies([userResult.id]),
+  ]);
+  const run = describeRun(userResult, owner ?? {});
+  const isViewerOwner = viewer?.uid === run.userId;
+
+  if (run.challengeOf) {
+    const challenge = await loadChallenge(run.challengeOf);
+    if (challenge) {
+      renderVersus($versusCard, { reply: run, challenge, viewerId: viewer?.uid });
+      $versusSection.hidden = false;
+    }
+  }
+
+  const profiles = await getPublicProfiles(replies.map((r) => r._userId));
+  const { score } = getChallengeBoard({
+    challenges: [run],
+    replies: replies.map((reply) => describeRun(reply, profiles[reply._userId])),
+  });
+
+  const who = isViewerOwner ? "you" : run.name;
+  const whose = isViewerOwner ? "your" : `${run.name}'s`;
+  $playerPageLinkText.textContent = score.played
+    ? `⚔️ ${score.played} took ${whose} challenge · ${who} won ${score.won}`
+    : `All ${whose} runs and challenges`;
+  $playerPageLink.href = getPlayerLink(run.userId);
+  $playerPageLink.hidden = false;
+}
+
+$btnVersusChallenge.addEventListener("click", () => $btnChallengeFriend.click());
 
 async function displayResult({ userResult, allResults, resultId = null }) {
   // a challenge is the same test with this result to beat; the demo has no result to point at
@@ -342,51 +396,27 @@ function showToast(message) {
   }, 2000);
 }
 
-$btnShareResult.addEventListener("click", async () => {
-  const url = $testResultLink.value;
-  const shareData = {
-    title: "My IQ Test Result",
-    text: `I scored ${$iqScoreValue.textContent} on the IQ test! Can you beat me?`,
-    url,
-  };
+$btnShareResult.addEventListener("click", () =>
+  shareLink(
+    {
+      title: "My IQ Test Result",
+      text: `I scored ${$iqScoreValue.textContent} on the IQ test! Can you beat me?`,
+      url: $testResultLink.value,
+    },
+    () => showToast("Link copied to clipboard"),
+  ),
+);
 
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-    } else {
-      await navigator.clipboard.writeText(url);
-      showToast("Link copied to clipboard");
-    }
-  } catch (err) {
-    if (err.name !== "AbortError") {
-      await navigator.clipboard.writeText(url);
-      showToast("Link copied to clipboard");
-    }
-  }
-});
-
-$btnChallengeFriend.addEventListener("click", async () => {
-  const url = $testShareLink.value;
-  const shareData = {
-    title: "IQ Test Challenge",
-    text: `I scored ${$iqScoreValue.textContent} IQ on this test. Think you can beat me?`,
-    url,
-  };
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-    } else {
-      await navigator.clipboard.writeText(url);
-      showToast("Link copied to clipboard");
-    }
-  } catch (err) {
-    if (err.name !== "AbortError") {
-      await navigator.clipboard.writeText(url);
-      showToast("Link copied to clipboard");
-    }
-  }
-});
+$btnChallengeFriend.addEventListener("click", () =>
+  shareLink(
+    {
+      title: "IQ Test Challenge",
+      text: `I scored ${$iqScoreValue.textContent} IQ on this test. Think you can beat me?`,
+      url: $testShareLink.value,
+    },
+    () => showToast("Link copied to clipboard"),
+  ),
+);
 
 $btnDownloadCertificate.addEventListener("click", () => {
   const resultId = getHashParameter("id");

@@ -55,3 +55,11 @@ export const ANON_DISPLAY_NAME = "Anonymous visitor";
 export function getDisplayName(user) {
   return user?.displayName?.trim() || ANON_DISPLAY_NAME;
 }
+
+// an element with a class and plain text (textContent: safe for names and messages)
+export function createElement(tag, className, text) {
+  const $el = document.createElement(tag);
+  if (className) $el.className = className;
+  if (text != null) $el.textContent = text;
+  return $el;
+}

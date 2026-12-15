@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Player · IQ Test</title>
+    <link rel="icon" href="./images/brain-ios.png" type="image/png" />
+    <link rel="stylesheet" href="./player.css" />
+    <script src="./helpers/theme.js"></script>
+
+    <script src="./player.js" type="module" async></script>
+  </head>
+  <body class="inter-regular w-100p">
+    <!-- a player's page: their runs and who took their challenges (docs/challenge-plan.md) -->
+
+    <section class="player-hero flex-row align-center gap-20 p-20">
+      <img
+        id="$playerBrainImg"
+        class="player-brain"
+        src="./images/brains/brain-default.webp"
+        alt=""
+      />
+      <div class="flex-col gap-5">
+        <h1 id="$playerName" class="player-name empty-loader"></h1>
+        <span id="$playerSummary" class="player-summary"></span>
+        <div class="flex-row gap-10 player-actions">
+          <!-- the owner: share a challenge; anyone else: take it -->
+          <button
+            id="$btnPlayerChallenge"
+            class="primary p-10"
+            data-gtm="challenge_share"
+            data-gtm-params='{"source": "player_page"}'
+            hidden
+          >
+            challenge a friend ⚔️
+          </button>
+          <a
+            id="$linkBeatPlayer"
+            class="player-beat-link p-10"
+            data-gtm="challenge_open"
+            data-gtm-params='{"source": "player_page"}'
+            hidden
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <p id="$playerOwnerHint" class="player-hint" hidden>
+      🔖 Bookmark this page: friends who take your challenge show up here.
+    </p>
+
+    <section class="player-section flex-col gap-10 p-20">
+      <div class="flex-row align-center gap-10">
+        <h2>⚔️ CHALLENGES</h2>
+        <span id="$challengesNewBadge" class="new-badge" hidden></span>
+      </div>
+      <span id="$challengesScore" class="player-score"></span>
+      <div id="$challengesList" class="board-list flex-col">
+        <span class="board-empty empty-loader"></span>
+      </div>
+    </section>
+
+    <section class="player-section flex-col gap-10 p-20">
+      <h2>🧠 RUNS</h2>
+      <div id="$runsList" class="board-list flex-col">
+        <span class="board-empty empty-loader"></span>
+      </div>
+    </section>
+
+    <div id="$toast" class="toast" hidden></div>
+
+    <footer class="flex-col">
+      <hr />
+      <div class="flex-row p-10" style="justify-content: space-between">
+        <div class="flex-row align-center">
+          <img src="./images/brain-ios.png" width="40px" alt="" />
+          <div class="flex-col px-10">
+            <span style="font-weight: bold">IQ Test</span>
+            <span style="font-size: 10px">challenge your brain</span>
+          </div>
+        </div>
+
+        <nav class="menu flex flex-row align-center">
+          <a class="p-10" href="./">home</a>
+          <button class="theme-toggle" data-theme-toggle></button>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

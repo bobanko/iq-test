@@ -1,0 +1,152 @@
+/* The player page looks like the result page: same cards, footer, toast and theme */
+@import url(./result.css);
+
+section {
+  margin: 0 0 var(--gap-section);
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.player-hero {
+  flex-wrap: wrap;
+}
+
+.player-brain {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.player-name {
+  font-size: 28px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.player-summary,
+.player-score {
+  color: var(--text-muted);
+}
+
+.player-score {
+  font-weight: 600;
+}
+
+.player-actions {
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+a.player-beat-link {
+  font-size: 20px;
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+  background-color: #ffc341;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+
+.player-hint {
+  margin: 0 0 var(--gap-section);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.new-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background-color: var(--red);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ===== Rows of the challenges and runs lists ===== */
+
+.board-list {
+  gap: 4px;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--surface-hover);
+  }
+
+  &.is-new {
+    background-color: hsl(from #ffc341 h s l / 0.18);
+  }
+
+  &.is-junk {
+    opacity: 0.55;
+  }
+}
+
+.board-icon {
+  font-size: 20px;
+  text-align: center;
+}
+
+.board-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.board-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-sub,
+.board-date {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.board-value {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.board-empty {
+  color: var(--text-muted);
+  padding: 8px 10px;
+}
+
+/* phones: a smaller brain keeps the name beside it */
+@media (max-width: 500px) {
+  .player-hero {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .player-brain {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+  }
+
+  .player-name {
+    font-size: 22px;
+  }
+}

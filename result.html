@@ -123,6 +123,24 @@
       </div>
     </div>
 
+    <!-- Challenge: this run answers someone's result (helpers/challenge.js) -->
+    <section
+      id="$versusSection"
+      class="versus-section flex-col align-center gap-10 p-20"
+      hidden
+    >
+      <h2>⚔️ CHALLENGE</h2>
+      <div id="$versusCard" class="flex-col align-center gap-10 w-100p"></div>
+      <button
+        id="$btnVersusChallenge"
+        class="primary p-10"
+        data-gtm="challenge_share"
+        data-gtm-params='{"source": "versus"}'
+      >
+        challenge your own friend ⚔️
+      </button>
+    </section>
+
     <!-- Quick Stats Row -->
     <section class="stats-row">
       <div
@@ -426,6 +444,16 @@
         </div>
       </button>
     </section>
+
+    <!-- the player's page: all runs and answers to their challenges -->
+    <a
+      id="$playerPageLink"
+      class="player-page-link flex-row align-center justify-center gap-10 p-10 radius-10"
+      hidden
+    >
+      <span id="$playerPageLinkText"></span>
+      <span class="btn-arrow" aria-hidden="true">›</span>
+    </a>
 
     <!-- Hidden share inputs (kept for JS) -->
     <div hidden>

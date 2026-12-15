@@ -14,6 +14,7 @@
 @import url(./styles/feedback-popup.css);
 
 @import url(./styles/chart.css);
+@import url(./styles/challenge.css);
 
 :root {
   --page-bg: #fefefe;

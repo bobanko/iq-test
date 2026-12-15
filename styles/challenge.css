@@ -1,0 +1,101 @@
+/* "Challenge a friend": the versus card on the result page and the player page (helpers/challenge.js).
+   Uses the theme vars of styles/theme.css with light fallbacks. */
+
+.versus-section {
+  margin: 0 0 var(--gap-section, 10px);
+  text-align: center;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+}
+
+.versus-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.versus-player {
+  color: inherit;
+  text-decoration: none;
+  border: 2px solid var(--border-subtle, #0000001a);
+  transition: background-color 200ms;
+
+  &:hover {
+    background-color: var(--surface-hover, #0000000d);
+  }
+
+  &.winner {
+    border-color: #e8b828;
+    background-color: hsl(from #e8b828 h s l / 0.12);
+  }
+}
+
+.versus-brain {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.versus-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.versus-iq {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.versus-details {
+  font-size: 13px;
+  color: var(--text-muted, #888);
+}
+
+.versus-vs {
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--text-muted, #888);
+}
+
+/* a pastel button: dark text in both themes */
+.versus-section button.primary {
+  color: black;
+}
+
+.versus-verdict {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* "3 took this challenge ›" under the result actions */
+.player-page-link {
+  margin: var(--gap-section, 10px) 0;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: var(--surface, white);
+  border: var(--section-border, 1px solid #0000001a);
+
+  &:hover {
+    background-color: var(--surface-hover, #0000000d);
+  }
+}
+
+@media (max-width: 420px) {
+  .versus-brain {
+    width: 70px;
+    height: 70px;
+  }
+
+  .versus-iq {
+    font-size: 32px;
+  }
+}

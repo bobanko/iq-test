@@ -4,6 +4,13 @@ export function getCurrentUser() {
   return getAuth().currentUser;
 }
 
+// the user of the restored session, or null; doesn't sign anyone in
+export async function getSignedInUser() {
+  const auth = getAuth();
+  await auth.authStateReady();
+  return auth.currentUser;
+}
+
 export function onAuthStateChanged(handler) {
   getAuth().onAuthStateChanged(handler);
 }

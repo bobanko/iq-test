@@ -1,5 +1,5 @@
 import { emojiFlags, countries } from "../countries.mapping.js";
-import { getDisplayName } from "./common.js";
+import { createElement, getDisplayName } from "./common.js";
 
 // Verdicts of the result page form, shared by the public reviews and the admin feedback page.
 // color: card hue, like the stat cards of the result page; translation: key in translations.js
@@ -35,13 +35,6 @@ function formatTimeAgo(date) {
     if (Math.abs(seconds) >= size) return timeAgo.format(Math.round(seconds / size), unit);
   }
   return timeAgo.format(0, "minute");
-}
-
-function createElement(tag, className, text) {
-  const $el = document.createElement(tag);
-  if (className) $el.className = className;
-  if (text != null) $el.textContent = text;
-  return $el;
 }
 
 // a public review (endpoints/public-feedback.js) as a card, styles/reviews.css
