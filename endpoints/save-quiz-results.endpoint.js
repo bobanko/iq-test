@@ -2,7 +2,8 @@ import { collection, doc, serverTimestamp, setDoc } from "./firebase.js";
 import { db } from "./firebase.init.js";
 import { getCurrentUser } from "./auth.js";
 
-export async function saveQuizResults({ quizResults, seed, stats }) {
+// challengeOf: id of the result this run answers ("challenge a friend"), optional
+export async function saveQuizResults({ quizResults, seed, stats, challengeOf }) {
   // set
 
   const user = await getCurrentUser();
@@ -15,6 +16,8 @@ export async function saveQuizResults({ quizResults, seed, stats }) {
 
     seed,
     stats, //answered,correct,wrong iq etc...
+    // firestore.rules check it's a result of the same test
+    ...(challengeOf && { challengeOf }),
     // to keep it at the end in firebase doc
     zAnswers: quizResults,
   });

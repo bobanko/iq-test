@@ -79,6 +79,15 @@ header {
   box-shadow: 0 0 5px 0 black;
 }
 
+/* "challenge a friend": who to beat, above the timer */
+.challenge-banner {
+  background-color: var(--yellow-alt);
+  color: black;
+  font-weight: 600;
+  text-align: center;
+  line-height: 20px;
+}
+
 .pattern-area {
   position: relative;
   display: grid;

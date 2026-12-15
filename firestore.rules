@@ -53,8 +53,19 @@ service cloud.firestore {
     // The score is counted in the browser, so a result can still be faked;
     // this only keeps out junk that breaks the tables (iq = isCorrect / total).
     // total isn't fixed to 40, so a quiz of another length still saves.
+    // challengeOf: id of the result this run answers ("challenge a friend", docs/challenge-plan.md).
+    // It must exist and be the same test (same seed), so a run of another test can't be pinned to it.
+    function isValidChallenge(data) {
+      return !('challengeOf' in data)
+        || (data.challengeOf is string
+          && data.challengeOf.size() > 0
+          && data.challengeOf.size() <= 40
+          && get(/databases/$(database)/documents/quiz-results/$(data.challengeOf)).data.seed
+            == data.seed);
+    }
+
     function isValidResult(data) {
-      return data.keys().hasOnly(['_userId', 'datePassed', 'seed', 'stats', 'zAnswers'])
+      return data.keys().hasOnly(['_userId', 'datePassed', 'seed', 'stats', 'zAnswers', 'challengeOf'])
         && data.datePassed == request.time
         && data.seed is number
         && data.zAnswers is list
@@ -66,7 +77,8 @@ service cloud.firestore {
         && isCount(data.stats.isAnswered, data.stats.total)
         && isCount(data.stats.isCorrect, data.stats.isAnswered)
         && data.stats.timeSpent is int
-        && data.stats.timeSpent >= 0;
+        && data.stats.timeSpent >= 0
+        && isValidChallenge(data);
     }
 
     match /quiz-results/{resultId} {

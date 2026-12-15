@@ -32,6 +32,7 @@ import {
 import { excludeJunkResults } from "./helpers/junk-results.js";
 import { initAdminLinks } from "./helpers/admin-bar.js";
 import { getResultQuips } from "./helpers/result-quips.js";
+import { getChallengeLink } from "./helpers/challenge.js";
 
 initAdminLinks();
 
@@ -138,12 +139,15 @@ function onHashChanged() {
     console.log({ allResults });
     console.log({ userResult });
 
-    await displayResult({ userResult, allResults });
+    await displayResult({ userResult, allResults, resultId });
   })();
 }
 
-async function displayResult({ userResult, allResults }) {
-  $testShareLink.value = `${location.origin}#ref=${userResult._userId}`;
+async function displayResult({ userResult, allResults, resultId = null }) {
+  // a challenge is the same test with this result to beat; the demo has no result to point at
+  $testShareLink.value = resultId
+    ? getChallengeLink({ resultId, seed: userResult.seed })
+    : `${location.origin}#ref=${userResult._userId}`;
 
   const userData = (await getPublicProfile(userResult._userId)) ?? {};
   const playerName = getDisplayName(userData);
@@ -365,7 +369,7 @@ $btnChallengeFriend.addEventListener("click", async () => {
   const url = $testShareLink.value;
   const shareData = {
     title: "IQ Test Challenge",
-    text: "Think you're smarter than me? Take this IQ test and find out!",
+    text: `I scored ${$iqScoreValue.textContent} IQ on this test. Think you can beat me?`,
     url,
   };
 

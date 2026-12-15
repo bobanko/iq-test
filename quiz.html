@@ -115,6 +115,16 @@
     <!-- templates end -->
 
     <header class="flex-col" style="z-index: 1">
+      <!-- "challenge a friend": shown when the link names a result of this test -->
+      <div
+        id="$challengeBanner"
+        class="challenge-banner flex-row align-center justify-center gap-5 px-10 py-5"
+        hidden
+      >
+        <span aria-hidden="true">⚔️</span>
+        <span id="$challengeBannerText"></span>
+      </div>
+
       <div class="flex-col w-100p border-box p-10">
         <div
           class="flex-row align-center"

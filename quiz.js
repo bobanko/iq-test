@@ -20,6 +20,7 @@ import { getNormalizedSeed } from "./helpers/seeded-random.js";
 import { formatTimeSpan } from "./helpers/common.js";
 import { exitTheFullscreen, requestFullScreen } from "./helpers/fullscreen.js";
 import { copyTextFrom } from "./helpers/copy.js";
+import { CHALLENGE_HASH_PARAM, loadChallenge } from "./helpers/challenge.js";
 
 import "./quiz.fbq.js";
 import "./quiz.ga.js";
@@ -198,6 +199,29 @@ function onHashChanged() {
   generateQuiz({ seed });
 }
 
+// ===== Challenge a friend =====
+// quiz.html#seed=<seed>&challenge=<resultId>: someone's result on this very test to beat.
+// A missing result or another test (new seed) quietly turns it into a plain run.
+let challenge = null;
+
+function getActiveChallenge() {
+  return challenge && challenge.seed === currentQuiz.seed ? challenge : null;
+}
+
+function updateChallengeBanner() {
+  const activeChallenge = getActiveChallenge();
+  $challengeBanner.hidden = !activeChallenge;
+  if (!activeChallenge) return;
+
+  const { flag, name, iq } = activeChallenge;
+  $challengeBannerText.textContent = `${flag} ${name} scored ${iq} IQ. Can you beat it?`;
+}
+
+async function prepareChallenge() {
+  challenge = await loadChallenge(getHashParameter(CHALLENGE_HASH_PARAM));
+  updateChallengeBanner();
+}
+
 const currentQuiz = {
   isFinished: false,
   questions: [],
@@ -335,6 +359,8 @@ function generateQuiz({ seed }) {
 
   $questionList.children[questionIndexToSelect].click();
 
+  updateChallengeBanner();
+
   timer.start();
 }
 
@@ -438,10 +464,19 @@ $btnFinishConfirm.addEventListener("click", async () => {
   const quizResults = getQuizResults();
   const resultsStats = getResultsStats(quizResults);
 
+  // a replay of one's own challenge isn't an answer to it
+  const activeChallenge = getActiveChallenge();
+  const user = await getCurrentUser();
+  const challengeOf =
+    activeChallenge && activeChallenge.userId !== user.uid
+      ? activeChallenge.resultId
+      : null;
+
   resultId = await saveQuizResults({
     quizResults,
     seed: currentQuiz.seed,
     stats: resultsStats,
+    challengeOf,
   });
 });
 
@@ -775,6 +810,7 @@ $formPostQuiz.addEventListener("submit", async (e) => {
     // todo(vmyshko): re-check preload, seems <use> with hash not work
     // preloadSvgs(),
     prepareQuiz(),
+    prepareChallenge(),
 
     loadFormSelects(),
 
