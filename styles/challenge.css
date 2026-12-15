@@ -75,6 +75,26 @@
   font-weight: 700;
 }
 
+/* "beat Bob's 128 ⚔️": a challenge link for someone looking at another player's result or page */
+a.beat-link {
+  font-size: 20px;
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+  text-align: center;
+  background-color: #ffc341;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+
+/* on the result page: in place of the owner's share buttons */
+.beat-result-link {
+  display: block;
+  margin: 30px auto var(--gap-section, 10px);
+  max-width: 420px;
+  font-size: 22px;
+}
+
 /* "3 took this challenge ›" under the result actions */
 .player-page-link {
   margin: var(--gap-section, 10px) 0;

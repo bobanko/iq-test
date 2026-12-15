@@ -125,6 +125,7 @@ function onHashChanged() {
     }
 
     $resultDemo.hidden = false;
+    $resultActions.hidden = false;
     renderResultDemo();
 
     $demoCorrectSlider.addEventListener("input", () => {
@@ -171,6 +172,19 @@ async function displayChallenge({ userResult }) {
   ]);
   const run = describeRun(userResult, owner ?? {});
   const isViewerOwner = viewer?.uid === run.userId;
+
+  // sharing, the certificate and challenges speak in the owner's name: only for the owner.
+  // Anyone else gets this run as a challenge to take
+  $resultActions.hidden = !isViewerOwner;
+  $btnVersusChallenge.hidden = !isViewerOwner;
+  if (!isViewerOwner) {
+    $linkBeatResult.href = getChallengeLink({
+      resultId: run.resultId,
+      seed: run.seed,
+    });
+    $linkBeatResult.textContent = `beat ${run.name}'s ${run.iq} ⚔️`;
+    $linkBeatResult.hidden = false;
+  }
 
   if (run.challengeOf) {
     const challenge = await loadChallenge(run.challengeOf);

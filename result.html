@@ -348,7 +348,18 @@
     </section>
 
     <!-- Action Buttons -->
-    <section class="actions-row">
+    <!-- someone else's result: no sharing, certificate or challenge in the owner's name,
+         a link to take this challenge instead (result.js) -->
+    <a
+      id="$linkBeatResult"
+      class="beat-link beat-result-link p-10"
+      data-gtm="challenge_open"
+      data-gtm-params='{"source": "result_page"}'
+      hidden
+    ></a>
+
+    <!-- the owner's actions: hidden until the viewer turns out to be the owner -->
+    <section id="$resultActions" class="actions-row" hidden>
       <button
         id="$btnShareResult"
         class="action-btn primary result-stat flex-col radius-10 p-10"

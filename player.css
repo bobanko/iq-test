@@ -42,16 +42,6 @@ h2 {
   margin-top: 5px;
 }
 
-a.player-beat-link {
-  font-size: 20px;
-  font-weight: 600;
-  color: black;
-  text-decoration: none;
-  background-color: #ffc341;
-  border: 2px solid rgba(0, 0, 0, 0.3);
-  border-radius: 3px;
-}
-
 .player-hint {
   margin: 0 0 var(--gap-section);
   text-align: center;
