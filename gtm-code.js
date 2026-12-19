@@ -1,11 +1,16 @@
 const GTM_ID = "GTM-WR3CSM99";
 
 (function (w, d, s, l, i) {
-  if (w.gtag) return;
+  // own flag: Firebase Analytics (getAnalytics) also defines window.gtag,
+  // so checking w.gtag here would skip GTM entirely
+  if (w.__gtmLoaded) return;
+  w.__gtmLoaded = true;
   w[l] = w[l] || [];
-  w.gtag = function () {
-    w[l].push(arguments);
-  };
+  w.gtag =
+    w.gtag ||
+    function () {
+      w[l].push(arguments);
+    };
   w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
   const $script = d.createElement(s);
   $script.async = true;
